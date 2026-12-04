@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.env*
+coverage/
+*.log
+storybook-static/
+playwright-report/
+docs-screenshots/
+demo-screenshots/
+*.zip
+style-guide-v5.1/
+packages/*/dist/
+demo/dist/
+.tmp/
+.video/

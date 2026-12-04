@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-brand="blue">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme UI Kit · 高级感 · 响应式 · 多语言</title>
+    <link rel="icon" href="data:," />
+    <meta
+      name="description"
+      content="Framework-agnostic Lit web components with warm design tokens, spring motion, container queries and zh-CN / en-US locales."
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <div>
+          <strong>Acme UI Kit</strong>
+          <span class="tagline" data-i18n="brand.tagline">Lit 3 · Web Components · 设计令牌 v2</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <label class="control">
+          <span data-i18n="controls.language">语言</span>
+          <select id="locale-select" data-testid="locale-select">
+            <option value="zh-CN">中文</option>
+            <option value="en-US">English</option>
+          </select>
+        </label>
+        <label class="control">
+          <span data-i18n="controls.theme">主题</span>
+          <select id="theme-select" data-testid="theme-select">
+            <option value="light" data-i18n="controls.light">浅色</option>
+            <option value="dark" data-i18n="controls.dark">深色</option>
+          </select>
+        </label>
+        <label class="control">
+          <span data-i18n="controls.brand">品牌</span>
+          <select id="brand-select" data-testid="brand-select">
+            <option value="blue">Blue</option>
+            <option value="violet">Violet</option>
+            <option value="green">Green</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <ui-nav id="demo-nav" data-testid="demo-nav" brand="Acme UI Kit" layout="top" sticky></ui-nav>
+
+    <main class="page">
+      <section class="hero">
+        <span class="eyebrow" data-i18n="hero.eyebrow">v2 · 柔和圆润 · 弹簧动效</span>
+        <h1 data-testid="hero-title" data-i18n="hero.title">为多语言产品打造的响应式组件库</h1>
+        <p class="lede" data-i18n="hero.lede">
+          15 个可访问的 Web Components，跨 React、Vue 与原生 HTML 使用。暖调中性色、柔和多层阴影、令牌化动效，以及内置的 zh-CN / en-US 文案。
+        </p>
+        <div class="hero-actions">
+          <a class="hero-link" href="#components" data-i18n="hero.cta1">浏览组件</a>
+          <a class="hero-link secondary" href="#motion" data-i18n="hero.cta2">查看动效</a>
+        </div>
+        <ul class="stats">
+          <li><strong>15</strong><span data-i18n="hero.stat1">个组件</span></li>
+          <li><strong>2</strong><span data-i18n="hero.stat2">种语言</span></li>
+          <li><strong>8px+</strong><span data-i18n="hero.stat3">圆角与 4pt 节奏</span></li>
+          <li><strong>0</strong><span data-i18n="hero.stat4">硬编码动画时长</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" id="container-queries" aria-labelledby="cq-heading">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker" data-i18n="cq.kicker">布局</span>
+            <h2 id="cq-heading" data-i18n="cq.title">容器查询，而非设备查询</h2>
+          </div>
+          <span class="hint" data-i18n="cq.hint">同一视口 · 宽列与固定 360px 窄列</span>
+        </div>
+
+        <div class="split">
+          <div class="demo-frame wide" id="wide-frame">
+            <p class="frame-label" data-i18n="cq.wideLabel">宽容器 · 表格 / 菜单 / 完整分页</p>
+            <ui-table data-testid="table-wide" dense></ui-table>
+            <div class="frame-stack">
+              <ui-select data-testid="select-wide"></ui-select>
+              <ui-pagination data-testid="pagination-wide"></ui-pagination>
+            </div>
+          </div>
+
+          <div class="demo-frame narrow" id="narrow-frame">
+            <p class="frame-label" data-i18n="cq.narrowLabel">窄容器 · 360px · 表格转卡片 + 紧凑分页</p>
+            <ui-table data-testid="table-narrow" dense></ui-table>
+            <div class="frame-stack">
+              <ui-select data-testid="select-narrow"></ui-select>
+              <ui-pagination data-testid="pagination-narrow"></ui-pagination>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="demo-frame wide">
+            <p class="frame-label" data-i18n="cq.tabsWide">宽容器 · 标签页</p>
+            <ui-tabs data-testid="tabs-wide" value="overview">
+              <p slot="panel-overview" data-i18n="cq.panelOverview">宽容器中的概览内容。</p>
+            </ui-tabs>
+          </div>
+          <div class="demo-frame narrow">
+            <p class="frame-label" data-i18n="cq.tabsNarrow">窄容器 · 标签页横向滚动</p>
+            <ui-tabs data-testid="tabs-narrow" value="overview">
+              <p slot="panel-overview" data-i18n="cq.panelOverviewNarrow">窄容器中的概览内容。</p>
+            </ui-tabs>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="demo-frame wide">
+            <p class="frame-label" data-i18n="cq.cardWide">宽容器 · 卡片头部保持行内</p>
+            <ui-card data-testid="card-wide">
+              <span slot="header" data-i18n="cq.cardTitle">项目设置</span>
+              <div slot="header-actions">
+                <ui-button size="sm" variant="secondary" data-i18n="actions.share">分享</ui-button>
+                <ui-button size="sm" variant="primary" data-i18n="actions.save">保存</ui-button>
+              </div>
+              <p class="card-copy" data-i18n="cq.cardBody">卡片内容会根据容器宽度自适应。</p>
+            </ui-card>
+          </div>
+          <div class="demo-frame narrow">
+            <p class="frame-label" data-i18n="cq.cardNarrow">窄容器 · 头部操作换行</p>
+            <ui-card data-testid="card-narrow">
+              <span slot="header" data-i18n="cq.cardTitle">项目设置</span>
+              <div slot="header-actions">
+                <ui-button size="sm" variant="secondary" data-i18n="actions.share">分享</ui-button>
+                <ui-button size="sm" variant="primary" data-i18n="actions.save">保存</ui-button>
+              </div>
+              <p class="card-copy" data-i18n="cq.cardBody">卡片内容会根据容器宽度自适应。</p>
+            </ui-card>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="components" aria-labelledby="components-heading">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker" data-i18n="components.kicker">组件</span>
+            <h2 id="components-heading" data-i18n="components.title">组件画廊</h2>
+          </div>
+          <span class="hint" data-i18n="components.hint">键盘可访问 · ARIA 完整 · 令牌主题</span>
+        </div>
+
+        <div class="gallery">
+          <article class="demo-frame card">
+            <p class="frame-label" data-i18n="gallery.button">按钮</p>
+            <div class="row">
+              <ui-button variant="primary" data-i18n="button.primary">主要</ui-button>
+              <ui-button variant="secondary" data-i18n="button.secondary">次要</ui-button>
+              <ui-button variant="ghost" data-i18n="button.ghost">幽灵</ui-button>
+              <ui-button variant="danger" data-i18n="button.danger">危险</ui-button>
+            </div>
+            <div class="row">
+              <ui-button size="sm" data-i18n="button.small">小</ui-button>
+              <ui-button size="md" data-i18n="button.medium">中</ui-button>
+              <ui-button size="lg" data-i18n="button.large">大</ui-button>
+              <ui-button loading data-i18n="button.loading">加载</ui-button>
+              <ui-button disabled data-i18n="button.disabled">禁用</ui-button>
+            </div>
+            <div class="row">
+              <ui-button id="motion-button" data-testid="motion-button" variant="primary">
+                <svg slot="icon-start" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="button.newProject">新建项目</span>
+              </ui-button>
+            </div>
+          </article>
+
+          <article class="demo-frame card">
+            <p class="frame-label" data-i18n="gallery.input">徽章与输入</p>
+            <div class="row">
+              <ui-badge variant="primary" data-i18n="badge.primary">主要</ui-badge>
+              <ui-badge variant="success" data-i18n="badge.success">成功</ui-badge>
+              <ui-badge variant="warning" data-i18n="badge.warning">警告</ui-badge>
+              <ui-badge variant="danger" data-i18n="badge.danger">危险</ui-badge>
+              <ui-badge variant="neutral" data-i18n="badge.neutral">中性</ui-badge>
+              <ui-badge variant="success" dot data-i18n="badge.online">在线</ui-badge>
+            </div>
+            <ui-input
+              id="input-email"
+              value="you@example.com"
+              hint=""
+              clearable
+              data-i18n-label="input.email"
+              data-i18n-placeholder="input.emailPlaceholder"
+            ></ui-input>
+            <ui-input
+              data-testid="input-error"
+              value="not-an-email"
+              required
+              error=""
+              data-i18n-label="input.workEmail"
+              data-i18n-error="input.emailError"
+            ></ui-input>
+          </article>
+
+          <article class="demo-frame card">
+            <p class="frame-label" data-i18n="gallery.selection">选择控件</p>
+            <ui-switch id="switch-demo" data-testid="switch-demo" checked data-i18n-label="switch.notifications"></ui-switch>
+            <ui-switch id="switch-disabled" disabled data-i18n-label="switch.disabled"></ui-switch>
+            <ui-checkbox id="checkbox-demo" data-testid="checkbox-demo" checked data-i18n-label="checkbox.remember"></ui-checkbox>
+            <ui-checkbox data-testid="checkbox-indeterminate" indeterminate data-i18n-label="checkbox.partial"></ui-checkbox>
+            <ui-radio-group id="radio-demo" data-testid="radio-demo" value="growth" orientation="horizontal" data-i18n-aria-label="radio.plan"></ui-radio-group>
+          </article>
+
+          <article class="demo-frame card">
+            <p class="frame-label" data-i18n="gallery.feedback">提示与浮层</p>
+            <div class="row">
+              <ui-tooltip id="demo-tooltip" placement="top">
+                <ui-button variant="secondary" data-i18n="button.hover">悬停或聚焦</ui-button>
+              </ui-tooltip>
+              <ui-button id="show-toast" variant="secondary" data-i18n="button.toast">显示 Toast</ui-button>
+            </div>
+            <p class="frame-label mt" data-i18n="gallery.dialog">对话框</p>
+            <ui-button id="open-dialog" variant="primary" data-i18n="button.dialog">打开对话框</ui-button>
+            <p class="frame-label mt" data-i18n="gallery.pagination">分页</p>
+            <ui-pagination id="pager-gallery" data-testid="pagination-gallery"></ui-pagination>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel motion-panel" id="motion" aria-labelledby="motion-heading">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker" data-i18n="motion.kicker">动效</span>
+            <h2 id="motion-heading" data-i18n="motion.title">12 个微交互，全部使用令牌</h2>
+          </div>
+          <span class="hint" data-i18n="motion.hint">快速 120 · 基础 200 · 慢速 320 · 更慢 480</span>
+        </div>
+        <div class="motion-grid">
+          <div class="motion-card">
+            <span class="motion-index">01</span>
+            <strong data-i18n="motion.press">按压缩放</strong>
+            <p data-i18n="motion.pressBody">缩放至 0.97，松开回弹；键盘触发中心涟漪。</p>
+          </div>
+          <div class="motion-card">
+            <span class="motion-index">02</span>
+            <strong data-i18n="motion.switch">弹性开关</strong>
+            <p data-i18n="motion.switchBody">拖动跟踪，拇指使用 spring 曲线，轨道带渐变。</p>
+          </div>
+          <div class="motion-card">
+            <span class="motion-index">03</span>
+            <strong data-i18n="motion.check">勾选绘制</strong>
+            <p data-i18n="motion.checkBody">复选框与单选的描边通过 stroke-dashoffset 绘制。</p>
+          </div>
+          <div class="motion-card">
+            <span class="motion-index">04</span>
+            <strong data-i18n="motion.indicator">滑动指示器</strong>
+            <p data-i18n="motion.indicatorBody">标签页与分页共享同一个指示器，不瞬移。</p>
+          </div>
+        </div>
+        <div class="motion-actions">
+          <ui-button id="motion-replay" data-testid="motion-replay" variant="secondary" data-i18n="motion.replay">重播动效</ui-button>
+          <span class="motion-live" data-i18n="motion.live">点击重播：按钮弹跳 · 开关回弹 · 勾选绘制 · 中心涟漪</span>
+        </div>
+      </section>
+
+      <section class="panel" id="locale" aria-labelledby="locale-heading">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker" data-i18n="locale.kicker">多语言</span>
+            <h2 id="locale-heading" data-i18n="locale.title">作用域语言与运行时切换</h2>
+          </div>
+          <span class="hint" data-i18n="locale.hint">缺失条目回退 zh-CN，并在开发环境 console.warn</span>
+        </div>
+        <div class="locale-grid">
+          <div class="locale-card">
+            <p class="frame-label">ui-config-provider locale="zh-CN"</p>
+            <ui-config-provider locale="zh-CN">
+              <div class="frame-stack">
+                <ui-select id="select-provider-zh"></ui-select>
+                <ui-pagination id="pagination-provider-zh"></ui-pagination>
+                <ui-table id="table-empty-zh" data-testid="table-empty-zh"></ui-table>
+              </div>
+            </ui-config-provider>
+          </div>
+          <div class="locale-card">
+            <p class="frame-label">ui-config-provider locale="en-US"</p>
+            <ui-config-provider locale="en-US">
+              <div class="frame-stack">
+                <ui-select id="select-provider-en"></ui-select>
+                <ui-pagination id="pagination-provider-en"></ui-pagination>
+                <ui-table id="table-empty-en" data-testid="table-empty-en"></ui-table>
+              </div>
+            </ui-config-provider>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="viewport-heading">
+        <div class="panel-head">
+          <div>
+            <span class="section-kicker" data-i18n="viewport.kicker">断点</span>
+            <h2 id="viewport-heading" data-i18n="viewport.title">视口级模式</h2>
+          </div>
+          <span class="hint" data-i18n="viewport.hint">Nav &lt; 768px → 抽屉 · Dialog / Select ≤ 640px → 底部面板</span>
+        </div>
+        <p class="viewport-copy" data-i18n="viewport.body">
+          将浏览器缩到 768px 以下，顶部导航变为汉堡抽屉；640px 以下对话框与选择器变为可下拉关闭的底部面板。这两类模式属于页面级布局，因此有意使用媒体查询而不是容器查询。
+        </p>
+      </section>
+    </main>
+
+    <ui-dialog id="demo-dialog" data-testid="demo-dialog" size="md" data-i18n-heading="dialog.title">
+      <p class="dialog-copy" data-i18n="dialog.body">
+        邀请成员加入工作区。对方会收到一封包含加入链接的邮件。
+      </p>
+      <ui-input id="dialog-email" data-i18n-label="dialog.email" data-i18n-placeholder="dialog.emailPlaceholder"></ui-input>
+      <div slot="footer">
+        <ui-button id="dialog-cancel" variant="secondary" data-i18n="actions.cancel">取消</ui-button>
+        <ui-button id="dialog-confirm" variant="primary" data-i18n="actions.send">发送邀请</ui-button>
+      </div>
+    </ui-dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

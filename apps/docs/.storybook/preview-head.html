@@ -1,0 +1,29 @@
+<style>
+  body {
+    font-family: var(--ui-font-sans, system-ui, sans-serif);
+    background: var(--ui-color-bg, #f6f7fb);
+    color: var(--ui-color-text, #0f172a);
+  }
+
+  .sb-show-main {
+    transition: background-color 160ms ease;
+  }
+
+  .ui-demo-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-3, 12px);
+  }
+
+  .ui-demo-grid {
+    display: grid;
+    gap: var(--ui-space-4, 16px);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .ui-demo-muted {
+    color: var(--ui-color-text-muted, #475569);
+    font-size: var(--ui-text-sm, 0.875rem);
+  }
+</style>

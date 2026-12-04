@@ -1,0 +1,37 @@
+{
+  "name": "@ui-kit/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "storybook:dev": "storybook dev -p 6006",
+    "storybook:build": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^8.6.0",
+    "@storybook/addon-actions": "^8.6.0",
+    "@storybook/addon-essentials": "^8.6.0",
+    "@storybook/web-components": "^8.6.0",
+    "@storybook/web-components-vite": "^8.6.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@ui-kit/core": "workspace:*",
+    "@ui-kit/desktop": "workspace:*",
+    "@ui-kit/mobile": "workspace:*",
+    "@ui-kit/react": "workspace:*",
+    "@ui-kit/tokens": "workspace:*",
+    "@ui-kit/vue": "workspace:*",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "lit": "^3.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "storybook": "^8.6.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vue": "^3.5.13"
+  }
+}
