@@ -1,0 +1,4627 @@
+{
+  "name": "Acme UI Kit",
+  "version": "0.2.0",
+  "generatedBy": "scripts/gen-ai-files.mjs",
+  "docs": "https://anhuitanfei.github.io/acme-ui/",
+  "count": 83,
+  "components": [
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-button",
+      "tags": [
+        "d-button",
+        "m-button"
+      ],
+      "name_zh": "按钮",
+      "name_en": "Button",
+      "category": "buttons",
+      "props": [
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "default": "'secondary'",
+          "description": "Visual emphasis"
+        },
+        {
+          "name": "size",
+          "type": "ButtonSize",
+          "default": "'md'",
+          "description": "28/32px desktop, 44/50px mobile"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable interaction"
+        },
+        {
+          "name": "block",
+          "type": "boolean",
+          "default": "false",
+          "description": "Fill the available width"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show progress and suppress press"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "icon",
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-input",
+      "tags": [
+        "d-input",
+        "m-input"
+      ],
+      "name_zh": "输入框",
+      "name_en": "Input",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Field label"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "''",
+          "description": "Hint or error message"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Current value"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "type",
+          "type": "'text' | 'email' | 'password' | 'search' | 'url'",
+          "default": "'text'",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show error border and color"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a clear button when filled"
+        },
+        {
+          "name": "inset",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: string }"
+        },
+        {
+          "name": "d-input",
+          "detail": "{ value: string }"
+        },
+        {
+          "name": "m-input",
+          "detail": "{ value: string }"
+        }
+      ],
+      "slots": [
+        "icon"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-select",
+      "tags": [
+        "d-select"
+      ],
+      "name_zh": "选择器",
+      "name_en": "Select",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Label above the trigger"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Select…'",
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "SelectOption[]",
+          "default": "[]",
+          "description": "Option array, optionally grouped"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Selected value"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Prevent opening"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown; option: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-switch",
+      "tags": [
+        "d-switch",
+        "m-switch"
+      ],
+      "name_zh": "开关",
+      "name_en": "Switch",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "On/off state"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Prevent toggling"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Optional desktop text label"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ checked: boolean }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ checked: boolean }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-checkbox",
+      "tags": [
+        "d-checkbox",
+        "m-checkbox"
+      ],
+      "name_zh": "复选框",
+      "name_en": "Checkbox",
+      "category": "forms",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "Checked state"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable interaction"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Label after the box"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ checked: boolean }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ checked: boolean }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-radio",
+      "tags": [
+        "d-radio",
+        "d-radio-group",
+        "m-radio-group"
+      ],
+      "name_zh": "单选框",
+      "name_en": "Radio",
+      "category": "forms",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": "false",
+          "description": "Checked state on desktop radio"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Group label"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Option value / group value"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "RadioOption[]",
+          "default": "[]",
+          "description": "Mobile group options"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: string }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-segmented",
+      "tags": [
+        "d-segmented",
+        "m-segmented"
+      ],
+      "name_zh": "分段控制器",
+      "name_en": "Segmented",
+      "category": "buttons",
+      "props": [
+        {
+          "name": "options",
+          "type": "SegmentOption[]",
+          "default": "[]",
+          "description": "Segment labels and values"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Active segment"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable switching"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-table",
+      "tags": [
+        "d-table"
+      ],
+      "name_zh": "表格",
+      "name_en": "Table",
+      "category": "data",
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn[]",
+          "default": "[]",
+          "description": "Column definitions and widths"
+        },
+        {
+          "name": "rows",
+          "type": "TableRow[]",
+          "default": "[]",
+          "description": "Data rows keyed by id"
+        },
+        {
+          "name": "selectedKeys",
+          "type": "Array<string | number>",
+          "default": "[]",
+          "description": "Controlled selected keys"
+        },
+        {
+          "name": "keyField",
+          "type": "string",
+          "default": "'id'",
+          "description": ""
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show selection column and batch bar"
+        },
+        {
+          "name": "resizable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Enable column resizing"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render skeleton rows"
+        },
+        {
+          "name": "emptyTitle",
+          "type": "string",
+          "default": "'No results'",
+          "description": ""
+        },
+        {
+          "name": "emptyHint",
+          "type": "string",
+          "default": "'Try adjusting your search or filters.'",
+          "description": ""
+        },
+        {
+          "name": "clearLabel",
+          "type": "string",
+          "default": "'Clear'",
+          "description": ""
+        },
+        {
+          "name": "countSuffix",
+          "type": "string",
+          "default": "'selected'",
+          "description": ""
+        },
+        {
+          "name": "filters",
+          "type": "Record<string, string>",
+          "default": "{}",
+          "description": ""
+        },
+        {
+          "name": "paginated",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "default": "5",
+          "description": ""
+        },
+        {
+          "name": "pageSizes",
+          "type": "number[]",
+          "default": "[5, 10, 20]",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-column-resize",
+          "detail": "{ index: unknown; width: unknown }"
+        },
+        {
+          "name": "d-filter",
+          "detail": "{ key: unknown; value: unknown; filters: Record<string, string> }"
+        },
+        {
+          "name": "d-page-change",
+          "detail": "{ page: unknown; pageSize: number }"
+        },
+        {
+          "name": "d-row-menu",
+          "detail": "{ key: unknown; row: unknown; x: unknown; y: unknown }"
+        },
+        {
+          "name": "d-selection-change",
+          "detail": "{ keys: Array<string | number> }"
+        },
+        {
+          "name": "d-sort",
+          "detail": "{ key: unknown; direction: unknown }"
+        }
+      ],
+      "slots": [
+        "batch"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-dialog",
+      "tags": [
+        "d-dialog"
+      ],
+      "name_zh": "对话框",
+      "name_en": "Dialog",
+      "category": "containers",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Dialog title"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": "Supporting description"
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "default": "true",
+          "description": "Allow Esc and scrim dismissal"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default",
+        "footer"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-sheet",
+      "tags": [
+        "d-sheet",
+        "m-sheet"
+      ],
+      "name_zh": "抽屉",
+      "name_en": "Sheet",
+      "category": "containers",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Panel title"
+        },
+        {
+          "name": "detent",
+          "type": "'medium' | 'large'",
+          "default": "'medium'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "m-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default",
+        "footer"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-toast-stack",
+      "tags": [
+        "d-toast-stack",
+        "m-toast-stack"
+      ],
+      "name_zh": "轻提示",
+      "name_en": "Toast",
+      "category": "containers",
+      "props": [
+        {
+          "name": "placement",
+          "type": "'top' | 'bottom'",
+          "default": "'top'",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tooltip",
+      "tags": [
+        "d-tooltip"
+      ],
+      "name_zh": "文字提示",
+      "name_en": "Tooltip",
+      "category": "containers",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "default": "''",
+          "description": "Tooltip text"
+        },
+        {
+          "name": "placement",
+          "type": "TooltipPlacement",
+          "default": "'top'",
+          "description": ""
+        },
+        {
+          "name": "maxWidth",
+          "type": "number",
+          "default": "240",
+          "description": ""
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tabs",
+      "tags": [
+        "d-tabs"
+      ],
+      "name_zh": "标签页",
+      "name_en": "Tabs",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "TabItem[]",
+          "default": "[]",
+          "description": "Tabs with optional counts"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Active tab"
+        },
+        {
+          "name": "variant",
+          "type": "'line' | 'card' | 'editable'",
+          "default": "'line'",
+          "description": ""
+        },
+        {
+          "name": "addable",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-add",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        },
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-pagination",
+      "tags": [
+        "d-pagination"
+      ],
+      "name_zh": "分页",
+      "name_en": "Pagination",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "total",
+          "type": "number",
+          "default": "1",
+          "description": "Total pages"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": "1",
+          "description": "Current page"
+        },
+        {
+          "name": "siblings",
+          "type": "number",
+          "default": "1",
+          "description": "Pages shown on each side"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ page: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-badge",
+      "tags": [
+        "d-badge",
+        "m-badge"
+      ],
+      "name_zh": "徽标",
+      "name_en": "Badge",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "tone",
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'violet' | 'mint' | 'sky' | 'lemon' | 'pink'",
+          "default": "'neutral'",
+          "description": "Status tone"
+        },
+        {
+          "name": "variant",
+          "type": "'soft' | 'solid' | 'outline'",
+          "default": "'soft'",
+          "description": "Desktop fill style"
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a leading dot"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-avatar",
+      "tags": [
+        "d-avatar",
+        "m-avatar"
+      ],
+      "name_zh": "头像",
+      "name_en": "Avatar",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "default": "''",
+          "description": "Name for initials and tint"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "default": "''",
+          "description": "Optional image source"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "32",
+          "description": "Diameter (desktop/mobile)"
+        },
+        {
+          "name": "status",
+          "type": "'' | 'online' | 'away' | 'busy' | 'offline'",
+          "default": "''",
+          "description": "Presence dot"
+        },
+        {
+          "name": "shape",
+          "type": "'circle' | 'square'",
+          "default": "'circle'",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-search-field",
+      "tags": [
+        "d-search-field"
+      ],
+      "name_zh": "搜索框",
+      "name_en": "Search field",
+      "category": "forms",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Query value"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Search'",
+          "description": "Placeholder"
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "default": "''",
+          "description": "Shortcut hint on the right"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-search",
+          "detail": "{ value: string }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-command-palette",
+      "tags": [
+        "d-command-palette"
+      ],
+      "name_zh": "命令面板",
+      "name_en": "Command palette",
+      "category": "ai",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandItem[]",
+          "default": "[]",
+          "description": "Commands with groups"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "'No matching commands'",
+          "description": ""
+        },
+        {
+          "name": "recentLabel",
+          "type": "string",
+          "default": "'Recent'",
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Search components, commands, and settings'",
+          "description": "Input placeholder"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "d-command",
+          "detail": "{ id: unknown; item: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-context-menu",
+      "tags": [
+        "d-context-menu"
+      ],
+      "name_zh": "右键菜单",
+      "name_en": "Context menu",
+      "category": "buttons",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "default": "[]",
+          "description": "Items, separators and shortcuts"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "d-select",
+          "detail": "{ id: unknown; item: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-sidebar",
+      "tags": [
+        "d-sidebar"
+      ],
+      "name_zh": "侧边栏",
+      "name_en": "Sidebar",
+      "category": "frameworks",
+      "props": [
+        {
+          "name": "sections",
+          "type": "SidebarSection[]",
+          "default": "[]",
+          "description": "Groups and items"
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "default": "''",
+          "description": "Selected item id"
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Collapse to a 72px icon rail"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-collapse",
+          "detail": "{ collapsed: boolean }"
+        },
+        {
+          "name": "d-navigate",
+          "detail": "{ id: unknown }"
+        }
+      ],
+      "slots": [
+        "brand",
+        "brand-text",
+        "footer"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-toolbar",
+      "tags": [
+        "d-toolbar"
+      ],
+      "name_zh": "工具栏",
+      "name_en": "Toolbar",
+      "category": "frameworks",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Primary title"
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "default": "''",
+          "description": "Secondary line"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "start",
+        "search",
+        "actions",
+        "avatar"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-nav-bar",
+      "tags": [
+        "m-nav-bar"
+      ],
+      "name_zh": "导航栏",
+      "name_en": "Nav bar",
+      "category": "frameworks",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Current page title"
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "largeTitle",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-back",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "leading",
+        "actions",
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-tab-bar",
+      "tags": [
+        "m-tab-bar"
+      ],
+      "name_zh": "标签栏",
+      "name_en": "Tab bar",
+      "category": "frameworks",
+      "props": [
+        {
+          "name": "items",
+          "type": "TabBarItem[]",
+          "default": "[]",
+          "description": "Icons, labels and badges"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Active tab"
+        }
+      ],
+      "events": [
+        {
+          "name": "m-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-list-cell",
+      "tags": [
+        "m-list-cell"
+      ],
+      "name_zh": "列表项",
+      "name_en": "List cell",
+      "category": "data",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Primary text"
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "default": "''",
+          "description": "Secondary text"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Trailing value"
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "chevron",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the chevron"
+        },
+        {
+          "name": "large",
+          "type": "boolean",
+          "default": "false",
+          "description": "Use the 64pt row height"
+        },
+        {
+          "name": "last",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "iconTone",
+          "type": "'primary' | 'violet' | 'mint' | 'orange' | 'sky' | 'lemon' | 'pink' | 'lavender'",
+          "default": "'primary'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-select",
+          "detail": "{ title: string }"
+        }
+      ],
+      "slots": [
+        "icon",
+        "trailing"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-action-sheet",
+      "tags": [
+        "m-action-sheet"
+      ],
+      "name_zh": "动作面板",
+      "name_en": "Action sheet",
+      "category": "containers",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "ActionSheetItem[]",
+          "default": "[]",
+          "description": "Actions with optional danger"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "default": "'Cancel'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-action",
+          "detail": "{ id: unknown }"
+        },
+        {
+          "name": "m-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-search-bar",
+      "tags": [
+        "m-search-bar"
+      ],
+      "name_zh": "搜索栏",
+      "name_en": "Search bar",
+      "category": "forms",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Query"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Search'",
+          "description": "Placeholder"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "showCancel",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-cancel",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "m-search",
+          "detail": "{ value: string }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-alert",
+      "tags": [
+        "d-alert",
+        "m-alert"
+      ],
+      "name_zh": "警告提示",
+      "name_en": "Alert",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "tone",
+          "type": "'info' | 'success' | 'warning' | 'danger'",
+          "default": "'info'",
+          "description": "Semantic tone (desktop)"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": "Desktop supporting copy"
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a close button (desktop)"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "true",
+          "description": "Control visibility (desktop)"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "AlertAction[]",
+          "default": "[]",
+          "description": "Up to two mobile actions"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "m-action",
+          "detail": "{ id: unknown }"
+        },
+        {
+          "name": "m-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-swipe-action",
+      "tags": [
+        "m-swipe-action"
+      ],
+      "name_zh": "滑动操作",
+      "name_en": "Swipe action",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "actions",
+          "type": "SwipeActionItem[]",
+          "default": "[]",
+          "description": "Revealed actions"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable the swipe gesture"
+        }
+      ],
+      "events": [
+        {
+          "name": "m-action",
+          "detail": "{ id: unknown }"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-steps",
+      "tags": [
+        "d-steps"
+      ],
+      "name_zh": "步骤条",
+      "name_en": "Steps",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "StepItem[]",
+          "default": "[]",
+          "description": "Step labels, descriptions and disabled state"
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "default": "0",
+          "description": "Current step index"
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "Horizontal or vertical layout"
+        },
+        {
+          "name": "clickable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Allow selecting completed steps"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ index: unknown; id: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-breadcrumbs",
+      "tags": [
+        "d-breadcrumbs"
+      ],
+      "name_zh": "面包屑",
+      "name_en": "Breadcrumbs",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "default": "[]",
+          "description": "Path items with optional href and icon"
+        },
+        {
+          "name": "maxItems",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-navigate",
+          "detail": "{ id: unknown; label: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-slider",
+      "tags": [
+        "d-slider",
+        "m-slider"
+      ],
+      "name_zh": "滑动输入条",
+      "name_en": "Slider",
+      "category": "forms",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "40",
+          "description": "Current value"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": "Step size"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable adjustment"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the value next to the label"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "ticks",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: number }"
+        },
+        {
+          "name": "d-input",
+          "detail": "{ value: number }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ value: number }"
+        },
+        {
+          "name": "m-input",
+          "detail": "{ value: number }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-date-picker",
+      "tags": [
+        "d-date-picker",
+        "m-date-picker"
+      ],
+      "name_zh": "日期选择器",
+      "name_en": "Date picker",
+      "category": "forms",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Open the calendar"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "ISO date yyyy-mm-dd"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Select date'",
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable selection"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "'en-US'",
+          "description": "Month and weekday language"
+        },
+        {
+          "name": "events",
+          "type": "CalendarEvent[]",
+          "default": "[]",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown; date: unknown }"
+        },
+        {
+          "name": "d-open-change",
+          "detail": "{ open: unknown }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ value: string; date: unknown }"
+        },
+        {
+          "name": "m-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "m-open-change",
+          "detail": "{ open: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-upload",
+      "tags": [
+        "d-upload"
+      ],
+      "name_zh": "上传",
+      "name_en": "Upload",
+      "category": "forms",
+      "props": [
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": "true",
+          "description": "Allow multiple files"
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "default": "''",
+          "description": "Accepted file types"
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "default": "0",
+          "description": "Per-file limit in bytes"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable drop and browse"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Drag files here, or click to browse'",
+          "description": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "'PNG, JPG or PDF up to 10 MB'",
+          "description": ""
+        },
+        {
+          "name": "autoUpload",
+          "type": "boolean",
+          "default": "true",
+          "description": "Start simulated upload automatically"
+        },
+        {
+          "name": "variant",
+          "type": "'list' | 'picture'",
+          "default": "'list'",
+          "description": ""
+        },
+        {
+          "name": "files",
+          "type": "UploadFile[]",
+          "default": "[]",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-files",
+          "detail": "{ files: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-rating",
+      "tags": [
+        "d-rating"
+      ],
+      "name_zh": "评分",
+      "name_en": "Rating",
+      "category": "forms",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "0",
+          "description": "Current rating"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "5",
+          "description": "Number of stars"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Read-only display"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable interaction"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "18",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the numeric value"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-progress",
+      "tags": [
+        "d-progress",
+        "m-progress"
+      ],
+      "name_zh": "进度条",
+      "name_en": "Progress",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "0",
+          "description": "Current progress"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "100",
+          "description": "Progress ceiling"
+        },
+        {
+          "name": "variant",
+          "type": "'line' | 'ring'",
+          "default": "'line'",
+          "description": "Linear or ring"
+        },
+        {
+          "name": "tone",
+          "type": "ProgressTone",
+          "default": "'accent'",
+          "description": "Semantic tone"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "default": "false",
+          "description": "Indeterminate animation"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "56",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-skeleton",
+      "tags": [
+        "d-skeleton",
+        "m-skeleton"
+      ],
+      "name_zh": "骨架屏",
+      "name_en": "Skeleton",
+      "category": "data",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'text' | 'rect' | 'circle' | 'card' | 'form'",
+          "default": "'text'",
+          "description": "Placeholder shape"
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "default": "'100%'",
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "default": "1",
+          "description": "Number of text lines"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "40",
+          "description": ""
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "default": "true",
+          "description": "Enable shimmer"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-empty",
+      "tags": [
+        "d-empty",
+        "m-empty"
+      ],
+      "name_zh": "空状态",
+      "name_en": "Empty",
+      "category": "data",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "'Nothing here yet'",
+          "description": "Primary title"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": "Supporting description"
+        },
+        {
+          "name": "icon",
+          "type": "string",
+          "default": "'inbox'",
+          "description": "Line-art icon"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-statistic",
+      "tags": [
+        "d-statistic"
+      ],
+      "name_zh": "统计数值",
+      "name_en": "Statistic",
+      "category": "data",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": "Metric label"
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "default": "''",
+          "description": "Metric value"
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "trend",
+          "type": "'up' | 'down' | 'flat'",
+          "default": "'flat'",
+          "description": "Trend direction"
+        },
+        {
+          "name": "trendValue",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "default": "0",
+          "description": "Decimal precision"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-description-list",
+      "tags": [
+        "d-description-list"
+      ],
+      "name_zh": "描述列表",
+      "name_en": "Description list",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "DescriptionItem[]",
+          "default": "[]",
+          "description": "Label, value and span"
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "default": "2",
+          "description": "Column count"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show cell borders"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-timeline",
+      "tags": [
+        "d-timeline"
+      ],
+      "name_zh": "时间轴",
+      "name_en": "Timeline",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "TimelineItem[]",
+          "default": "[]",
+          "description": "Title, description, time and tone"
+        },
+        {
+          "name": "dense",
+          "type": "boolean",
+          "default": "false",
+          "description": "Tighter spacing"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-popover",
+      "tags": [
+        "d-popover"
+      ],
+      "name_zh": "气泡卡片",
+      "name_en": "Popover",
+      "category": "containers",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "placement",
+          "type": "'top' | 'bottom' | 'left' | 'right'",
+          "default": "'bottom'",
+          "description": "Direction relative to the trigger"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": "Optional title"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-open-change",
+          "detail": "{ open: unknown }"
+        }
+      ],
+      "slots": [
+        "trigger",
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-dropdown",
+      "tags": [
+        "d-dropdown"
+      ],
+      "name_zh": "下拉菜单",
+      "name_en": "Dropdown",
+      "category": "buttons",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "items",
+          "type": "DropdownItem[]",
+          "default": "[]",
+          "description": "Items, shortcuts and danger state"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "default": "'start'",
+          "description": "Menu alignment"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Menu'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "d-open-change",
+          "detail": "{ open: boolean }"
+        },
+        {
+          "name": "d-select",
+          "detail": "{ id: unknown; item: unknown }"
+        }
+      ],
+      "slots": [
+        "trigger"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tree",
+      "tags": [
+        "d-tree"
+      ],
+      "name_zh": "树形控件",
+      "name_en": "Tree",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "TreeNode[]",
+          "default": "[]",
+          "description": "Nodes and children"
+        },
+        {
+          "name": "expandedKeys",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Expanded node ids"
+        },
+        {
+          "name": "selectedKey",
+          "type": "string",
+          "default": "''",
+          "description": "Selected node id"
+        },
+        {
+          "name": "checkable",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "checkedKeys",
+          "type": "string[]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "draggable",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-check",
+          "detail": "{ keys: string[]; id: unknown; checked: unknown; node: unknown }"
+        },
+        {
+          "name": "d-drop",
+          "detail": "{ dragId: unknown; targetId: unknown; position: unknown }"
+        },
+        {
+          "name": "d-expand",
+          "detail": "{ keys: unknown }"
+        },
+        {
+          "name": "d-select",
+          "detail": "{ id: unknown; node: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-chart",
+      "tags": [
+        "d-chart"
+      ],
+      "name_zh": "图表",
+      "name_en": "Chart",
+      "category": "charts",
+      "props": [
+        {
+          "name": "type",
+          "type": "ChartType",
+          "default": "'line'",
+          "description": "Chart type"
+        },
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "default": "[]",
+          "description": "Data series"
+        },
+        {
+          "name": "categories",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Axis categories"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "showLegend",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show legend"
+        },
+        {
+          "name": "showGrid",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show grid"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-autocomplete",
+      "tags": [
+        "d-autocomplete"
+      ],
+      "name_zh": "自动完成",
+      "name_en": "AutoComplete",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Type to search…'",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Current value"
+        },
+        {
+          "name": "options",
+          "type": "AutoOption[]",
+          "default": "[]",
+          "description": "Suggestions with optional descriptions"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable input"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "allowFree",
+          "type": "boolean",
+          "default": "true",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: string }"
+        },
+        {
+          "name": "d-input",
+          "detail": "{ value: string }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-input-number",
+      "tags": [
+        "d-input-number"
+      ],
+      "name_zh": "数字输入框",
+      "name_en": "InputNumber",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": "0",
+          "description": "Current value"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "-Infinity",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "Infinity",
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": ""
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "''",
+          "description": "Trailing unit"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Error border"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        },
+        {
+          "name": "d-input",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-cascader",
+      "tags": [
+        "d-cascader"
+      ],
+      "name_zh": "级联选择",
+      "name_en": "Cascader",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Select a path…'",
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "CascaderOption[]",
+          "default": "[]",
+          "description": "Tree options with children"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Values for the full path"
+        },
+        {
+          "name": "separator",
+          "type": "string",
+          "default": "' / '",
+          "description": "Path separator"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable selection"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: string[]; options: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tree-select",
+      "tags": [
+        "d-tree-select"
+      ],
+      "name_zh": "树选择",
+      "name_en": "TreeSelect",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Select a node…'",
+          "description": "Placeholder"
+        },
+        {
+          "name": "options",
+          "type": "TreeSelectOption[]",
+          "default": "[]",
+          "description": "Nodes and children"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Selected node id"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable selection"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown; node: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-color-picker",
+      "tags": [
+        "d-color-picker"
+      ],
+      "name_zh": "颜色选择器",
+      "name_en": "ColorPicker",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "'#5b4bdc'",
+          "description": "Hex color"
+        },
+        {
+          "name": "presets",
+          "type": "string[]",
+          "default": "DEFAULT_PRESETS",
+          "description": "Preset swatches"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable selection"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-mentions",
+      "tags": [
+        "d-mentions"
+      ],
+      "name_zh": "提及",
+      "name_en": "Mentions",
+      "category": "forms",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "'Write a comment… use @ to mention'",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Text value"
+        },
+        {
+          "name": "options",
+          "type": "MentionOption[]",
+          "default": "[]",
+          "description": "Mentionable people"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": "3",
+          "description": "Textarea rows"
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: string; mention: unknown }"
+        },
+        {
+          "name": "d-input",
+          "detail": "{ value: string }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-form",
+      "tags": [
+        "d-form",
+        "d-form-item"
+      ],
+      "name_zh": "表单",
+      "name_en": "Form",
+      "category": "forms",
+      "props": [
+        {
+          "name": "layout",
+          "type": "'vertical' | 'horizontal'",
+          "default": "'vertical'",
+          "description": "Label placement"
+        },
+        {
+          "name": "labelWidth",
+          "type": "number",
+          "default": "120",
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": "20",
+          "description": "Row spacing"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-list",
+      "tags": [
+        "d-list"
+      ],
+      "name_zh": "列表",
+      "name_en": "List",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "ListItem[]",
+          "default": "[]",
+          "description": "Titles, descriptions, avatars and actions"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": "Skeleton rows"
+        },
+        {
+          "name": "loadable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show load more"
+        },
+        {
+          "name": "loadText",
+          "type": "string",
+          "default": "'Load more'",
+          "description": ""
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "'No items yet'",
+          "description": ""
+        },
+        {
+          "name": "loadingMore",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-action",
+          "detail": "{ id: unknown; action: unknown }"
+        },
+        {
+          "name": "d-load-more",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-collapse",
+      "tags": [
+        "d-collapse"
+      ],
+      "name_zh": "折叠面板",
+      "name_en": "Collapse",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "CollapseItem[]",
+          "default": "[]",
+          "description": "Titles, content and disabled state"
+        },
+        {
+          "name": "activeKeys",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Expanded ids"
+        },
+        {
+          "name": "accordion",
+          "type": "boolean",
+          "default": "false",
+          "description": "Allow only one open item"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ activeKeys: string[] }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-carousel",
+      "tags": [
+        "d-carousel"
+      ],
+      "name_zh": "走马灯",
+      "name_en": "Carousel",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "CarouselItem[]",
+          "default": "[]",
+          "description": "Titles, descriptions and tone"
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "default": "0",
+          "description": "Active slide"
+        },
+        {
+          "name": "autoplayInterval",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "default": "true",
+          "description": "Wrap around"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ index: unknown; item: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-image",
+      "tags": [
+        "d-image"
+      ],
+      "name_zh": "图片",
+      "name_en": "Image",
+      "category": "data",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "fit",
+          "type": "'cover' | 'contain'",
+          "default": "'cover'",
+          "description": "Object fit"
+        },
+        {
+          "name": "preview",
+          "type": "boolean",
+          "default": "true",
+          "description": "Enable zoom preview"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-qrcode",
+      "tags": [
+        "d-qrcode"
+      ],
+      "name_zh": "二维码",
+      "name_en": "QRCode",
+      "category": "data",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "Payload, up to about 108 bytes"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "132",
+          "description": "Edge length in pixels"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-watermark",
+      "tags": [
+        "d-watermark"
+      ],
+      "name_zh": "水印",
+      "name_en": "Watermark",
+      "category": "data",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "''",
+          "description": "Watermark text"
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": "36",
+          "description": "Tile spacing"
+        },
+        {
+          "name": "rotate",
+          "type": "number",
+          "default": "-20",
+          "description": "Rotation angle"
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "default": "0.08",
+          "description": "Opacity"
+        },
+        {
+          "name": "fontSize",
+          "type": "number",
+          "default": "13",
+          "description": ""
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-calendar",
+      "tags": [
+        "d-calendar"
+      ],
+      "name_zh": "日历",
+      "name_en": "Calendar",
+      "category": "data",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "default": "''",
+          "description": "ISO selected date"
+        },
+        {
+          "name": "view",
+          "type": "'month' | 'week'",
+          "default": "'month'",
+          "description": "Month or week view"
+        },
+        {
+          "name": "events",
+          "type": "CalendarOccurrence[]",
+          "default": "[]",
+          "description": "Dates and event titles"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "default": "'en-US'",
+          "description": "Month and weekday locale"
+        },
+        {
+          "name": "showViewSwitch",
+          "type": "boolean",
+          "default": "true",
+          "description": ""
+        },
+        {
+          "name": "monthLabel",
+          "type": "string",
+          "default": "'Month'",
+          "description": ""
+        },
+        {
+          "name": "weekLabel",
+          "type": "string",
+          "default": "'Week'",
+          "description": ""
+        },
+        {
+          "name": "todayLabel",
+          "type": "string",
+          "default": "'Today'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ date: unknown }"
+        },
+        {
+          "name": "d-event",
+          "detail": "{ event: unknown }"
+        },
+        {
+          "name": "d-month-change",
+          "detail": "{ month: unknown }"
+        },
+        {
+          "name": "d-view",
+          "detail": "{ view: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-menu",
+      "tags": [
+        "d-menu"
+      ],
+      "name_zh": "菜单",
+      "name_en": "Menu",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuEntry[]",
+          "default": "[]",
+          "description": "Items with icons, badges and children"
+        },
+        {
+          "name": "selectedKey",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "openKeys",
+          "type": "string[]",
+          "default": "[]",
+          "description": ""
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Collapse to an icon rail"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-open",
+          "detail": "{ openKeys: string[] }"
+        },
+        {
+          "name": "d-select",
+          "detail": "{ id: unknown; item: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-anchor",
+      "tags": [
+        "d-anchor"
+      ],
+      "name_zh": "锚点",
+      "name_en": "Anchor",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "AnchorItem[]",
+          "default": "[]",
+          "description": "Section ids and labels"
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "default": "''",
+          "description": "Scroll container selector"
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "default": "16",
+          "description": "Scroll offset"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ id: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-back-top",
+      "tags": [
+        "d-back-top"
+      ],
+      "name_zh": "回到顶部",
+      "name_en": "BackTop",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "target",
+          "type": "string",
+          "default": "''",
+          "description": "Scroll container selector"
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": "240",
+          "description": "Reveal threshold in pixels"
+        },
+        {
+          "name": "right",
+          "type": "number",
+          "default": "24",
+          "description": ""
+        },
+        {
+          "name": "bottom",
+          "type": "number",
+          "default": "24",
+          "description": ""
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "default": "false",
+          "description": "Stay inside the parent container"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Back to top'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-click",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-float-button",
+      "tags": [
+        "d-float-button"
+      ],
+      "name_zh": "悬浮按钮",
+      "name_en": "FloatButton",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "icon",
+          "type": "string",
+          "default": "'plus'",
+          "description": "Built-in icon"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": "Hover description"
+        },
+        {
+          "name": "shape",
+          "type": "'circle' | 'square'",
+          "default": "'circle'",
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "'default' | 'primary'",
+          "default": "'default'",
+          "description": "Emphasis"
+        },
+        {
+          "name": "badge",
+          "type": "number",
+          "default": "0",
+          "description": "Corner count"
+        },
+        {
+          "name": "fixed",
+          "type": "boolean",
+          "default": "false",
+          "description": "Fix to viewport"
+        },
+        {
+          "name": "right",
+          "type": "number",
+          "default": "24",
+          "description": ""
+        },
+        {
+          "name": "bottom",
+          "type": "number",
+          "default": "24",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-click",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-affix",
+      "tags": [
+        "d-affix"
+      ],
+      "name_zh": "固钉",
+      "name_en": "Affix",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "offsetTop",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "offsetBottom",
+          "type": "number",
+          "default": "-1",
+          "description": ""
+        },
+        {
+          "name": "root",
+          "type": "string",
+          "default": "''",
+          "description": "Scroll container selector"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ stuck: unknown }"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-popconfirm",
+      "tags": [
+        "d-popconfirm"
+      ],
+      "name_zh": "气泡确认框",
+      "name_en": "Popconfirm",
+      "category": "containers",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "default": "'Are you sure?'",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "default": "'Confirm'",
+          "description": ""
+        },
+        {
+          "name": "cancelText",
+          "type": "string",
+          "default": "'Cancel'",
+          "description": ""
+        },
+        {
+          "name": "placement",
+          "type": "'top' | 'bottom' | 'left' | 'right'",
+          "default": "'bottom'",
+          "description": "Placement"
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "default": "false",
+          "description": "Danger tone"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Controlled visibility"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-cancel",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "d-confirm",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-notification",
+      "tags": [
+        "d-notification"
+      ],
+      "name_zh": "通知提醒框",
+      "name_en": "Notification",
+      "category": "containers",
+      "props": [
+        {
+          "name": "inline",
+          "type": "boolean",
+          "default": "false",
+          "description": "Render in document flow"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-action",
+          "detail": "{ id: unknown; item: unknown }"
+        },
+        {
+          "name": "d-close",
+          "detail": "{ id: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-result",
+      "tags": [
+        "d-result"
+      ],
+      "name_zh": "结果页",
+      "name_en": "Result",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "status",
+          "type": "ResultStatus",
+          "default": "'info'",
+          "description": "Result type"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-spin",
+      "tags": [
+        "d-spin"
+      ],
+      "name_zh": "加载中",
+      "name_en": "Spin",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "default": "20",
+          "description": "Indicator size"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "tip",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "'accent' | 'neutral' | 'inverse'",
+          "default": "'accent'",
+          "description": "Color tone"
+        },
+        {
+          "name": "spinning",
+          "type": "boolean",
+          "default": "false",
+          "description": "Overlay the content"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tour",
+      "tags": [
+        "d-tour"
+      ],
+      "name_zh": "漫游式引导",
+      "name_en": "Tour",
+      "category": "containers",
+      "props": [
+        {
+          "name": "steps",
+          "type": "TourStep[]",
+          "default": "[]",
+          "description": "Target selector, title and description"
+        },
+        {
+          "name": "skipLabel",
+          "type": "string",
+          "default": "'Skip'",
+          "description": ""
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "default": "'Back'",
+          "description": ""
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "'Next'",
+          "description": ""
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "default": "'Done'",
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "default": "0",
+          "description": "Current step index"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ current: unknown; step: unknown }"
+        },
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-space",
+      "tags": [
+        "d-space"
+      ],
+      "name_zh": "间距",
+      "name_en": "Space",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "Direction"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end' | 'baseline'",
+          "default": "'center'",
+          "description": "Cross-axis alignment"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "default": "false",
+          "description": "Allow wrapping"
+        },
+        {
+          "name": "size",
+          "type": "SpaceSize",
+          "default": "'md'",
+          "description": "Semantic size or pixels"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-flex",
+      "tags": [
+        "d-flex"
+      ],
+      "name_zh": "弹性布局",
+      "name_en": "Flex",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "direction",
+          "type": "'row' | 'column'",
+          "default": "'row'",
+          "description": "Main axis"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end' | 'stretch' | 'baseline'",
+          "default": "'center'",
+          "description": "Cross-axis alignment"
+        },
+        {
+          "name": "justify",
+          "type": "'start' | 'center' | 'end' | 'between' | 'around'",
+          "default": "'start'",
+          "description": "Main-axis distribution"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "FlexGap",
+          "default": "'md'",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop",
+        "@ui-kit/mobile"
+      ],
+      "tag": "d-grid",
+      "tags": [
+        "d-grid",
+        "m-grid"
+      ],
+      "name_zh": "栅格",
+      "name_en": "Grid",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "default": "0",
+          "description": "Fixed columns; 0 is adaptive (desktop)"
+        },
+        {
+          "name": "minColumn",
+          "type": "string",
+          "default": "'200px'",
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "number | string",
+          "default": "'var(--ui-space-4)'",
+          "description": ""
+        },
+        {
+          "name": "dense",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "fill",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "border",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "square",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-divider",
+      "tags": [
+        "d-divider"
+      ],
+      "name_zh": "分割线",
+      "name_en": "Divider",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "type",
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "Orientation"
+        },
+        {
+          "name": "align",
+          "type": "'center' | 'start' | 'end'",
+          "default": "'center'",
+          "description": "Label alignment"
+        },
+        {
+          "name": "dashed",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "inset",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-transfer",
+      "tags": [
+        "d-transfer"
+      ],
+      "name_zh": "穿梭框",
+      "name_en": "Transfer",
+      "category": "data",
+      "props": [
+        {
+          "name": "items",
+          "type": "TransferItem[]",
+          "default": "[]",
+          "description": "All candidates with descriptions"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Keys on the selected side"
+        },
+        {
+          "name": "leftTitle",
+          "type": "string",
+          "default": "'Available'",
+          "description": ""
+        },
+        {
+          "name": "rightTitle",
+          "type": "string",
+          "default": "'Selected'",
+          "description": ""
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "default": "'Search'",
+          "description": ""
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "'No items'",
+          "description": ""
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "default": "true",
+          "description": ""
+        },
+        {
+          "name": "showCount",
+          "type": "boolean",
+          "default": "true",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable moving"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown; moved: unknown; direction: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-splitter",
+      "tags": [
+        "d-splitter"
+      ],
+      "name_zh": "分隔面板",
+      "name_en": "Splitter",
+      "category": "data",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "default": "'horizontal'",
+          "description": "Split orientation"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": "50",
+          "description": "First pane percentage"
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "15",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "85",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable dragging"
+        }
+      ],
+      "events": [
+        {
+          "name": "d-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [
+        "start",
+        "end"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-comment",
+      "tags": [
+        "d-comment"
+      ],
+      "name_zh": "评论",
+      "name_en": "Comment",
+      "category": "data",
+      "props": [
+        {
+          "name": "comments",
+          "type": "CommentItem[]",
+          "default": "[]",
+          "description": "Author, time, content, likes and replies"
+        },
+        {
+          "name": "replyLabel",
+          "type": "string",
+          "default": "'Reply'",
+          "description": ""
+        },
+        {
+          "name": "likeLabel",
+          "type": "string",
+          "default": "'Like'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-like",
+          "detail": "{ id: unknown; likes: unknown }"
+        },
+        {
+          "name": "d-reply",
+          "detail": "{ id: unknown; author: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-tag",
+      "tags": [
+        "d-tag"
+      ],
+      "name_zh": "标签",
+      "name_en": "Tag",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "tone",
+          "type": "'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info'",
+          "default": "'default'",
+          "description": "Semantic tone"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "default": "'sm'",
+          "description": ""
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a remove button"
+        },
+        {
+          "name": "round",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": "false",
+          "description": "Leading status dot"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "d-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/desktop"
+      ],
+      "tag": "d-avatar-group",
+      "tags": [
+        "d-avatar-group"
+      ],
+      "name_zh": "头像组",
+      "name_en": "Avatar group",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "items",
+          "type": "AvatarGroupItem[]",
+          "default": "[]",
+          "description": "Names with optional images"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "4",
+          "description": "Maximum visible avatars"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "default": "32",
+          "description": "Avatar diameter"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "default": "0",
+          "description": "Total count for +N"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-picker",
+      "tags": [
+        "m-picker"
+      ],
+      "name_zh": "滚轮选择器",
+      "name_en": "Picker",
+      "category": "forms",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": "false",
+          "description": "Control visibility"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "'Select'",
+          "description": ""
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "default": "'Done'",
+          "description": ""
+        },
+        {
+          "name": "cancelText",
+          "type": "string",
+          "default": "'Cancel'",
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "PickerColumn[]",
+          "default": "[]",
+          "description": "One or more option columns"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "default": "[]",
+          "description": "Selected value per column"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "closeOnConfirm",
+          "type": "boolean",
+          "default": "true",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-cancel",
+          "detail": "{ value: string[] }"
+        },
+        {
+          "name": "m-change",
+          "detail": "{ value: unknown; column: unknown; option: unknown }"
+        },
+        {
+          "name": "m-confirm",
+          "detail": "{ value: string[] }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-pull-refresh",
+      "tags": [
+        "m-pull-refresh"
+      ],
+      "name_zh": "下拉刷新",
+      "name_en": "PullRefresh",
+      "category": "containers",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable pulling"
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "default": "56",
+          "description": "Refresh distance"
+        },
+        {
+          "name": "pullText",
+          "type": "string",
+          "default": "'Pull to refresh'",
+          "description": ""
+        },
+        {
+          "name": "releaseText",
+          "type": "string",
+          "default": "'Release to refresh'",
+          "description": ""
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "default": "'Refreshing…'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-refresh",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-notice-bar",
+      "tags": [
+        "m-notice-bar"
+      ],
+      "name_zh": "通知栏",
+      "name_en": "NoticeBar",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "default": "''",
+          "description": "Notice text"
+        },
+        {
+          "name": "tone",
+          "type": "'info' | 'success' | 'warning' | 'error'",
+          "default": "'info'",
+          "description": "Tone"
+        },
+        {
+          "name": "marquee",
+          "type": "boolean",
+          "default": "false",
+          "description": "Marquee long text"
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "actionText",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "marqueeDuration",
+          "type": "string",
+          "default": "'16s'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-click",
+          "detail": "Record<string, never>"
+        },
+        {
+          "name": "m-close",
+          "detail": "Record<string, never>"
+        }
+      ],
+      "slots": [
+        "default"
+      ],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-index-bar",
+      "tags": [
+        "m-index-bar"
+      ],
+      "name_zh": "索引栏",
+      "name_en": "IndexBar",
+      "category": "navigation",
+      "props": [
+        {
+          "name": "groups",
+          "type": "IndexGroup[]",
+          "default": "[]",
+          "description": "Letters and items"
+        }
+      ],
+      "events": [
+        {
+          "name": "m-select",
+          "detail": "{ letter: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-stepper",
+      "tags": [
+        "m-stepper"
+      ],
+      "name_zh": "步进器",
+      "name_en": "Stepper",
+      "category": "forms",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": "1",
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "99",
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": ""
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "default": "0",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable adjustment"
+        },
+        {
+          "name": "size",
+          "type": "'md' | 'sm'",
+          "default": "'md'",
+          "description": "Size"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Quantity'",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-change",
+          "detail": "{ value: unknown }"
+        }
+      ],
+      "slots": [],
+      "since": "0.1.0"
+    },
+    {
+      "package": [
+        "@ui-kit/mobile"
+      ],
+      "tag": "m-grid",
+      "tags": [
+        "m-grid",
+        "m-grid-item"
+      ],
+      "name_zh": "九宫格",
+      "name_en": "Mobile grid",
+      "category": "essentials",
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "default": "4",
+          "description": "Columns per row (1–6)"
+        },
+        {
+          "name": "border",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "square",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "badge",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        }
+      ],
+      "events": [
+        {
+          "name": "m-click",
+          "detail": "{ label: string }"
+        }
+      ],
+      "slots": [
+        "default",
+        "icon"
+      ],
+      "since": "0.1.0"
+    }
+  ]
+}

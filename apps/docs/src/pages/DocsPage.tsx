@@ -8,6 +8,7 @@ const toc: TocItem[] = [
   { id: 'usage', zh: '最小示例', en: 'Usage' },
   { id: 'docs', zh: '运行文档', en: 'Run the docs' },
   { id: 'principles', zh: '落地原则', en: 'Principles' },
+  { id: 'ai', zh: 'AI 接入', en: 'AI setup' },
 ];
 
 export function DocsPage() {
@@ -144,6 +145,43 @@ pnpm verify:docs   # Playwright checks and screenshots`}
             <li>{t('所有交互元素保留键盘路径与清晰焦点环。', 'Every interactive element keeps a keyboard path and a visible focus ring.')}</li>
             <li>{t('动效只解释状态变化，并为 prefers-reduced-motion 提供回退。', 'Motion only explains a state change, with a fallback for prefers-reduced-motion.')}</li>
           </ul>
+        </section>
+
+        <section id="ai" className="doc-section">
+          <h2>{t('AI 接入', 'AI setup')}</h2>
+          <p>
+            {t(
+              '仓库根 AGENTS.md 是硬规则，components.manifest.json 是 83 个组件的机器可读清单，站点根目录的 llms.txt 与 llms-full.txt 供检索型助手抓取。完整说明见 docs/AI-USAGE.md。',
+              'The repo-root AGENTS.md holds the hard rules, components.manifest.json lists all 83 components, and llms.txt / llms-full.txt at the site root serve retrieval-based assistants. Full instructions live in docs/AI-USAGE.md.',
+            )}
+          </p>
+          <p>
+            <a href="https://github.com/anhuitanfei/acme-ui/blob/main/AGENTS.md">AGENTS.md</a>
+            {' · '}
+            <a href="https://github.com/anhuitanfei/acme-ui/blob/main/components.manifest.json">components.manifest.json</a>
+            {' · '}
+            <a href="./llms.txt">llms.txt</a>
+            {' · '}
+            <a href="./llms-full.txt">llms-full.txt</a>
+            {' · '}
+            <a href="https://github.com/anhuitanfei/acme-ui/blob/main/docs/AI-USAGE.md">docs/AI-USAGE.md</a>
+          </p>
+          <CodeBlock
+            label=".cursor/rules/ui-kit.mdc"
+            code={`---
+description: Acme UI Kit 组件与硬规则
+globs: ["src/**/*.{ts,tsx,js,jsx,vue,html}"]
+alwaysApply: true
+---
+使用前先读 AGENTS.md 与 components.manifest.json；d-* 桌面、m-* 移动，
+数组/对象走 property，布尔属性不写 ="false"，移动事件用 m-*。`}
+          />
+          <CodeBlock
+            label="CLAUDE.md / .github/copilot-instructions.md / .qoder/rules/ui-kit.md"
+            code={`# Claude Code: @AGENTS.md
+# Copilot: 指向 https://raw.githubusercontent.com/anhuitanfei/acme-ui/main/AGENTS.md
+# Qoder: trigger: always_on + 引用 AGENTS.md 与 components.manifest.json`}
+          />
         </section>
       </article>
     </DocsShell>

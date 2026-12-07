@@ -1,0 +1,134 @@
+# Acme UI Kit
+
+> 双平台 Web Components 组件库：@ui-kit/desktop 提供 d-* 桌面元素，@ui-kit/mobile 提供 m-* 移动元素，@ui-kit/react 与 @ui-kit/vue 提供可选适配层。文档站使用 hash 路由。
+
+## 接入与规则
+
+- [快速开始](https://anhuitanfei.github.io/acme-ui/#/docs): 安装、入口与最小示例
+- [接入指南](https://anhuitanfei.github.io/acme-ui/#/guide): 原生 HTML、React、Vue 三份完整代码
+- [AI 接入](https://github.com/anhuitanfei/acme-ui/blob/main/docs/AI-USAGE.md): Cursor、Claude Code、Copilot、Qoder 的引用方式
+- [AGENTS.md](https://github.com/anhuitanfei/acme-ui/blob/main/AGENTS.md): 给编码助手的硬规则与最小正确示例
+- [components.manifest.json](https://github.com/anhuitanfei/acme-ui/blob/main/components.manifest.json): 83 个组件的机器可读清单
+- [llms-full.txt](https://anhuitanfei.github.io/acme-ui/llms-full.txt): 全部组件、props、事件与插槽的紧凑文本
+
+## 组件总览
+
+- [全部组件](https://anhuitanfei.github.io/acme-ui/#/components): 按分类浏览 83 个组件页面
+- [设计原则](https://anhuitanfei.github.io/acme-ui/#/design): 双平台语言、字体、颜色与动效
+
+## 常用 Essentials
+
+- [开关 Switch](https://anhuitanfei.github.io/acme-ui/#/components/switch): 立即生效的二元设置，移动端使用 51 × 31 的触控比例。
+- [徽标 Badge](https://anhuitanfei.github.io/acme-ui/#/components/badge): 低饱和的状态标记，颜色只表达语气，不抢主内容。
+- [头像 Avatar](https://anhuitanfei.github.io/acme-ui/#/components/avatar): 首字母底色由名字稳定派生，存在感弱于内容本身。
+- [警告提示 Alert](https://anhuitanfei.github.io/acme-ui/#/components/alert): 四条语义色提示，可关闭；移动端为 270px 系统式警告框。
+- [进度条 Progress](https://anhuitanfei.github.io/acme-ui/#/components/progress): 线性与环形进度，支持确定值、加载中与四种语义色。
+- [结果页 Result](https://anhuitanfei.github.io/acme-ui/#/components/result): 成功、错误、警告与信息四种结果页，图标色只做语气提示。
+- [加载中 Spin](https://anhuitanfei.github.io/acme-ui/#/components/spin): 区域加载指示，可选文案与覆盖层；减少动态时降速而非消失。
+- [间距 Space](https://anhuitanfei.github.io/acme-ui/#/components/space): 用语义尺寸控制子项间距，横向、纵向与换行都可组合。
+- [弹性布局 Flex](https://anhuitanfei.github.io/acme-ui/#/components/flex): 一行声明完成方向、对齐、换行与间距，适合工具条与卡片头部。
+- [栅格 Grid](https://anhuitanfei.github.io/acme-ui/#/components/grid): 桌面为自适应栅格，移动为图标宫格；窄屏自动降列而不横向溢出。
+- [分割线 Divider](https://anhuitanfei.github.io/acme-ui/#/components/divider): 水平或垂直分隔线，可带居中文字、虚线与内缩。
+- [标签 Tag](https://anhuitanfei.github.io/acme-ui/#/components/tag): 低存在感的分类标签，可关闭、带圆点或描边，六种语义语气。
+- [头像组 Avatar group](https://anhuitanfei.github.io/acme-ui/#/components/avatar-group): 重叠头像与 +N 计数，悬停抬起单个头像查看姓名。
+- [通知栏 NoticeBar](https://anhuitanfei.github.io/acme-ui/#/components/notice-bar): 页内通告条，四种语气、可滚动、可关闭并带一个行内操作。
+- [九宫格 Mobile grid](https://anhuitanfei.github.io/acme-ui/#/components/mobile-grid): 图标宫格入口，支持分隔线、角标、禁用与正方形格子。
+
+## 表单 Forms
+
+- [输入框 Input](https://anhuitanfei.github.io/acme-ui/#/components/input): 安静的输入容器，聚焦时才出现清晰的强调色轮廓。
+- [选择器 Select](https://anhuitanfei.github.io/acme-ui/#/components/select): 带分组和键盘导航的桌面选择器，弹层轻而克制。
+- [复选框 Checkbox](https://anhuitanfei.github.io/acme-ui/#/components/checkbox): 勾选时描边路径逐段绘制，而不是整块颜色闪过。
+- [单选框 Radio](https://anhuitanfei.github.io/acme-ui/#/components/radio): 单选点从中心轻微放大，组内保持单一选择。
+- [搜索框 Search field](https://anhuitanfei.github.io/acme-ui/#/components/search-field): 工具栏内的搜索入口，右侧提示全局快捷键。
+- [搜索栏 Search bar](https://anhuitanfei.github.io/acme-ui/#/components/search-bar): 36px 圆角搜索框，聚焦时展开可选的取消按钮。
+- [滑动输入条 Slider](https://anhuitanfei.github.io/acme-ui/#/components/slider): 拖动或键盘调整数值，轨道填充让当前比例始终清晰。
+- [日期选择器 Date picker](https://anhuitanfei.github.io/acme-ui/#/components/date-picker): 桌面为锚定日历弹层，移动为底部日历面板；键盘与触控路径一致。
+- [上传 Upload](https://anhuitanfei.github.io/acme-ui/#/components/upload): 拖拽或浏览上传，文件列表展示进度、完成与失败状态。
+- [评分 Rating](https://anhuitanfei.github.io/acme-ui/#/components/rating): 星级评分，悬停预览、键盘调整，只读时保持清晰数值。
+- [自动完成 AutoComplete](https://anhuitanfei.github.io/acme-ui/#/components/autocomplete): 输入时过滤建议，高亮命中片段；方向键与 Enter 完成选择。
+- [数字输入框 InputNumber](https://anhuitanfei.github.io/acme-ui/#/components/input-number): 带步进按钮的数值输入，自动收敛到范围并支持精度与单位。
+- [级联选择 Cascader](https://anhuitanfei.github.io/acme-ui/#/components/cascader): 多列层级选择，路径以面包屑式文本回填到触发器。
+- [树选择 TreeSelect](https://anhuitanfei.github.io/acme-ui/#/components/tree-select): 下拉中的可展开树，适合目录、组织与分类选择。
+- [颜色选择器 ColorPicker](https://anhuitanfei.github.io/acme-ui/#/components/color-picker): 预设色板与十六进制输入并存，原生取色器兜底。
+- [提及 Mentions](https://anhuitanfei.github.io/acme-ui/#/components/mentions): 在文本中输入 @ 唤起成员列表，插入后继续自然书写。
+- [表单 Form](https://anhuitanfei.github.io/acme-ui/#/components/form): 垂直与水平两种排布，标签、必填、提示与错误共享同一条基线。
+- [滚轮选择器 Picker](https://anhuitanfei.github.io/acme-ui/#/components/picker): 从底部升起的滚轮选择器，支持多列、取消与完成。
+- [步进器 Stepper](https://anhuitanfei.github.io/acme-ui/#/components/stepper): 数量步进器，44pt 减号与加号分列两侧，中间可直接编辑。
+
+## 按钮 Buttons
+
+- [按钮 Button](https://anhuitanfei.github.io/acme-ui/#/components/button): 一行主操作，层级由填充强度而不是阴影表达。
+- [分段控制器 Segmented](https://anhuitanfei.github.io/acme-ui/#/components/segmented): 轻量视图切换，滑块在 240ms 内移动而不是重新绘制。
+- [右键菜单 Context menu](https://anhuitanfei.github.io/acme-ui/#/components/context-menu): 按指针位置出现的短菜单，危险操作固定为红色。
+- [下拉菜单 Dropdown](https://anhuitanfei.github.io/acme-ui/#/components/dropdown): 触发器下方的菜单，支持禁用项、危险项与完整键盘导航。
+
+## 框架 Frameworks
+
+- [侧边栏 Sidebar](https://anhuitanfei.github.io/acme-ui/#/components/sidebar): 248px 分组导航，选中项左侧有 2px 强调条。
+- [工具栏 Toolbar](https://anhuitanfei.github.io/acme-ui/#/components/toolbar): 52px 顶栏：标题、搜索、操作与头像共用一条发丝线。
+- [导航栏 Nav bar](https://anhuitanfei.github.io/acme-ui/#/components/nav-bar): 44px 导航栏，大标题 34px，滚动 24px 后收起为居中标题。
+- [标签栏 Tab bar](https://anhuitanfei.github.io/acme-ui/#/components/tab-bar): 49px 底部导航，顶部发丝线、安全区自动留白。
+
+## 导航 Navigation
+
+- [标签页 Tabs](https://anhuitanfei.github.io/acme-ui/#/components/tabs): 同一页面的平行视图，2px 指示条跟随选中项滑动。
+- [分页 Pagination](https://anhuitanfei.github.io/acme-ui/#/components/pagination): 带省略号的页码窗口，当前页用 9% 强调色底而不是实心块。
+- [滑动操作 Swipe action](https://anhuitanfei.github.io/acme-ui/#/components/swipe-action): 左滑露出删除与更多，超过 30% 才吸附展开，否则回弹。
+- [步骤条 Steps](https://anhuitanfei.github.io/acme-ui/#/components/steps): 把多步流程拆成可读的进度轨道，已完成、当前与待办一眼可辨。
+- [面包屑 Breadcrumbs](https://anhuitanfei.github.io/acme-ui/#/components/breadcrumbs): 轻量的层级路径，最后一项标记为当前页面。
+- [树形控件 Tree](https://anhuitanfei.github.io/acme-ui/#/components/tree): 可展开的文件或层级树，方向键完成展开、折叠与选择。
+- [菜单 Menu](https://anhuitanfei.github.io/acme-ui/#/components/menu): 多级纵向菜单，支持图标、徽标与折叠为图标栏。
+- [锚点 Anchor](https://anhuitanfei.github.io/acme-ui/#/components/anchor): 滚动监听的高亮目录，点击平滑滚动并避开固定顶栏。
+- [回到顶部 BackTop](https://anhuitanfei.github.io/acme-ui/#/components/back-top): 滚动超过阈值后浮现，平滑回到顶部，可限制在某个容器内。
+- [悬浮按钮 FloatButton](https://anhuitanfei.github.io/acme-ui/#/components/float-button): 悬浮的单一动作入口，支持描述气泡、徽标与固定定位。
+- [固钉 Affix](https://anhuitanfei.github.io/acme-ui/#/components/affix): 滚动到阈值后把内容钉在顶部或底部，并暴露吸顶状态。
+- [索引栏 IndexBar](https://anhuitanfei.github.io/acme-ui/#/components/index-bar): 字母索引列与分组滚动联动，拖动右侧字母显示放大气泡。
+
+## 容器 Containers
+
+- [对话框 Dialog](https://anhuitanfei.github.io/acme-ui/#/components/dialog): 居中的确认与编辑层，遮罩轻微模糊，出现时只上浮 6px。
+- [抽屉 Sheet](https://anhuitanfei.github.io/acme-ui/#/components/sheet): 桌面从右侧滑入，移动端从底部升起并可下拉关闭。
+- [轻提示 Toast](https://anhuitanfei.github.io/acme-ui/#/components/toast): 不打断操作的短反馈，进度条随停留时间收缩。
+- [文字提示 Tooltip](https://anhuitanfei.github.io/acme-ui/#/components/tooltip): 悬停或聚焦 120ms 后出现的短标签，只解释，不承载操作。
+- [动作面板 Action sheet](https://anhuitanfei.github.io/acme-ui/#/components/action-sheet): 从底部升起的操作列表，取消按钮单独成组。
+- [气泡卡片 Popover](https://anhuitanfei.github.io/acme-ui/#/components/popover): 锚定触发器的轻量浮层，180ms 缩放淡入，失焦或 Esc 关闭。
+- [气泡确认框 Popconfirm](https://anhuitanfei.github.io/acme-ui/#/components/popconfirm): 锚定在触发器旁的小确认层，四个方位、危险语气与焦点管理。
+- [通知提醒框 Notification](https://anhuitanfei.github.io/acme-ui/#/components/notification): 带标题、正文与操作的通知队列，最多同时三条并自动收起。
+- [漫游式引导 Tour](https://anhuitanfei.github.io/acme-ui/#/components/tour): 逐步引导：聚光灯挖空目标，面板随步骤移动并支持跳过。
+- [下拉刷新 PullRefresh](https://anhuitanfei.github.io/acme-ui/#/components/pull-refresh): 下拉刷新容器，箭头随距离旋转，越过阈值后进入加载态。
+
+## 数据展示 Data display
+
+- [表格 Table](https://anhuitanfei.github.io/acme-ui/#/components/table): 44px 行高、粘性表头、可调列宽；悬停只用 4% 底色，没有斑马纹。
+- [列表项 List cell](https://anhuitanfei.github.io/acme-ui/#/components/list-cell): 56 / 64pt 行高，分隔线从 16px 处内缩，整行按压高亮 6%。
+- [骨架屏 Skeleton](https://anhuitanfei.github.io/acme-ui/#/components/skeleton): 加载占位保持布局稳定，1.4s 微光在减少动效时自动静止。
+- [空状态 Empty](https://anhuitanfei.github.io/acme-ui/#/components/empty): 空状态用极简线稿插画与一句可行动的说明，不使用表情符号。
+- [统计数值 Statistic](https://anhuitanfei.github.io/acme-ui/#/components/statistic): 单一指标的紧凑呈现，数值使用等宽数字与克制的趋势色。
+- [描述列表 Description list](https://anhuitanfei.github.io/acme-ui/#/components/description-list): 键值对详情以 dl 语义排列，可带边框并跨列。
+- [时间轴 Timeline](https://anhuitanfei.github.io/acme-ui/#/components/timeline): 按时间排列的事件轨迹，节点颜色表达状态而不喧宾夺主。
+- [列表 List](https://anhuitanfei.github.io/acme-ui/#/components/list): 带头像、描述与操作的记录列表，支持骨架加载与加载更多。
+- [折叠面板 Collapse](https://anhuitanfei.github.io/acme-ui/#/components/collapse): 手风琴与多开两种模式，高度动画沿 240ms 标准曲线。
+- [走马灯 Carousel](https://anhuitanfei.github.io/acme-ui/#/components/carousel): 渐隐轮播，圆点、前后按钮与可选自动播放；减少动态时停用自动切换。
+- [图片 Image](https://anhuitanfei.github.io/acme-ui/#/components/image): 带骨架与失败占位的图片，点击进入全屏预览并支持 Esc 关闭。
+- [二维码 QRCode](https://anhuitanfei.github.io/acme-ui/#/components/qrcode): 内置编码器的真实二维码，支持短链接与说明文字。
+- [水印 Watermark](https://anhuitanfei.github.io/acme-ui/#/components/watermark): 平铺文字水印，字号、间距、旋转与透明度均可控。
+- [日历 Calendar](https://anhuitanfei.github.io/acme-ui/#/components/calendar): 月与周两种视图，事件点与事件条共存，键盘按天移动。
+- [穿梭框 Transfer](https://anhuitanfei.github.io/acme-ui/#/components/transfer): 双栏穿梭选择，支持搜索、全选、禁用项与移动方向反馈。
+- [分隔面板 Splitter](https://anhuitanfei.github.io/acme-ui/#/components/splitter): 可拖动分栏，键盘方向键微调，分隔条有明确的抓握反馈。
+- [评论 Comment](https://anhuitanfei.github.io/acme-ui/#/components/comment): 带回复层级的评论流，点赞与回复保留条目上下文。
+
+## 图表 Charts
+
+- [图表 Chart](https://anhuitanfei.github.io/acme-ui/#/components/chart): 纯 SVG 的折线、面积、柱状与环形图，不依赖任何图表库。
+
+## AI AI
+
+- [命令面板 Command palette](https://anhuitanfei.github.io/acme-ui/#/components/command-palette): 640px 居中面板，30px 模糊背景，方向键与 Enter 完成一切。
+
+## 事件与变更
+
+- [事件表](https://github.com/anhuitanfei/acme-ui/blob/main/docs/EVENTS.md): 全部 d-* / m-* 事件、detail 结构与旧事件别名
+- [事件表（指南内）](https://anhuitanfei.github.io/acme-ui/#/guide): 可筛选的事件表
+- [CHANGELOG v5.2](https://github.com/anhuitanfei/acme-ui/blob/main/CHANGELOG-v5.2.md): 按需入口、自动 token、适配层与事件统一
+

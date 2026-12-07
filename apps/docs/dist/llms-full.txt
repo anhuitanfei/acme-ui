@@ -1,0 +1,845 @@
+# Acme UI Kit — 组件全量清单
+
+> 83 个组件。package 为包名数组；tag 是首选标签，tags 是同一组件页覆盖的全部标签。props 来自源码 @property 声明，events 来自 emit 调用，slots 来自模板。完整说明见 https://anhuitanfei.github.io/acme-ui/#/guide。
+
+## 安装与入口
+
+- 安装：npm i /path/to/ui-kit-tokens-0.2.0.tgz ui-kit-desktop-0.2.0.tgz ui-kit-mobile-0.2.0.tgz；React/Vue 另加 ui-kit-react-0.2.0.tgz 或 ui-kit-vue-0.2.0.tgz
+- 入口：import "@ui-kit/desktop/button"（按需，自动注入 token）；import "@ui-kit/desktop"（全量）
+- 关闭自动 token：@ui-kit/desktop/without-tokens + @ui-kit/tokens/tokens.css
+- 可选基础层：@ui-kit/tokens/base.css（box-sizing、body 字体与背景、:focus-visible）
+- 声明属性用 property（.columns=${array} / React camelCase / Vue :columns），布尔属性只在为 true 时书写
+- 桌面事件 d-*，移动事件 m-*，detail 见下方；移动旧 d-* 仅为 deprecated 别名
+
+## 组件
+
+## 按钮 Button (d-button)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-button, m-button
+- category: buttons; since: 0.1.0
+- purpose: 一行主操作，层级由填充强度而不是阴影表达。
+- props: variant: ButtonVariant = 'secondary' (Visual emphasis); size: ButtonSize = 'md' (28/32px desktop, 44/50px mobile); disabled: boolean = false (Disable interaction); block: boolean = false (Fill the available width); loading: boolean = false (Show progress and suppress press)
+- events: none
+- slots: icon, default
+
+## 输入框 Input (d-input)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-input, m-input
+- category: forms; since: 0.1.0
+- purpose: 安静的输入容器，聚焦时才出现清晰的强调色轮廓。
+- props: label: string = '' (Field label); hint: string = '' (Hint or error message); value: string = '' (Current value); placeholder: string = ''; type: 'text' | 'email' | 'password' | 'search' | 'url' = 'text'; disabled: boolean = false; invalid: boolean = false (Show error border and color); clearable: boolean = false (Show a clear button when filled); inset: boolean = false
+- events: d-change { value: string }; d-input { value: string }; m-input { value: string }
+- slots: icon
+
+## 选择器 Select (d-select)
+
+- package: @ui-kit/desktop
+- tags: d-select
+- category: forms; since: 0.1.0
+- purpose: 带分组和键盘导航的桌面选择器，弹层轻而克制。
+- props: label: string = '' (Label above the trigger); placeholder: string = 'Select…'; options: SelectOption[] = [] (Option array, optionally grouped); value: string = '' (Selected value); disabled: boolean = false (Prevent opening)
+- events: d-change { value: unknown; option: unknown }
+- slots: none
+
+## 开关 Switch (d-switch)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-switch, m-switch
+- category: essentials; since: 0.1.0
+- purpose: 立即生效的二元设置，移动端使用 51 × 31 的触控比例。
+- props: checked: boolean = false (On/off state); disabled: boolean = false (Prevent toggling); label: string = '' (Optional desktop text label)
+- events: d-change { checked: boolean }; m-change { checked: boolean }
+- slots: none
+
+## 复选框 Checkbox (d-checkbox)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-checkbox, m-checkbox
+- category: forms; since: 0.1.0
+- purpose: 勾选时描边路径逐段绘制，而不是整块颜色闪过。
+- props: checked: boolean = false (Checked state); disabled: boolean = false (Disable interaction); label: string = '' (Label after the box)
+- events: d-change { checked: boolean }; m-change { checked: boolean }
+- slots: none
+
+## 单选框 Radio (d-radio)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-radio, d-radio-group, m-radio-group
+- category: forms; since: 0.1.0
+- purpose: 单选点从中心轻微放大，组内保持单一选择。
+- props: checked: boolean = false (Checked state on desktop radio); disabled: boolean = false; label: string = '' (Group label); value: string = '' (Option value / group value); name: string = ''; orientation: 'vertical' | 'horizontal' = 'vertical'; options: RadioOption[] = [] (Mobile group options)
+- events: d-change { value: string }; m-change { value: unknown }
+- slots: default
+
+## 分段控制器 Segmented (d-segmented)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-segmented, m-segmented
+- category: buttons; since: 0.1.0
+- purpose: 轻量视图切换，滑块在 240ms 内移动而不是重新绘制。
+- props: options: SegmentOption[] = [] (Segment labels and values); value: string = '' (Active segment); disabled: boolean = false (Disable switching)
+- events: d-change { value: unknown }; m-change { value: unknown }
+- slots: none
+
+## 表格 Table (d-table)
+
+- package: @ui-kit/desktop
+- tags: d-table
+- category: data; since: 0.1.0
+- purpose: 44px 行高、粘性表头、可调列宽；悬停只用 4% 底色，没有斑马纹。
+- props: columns: TableColumn[] = [] (Column definitions and widths); rows: TableRow[] = [] (Data rows keyed by id); selectedKeys: Array<string | number> = [] (Controlled selected keys); keyField: string = 'id'; selectable: boolean = false (Show selection column and batch bar); resizable: boolean = false (Enable column resizing); loading: boolean = false (Render skeleton rows); emptyTitle: string = 'No results'; emptyHint: string = 'Try adjusting your search or filters.'; clearLabel: string = 'Clear'; countSuffix: string = 'selected'; filters: Record<string, string> = {}; paginated: boolean = false; pageSize: number = 5; pageSizes: number[] = [5, 10, 20]
+- events: d-column-resize { index: unknown; width: unknown }; d-filter { key: unknown; value: unknown; filters: Record<string, string> }; d-page-change { page: unknown; pageSize: number }; d-row-menu { key: unknown; row: unknown; x: unknown; y: unknown }; d-selection-change { keys: Array<string | number> }; d-sort { key: unknown; direction: unknown }
+- slots: batch
+
+## 对话框 Dialog (d-dialog)
+
+- package: @ui-kit/desktop
+- tags: d-dialog
+- category: containers; since: 0.1.0
+- purpose: 居中的确认与编辑层，遮罩轻微模糊，出现时只上浮 6px。
+- props: open: boolean = false (Control visibility); title: string = '' (Dialog title); description: string = '' (Supporting description); dismissible: boolean = true (Allow Esc and scrim dismissal)
+- events: d-close Record<string, never>
+- slots: default, footer
+
+## 抽屉 Sheet (d-sheet)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-sheet, m-sheet
+- category: containers; since: 0.1.0
+- purpose: 桌面从右侧滑入，移动端从底部升起并可下拉关闭。
+- props: open: boolean = false (Control visibility); title: string = '' (Panel title); detent: 'medium' | 'large' = 'medium'
+- events: d-close Record<string, never>; m-close Record<string, never>
+- slots: default, footer
+
+## 轻提示 Toast (d-toast-stack)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-toast-stack, m-toast-stack
+- category: containers; since: 0.1.0
+- purpose: 不打断操作的短反馈，进度条随停留时间收缩。
+- props: placement: 'top' | 'bottom' = 'top'
+- events: none
+- slots: none
+
+## 文字提示 Tooltip (d-tooltip)
+
+- package: @ui-kit/desktop
+- tags: d-tooltip
+- category: containers; since: 0.1.0
+- purpose: 悬停或聚焦 120ms 后出现的短标签，只解释，不承载操作。
+- props: content: string = '' (Tooltip text); placement: TooltipPlacement = 'top'; maxWidth: number = 240; arrow: boolean = false; disabled: boolean = false
+- events: none
+- slots: default
+
+## 标签页 Tabs (d-tabs)
+
+- package: @ui-kit/desktop
+- tags: d-tabs
+- category: navigation; since: 0.1.0
+- purpose: 同一页面的平行视图，2px 指示条跟随选中项滑动。
+- props: items: TabItem[] = [] (Tabs with optional counts); value: string = '' (Active tab); variant: 'line' | 'card' | 'editable' = 'line'; addable: boolean = false
+- events: d-add Record<string, never>; d-change { value: unknown }; d-close Record<string, never>
+- slots: none
+
+## 分页 Pagination (d-pagination)
+
+- package: @ui-kit/desktop
+- tags: d-pagination
+- category: navigation; since: 0.1.0
+- purpose: 带省略号的页码窗口，当前页用 9% 强调色底而不是实心块。
+- props: total: number = 1 (Total pages); value: number = 1 (Current page); siblings: number = 1 (Pages shown on each side)
+- events: d-change { page: unknown }
+- slots: none
+
+## 徽标 Badge (d-badge)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-badge, m-badge
+- category: essentials; since: 0.1.0
+- purpose: 低饱和的状态标记，颜色只表达语气，不抢主内容。
+- props: tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'violet' | 'mint' | 'sky' | 'lemon' | 'pink' = 'neutral' (Status tone); variant: 'soft' | 'solid' | 'outline' = 'soft' (Desktop fill style); dot: boolean = false (Show a leading dot)
+- events: none
+- slots: default
+
+## 头像 Avatar (d-avatar)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-avatar, m-avatar
+- category: essentials; since: 0.1.0
+- purpose: 首字母底色由名字稳定派生，存在感弱于内容本身。
+- props: name: string = '' (Name for initials and tint); src: string = '' (Optional image source); size: number = 32 (Diameter (desktop/mobile)); status: '' | 'online' | 'away' | 'busy' | 'offline' = '' (Presence dot); shape: 'circle' | 'square' = 'circle'
+- events: none
+- slots: none
+
+## 搜索框 Search field (d-search-field)
+
+- package: @ui-kit/desktop
+- tags: d-search-field
+- category: forms; since: 0.1.0
+- purpose: 工具栏内的搜索入口，右侧提示全局快捷键。
+- props: value: string = '' (Query value); placeholder: string = 'Search' (Placeholder); shortcut: string = '' (Shortcut hint on the right)
+- events: d-search { value: string }
+- slots: none
+
+## 命令面板 Command palette (d-command-palette)
+
+- package: @ui-kit/desktop
+- tags: d-command-palette
+- category: ai; since: 0.1.0
+- purpose: 640px 居中面板，30px 模糊背景，方向键与 Enter 完成一切。
+- props: items: CommandItem[] = [] (Commands with groups); emptyText: string = 'No matching commands'; recentLabel: string = 'Recent'; open: boolean = false (Control visibility); placeholder: string = 'Search components, commands, and settings' (Input placeholder)
+- events: d-close Record<string, never>; d-command { id: unknown; item: unknown }
+- slots: none
+
+## 右键菜单 Context menu (d-context-menu)
+
+- package: @ui-kit/desktop
+- tags: d-context-menu
+- category: buttons; since: 0.1.0
+- purpose: 按指针位置出现的短菜单，危险操作固定为红色。
+- props: items: MenuItem[] = [] (Items, separators and shortcuts); open: boolean = false (Control visibility); x: number = 0; y: number = 0
+- events: d-close Record<string, never>; d-select { id: unknown; item: unknown }
+- slots: none
+
+## 侧边栏 Sidebar (d-sidebar)
+
+- package: @ui-kit/desktop
+- tags: d-sidebar
+- category: frameworks; since: 0.1.0
+- purpose: 248px 分组导航，选中项左侧有 2px 强调条。
+- props: sections: SidebarSection[] = [] (Groups and items); selected: string = '' (Selected item id); collapsed: boolean = false (Collapse to a 72px icon rail)
+- events: d-collapse { collapsed: boolean }; d-navigate { id: unknown }
+- slots: brand, brand-text, footer
+
+## 工具栏 Toolbar (d-toolbar)
+
+- package: @ui-kit/desktop
+- tags: d-toolbar
+- category: frameworks; since: 0.1.0
+- purpose: 52px 顶栏：标题、搜索、操作与头像共用一条发丝线。
+- props: title: string = '' (Primary title); subtitle: string = '' (Secondary line)
+- events: none
+- slots: start, search, actions, avatar
+
+## 导航栏 Nav bar (m-nav-bar)
+
+- package: @ui-kit/mobile
+- tags: m-nav-bar
+- category: frameworks; since: 0.1.0
+- purpose: 44px 导航栏，大标题 34px，滚动 24px 后收起为居中标题。
+- props: title: string = '' (Current page title); backLabel: string = ''; largeTitle: boolean = false
+- events: m-back Record<string, never>
+- slots: leading, actions, default
+
+## 标签栏 Tab bar (m-tab-bar)
+
+- package: @ui-kit/mobile
+- tags: m-tab-bar
+- category: frameworks; since: 0.1.0
+- purpose: 49px 底部导航，顶部发丝线、安全区自动留白。
+- props: items: TabBarItem[] = [] (Icons, labels and badges); value: string = '' (Active tab)
+- events: m-change { value: unknown }
+- slots: none
+
+## 列表项 List cell (m-list-cell)
+
+- package: @ui-kit/mobile
+- tags: m-list-cell
+- category: data; since: 0.1.0
+- purpose: 56 / 64pt 行高，分隔线从 16px 处内缩，整行按压高亮 6%。
+- props: title: string = '' (Primary text); subtitle: string = '' (Secondary text); value: string = '' (Trailing value); interactive: boolean = false; chevron: boolean = false (Show the chevron); large: boolean = false (Use the 64pt row height); last: boolean = false; iconTone: 'primary' | 'violet' | 'mint' | 'orange' | 'sky' | 'lemon' | 'pink' | 'lavender' = 'primary'
+- events: m-select { title: string }
+- slots: icon, trailing
+
+## 动作面板 Action sheet (m-action-sheet)
+
+- package: @ui-kit/mobile
+- tags: m-action-sheet
+- category: containers; since: 0.1.0
+- purpose: 从底部升起的操作列表，取消按钮单独成组。
+- props: open: boolean = false (Control visibility); title: string = ''; message: string = ''; items: ActionSheetItem[] = [] (Actions with optional danger); cancelLabel: string = 'Cancel'
+- events: m-action { id: unknown }; m-close Record<string, never>
+- slots: none
+
+## 搜索栏 Search bar (m-search-bar)
+
+- package: @ui-kit/mobile
+- tags: m-search-bar
+- category: forms; since: 0.1.0
+- purpose: 36px 圆角搜索框，聚焦时展开可选的取消按钮。
+- props: value: string = '' (Query); placeholder: string = 'Search' (Placeholder); cancelLabel: string = ''; showCancel: boolean = false
+- events: m-cancel Record<string, never>; m-search { value: string }
+- slots: none
+
+## 警告提示 Alert (d-alert)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-alert, m-alert
+- category: essentials; since: 0.1.0
+- purpose: 四条语义色提示，可关闭；移动端为 270px 系统式警告框。
+- props: tone: 'info' | 'success' | 'warning' | 'danger' = 'info' (Semantic tone (desktop)); title: string = ''; description: string = '' (Desktop supporting copy); closable: boolean = false (Show a close button (desktop)); open: boolean = true (Control visibility (desktop)); message: string = ''; actions: AlertAction[] = [] (Up to two mobile actions)
+- events: d-close Record<string, never>; m-action { id: unknown }; m-close Record<string, never>
+- slots: default
+
+## 滑动操作 Swipe action (m-swipe-action)
+
+- package: @ui-kit/mobile
+- tags: m-swipe-action
+- category: navigation; since: 0.1.0
+- purpose: 左滑露出删除与更多，超过 30% 才吸附展开，否则回弹。
+- props: actions: SwipeActionItem[] = [] (Revealed actions); disabled: boolean = false (Disable the swipe gesture)
+- events: m-action { id: unknown }
+- slots: default
+
+## 步骤条 Steps (d-steps)
+
+- package: @ui-kit/desktop
+- tags: d-steps
+- category: navigation; since: 0.1.0
+- purpose: 把多步流程拆成可读的进度轨道，已完成、当前与待办一眼可辨。
+- props: items: StepItem[] = [] (Step labels, descriptions and disabled state); current: number = 0 (Current step index); orientation: 'horizontal' | 'vertical' = 'horizontal' (Horizontal or vertical layout); clickable: boolean = false (Allow selecting completed steps)
+- events: d-change { index: unknown; id: unknown }
+- slots: none
+
+## 面包屑 Breadcrumbs (d-breadcrumbs)
+
+- package: @ui-kit/desktop
+- tags: d-breadcrumbs
+- category: navigation; since: 0.1.0
+- purpose: 轻量的层级路径，最后一项标记为当前页面。
+- props: items: BreadcrumbItem[] = [] (Path items with optional href and icon); maxItems: number = 0
+- events: d-navigate { id: unknown; label: unknown }
+- slots: none
+
+## 滑动输入条 Slider (d-slider)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-slider, m-slider
+- category: forms; since: 0.1.0
+- purpose: 拖动或键盘调整数值，轨道填充让当前比例始终清晰。
+- props: value: number = 40 (Current value); min: number = 0; max: number = 100; step: number = 1 (Step size); disabled: boolean = false (Disable adjustment); label: string = ''; showValue: boolean = false (Show the value next to the label); unit: string = ''; ticks: boolean = false
+- events: d-change { value: number }; d-input { value: number }; m-change { value: number }; m-input { value: number }
+- slots: none
+
+## 日期选择器 Date picker (d-date-picker)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-date-picker, m-date-picker
+- category: forms; since: 0.1.0
+- purpose: 桌面为锚定日历弹层，移动为底部日历面板；键盘与触控路径一致。
+- props: open: boolean = false (Open the calendar); value: string = '' (ISO date yyyy-mm-dd); label: string = ''; placeholder: string = 'Select date'; min: string = ''; max: string = ''; disabled: boolean = false (Disable selection); locale: string = 'en-US' (Month and weekday language); events: CalendarEvent[] = []
+- events: d-change { value: unknown; date: unknown }; d-open-change { open: unknown }; m-change { value: string; date: unknown }; m-close Record<string, never>; m-open-change { open: unknown }
+- slots: none
+
+## 上传 Upload (d-upload)
+
+- package: @ui-kit/desktop
+- tags: d-upload
+- category: forms; since: 0.1.0
+- purpose: 拖拽或浏览上传，文件列表展示进度、完成与失败状态。
+- props: multiple: boolean = true (Allow multiple files); accept: string = '' (Accepted file types); maxSize: number = 0 (Per-file limit in bytes); disabled: boolean = false (Disable drop and browse); label: string = 'Drag files here, or click to browse'; hint: string = 'PNG, JPG or PDF up to 10 MB'; autoUpload: boolean = true (Start simulated upload automatically); variant: 'list' | 'picture' = 'list'; files: UploadFile[] = []
+- events: d-files { files: unknown }
+- slots: none
+
+## 评分 Rating (d-rating)
+
+- package: @ui-kit/desktop
+- tags: d-rating
+- category: forms; since: 0.1.0
+- purpose: 星级评分，悬停预览、键盘调整，只读时保持清晰数值。
+- props: value: number = 0 (Current rating); max: number = 5 (Number of stars); readonly: boolean = false (Read-only display); disabled: boolean = false (Disable interaction); size: number = 18; label: string = ''; showValue: boolean = false (Show the numeric value)
+- events: d-change { value: unknown }
+- slots: none
+
+## 进度条 Progress (d-progress)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-progress, m-progress
+- category: essentials; since: 0.1.0
+- purpose: 线性与环形进度，支持确定值、加载中与四种语义色。
+- props: value: number = 0 (Current progress); max: number = 100 (Progress ceiling); variant: 'line' | 'ring' = 'line' (Linear or ring); tone: ProgressTone = 'accent' (Semantic tone); label: string = ''; showValue: boolean = false; indeterminate: boolean = false (Indeterminate animation); size: number = 56
+- events: none
+- slots: none
+
+## 骨架屏 Skeleton (d-skeleton)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-skeleton, m-skeleton
+- category: data; since: 0.1.0
+- purpose: 加载占位保持布局稳定，1.4s 微光在减少动效时自动静止。
+- props: variant: 'text' | 'rect' | 'circle' | 'card' | 'form' = 'text' (Placeholder shape); width: string = '100%'; height: string = ''; lines: number = 1 (Number of text lines); size: number = 40; animated: boolean = true (Enable shimmer)
+- events: none
+- slots: none
+
+## 空状态 Empty (d-empty)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-empty, m-empty
+- category: data; since: 0.1.0
+- purpose: 空状态用极简线稿插画与一句可行动的说明，不使用表情符号。
+- props: title: string = 'Nothing here yet' (Primary title); description: string = '' (Supporting description); icon: string = 'inbox' (Line-art icon)
+- events: none
+- slots: default
+
+## 统计数值 Statistic (d-statistic)
+
+- package: @ui-kit/desktop
+- tags: d-statistic
+- category: data; since: 0.1.0
+- purpose: 单一指标的紧凑呈现，数值使用等宽数字与克制的趋势色。
+- props: label: string = '' (Metric label); value: string | number = '' (Metric value); prefix: string = ''; suffix: string = ''; trend: 'up' | 'down' | 'flat' = 'flat' (Trend direction); trendValue: string = ''; precision: number = 0 (Decimal precision)
+- events: none
+- slots: none
+
+## 描述列表 Description list (d-description-list)
+
+- package: @ui-kit/desktop
+- tags: d-description-list
+- category: data; since: 0.1.0
+- purpose: 键值对详情以 dl 语义排列，可带边框并跨列。
+- props: items: DescriptionItem[] = [] (Label, value and span); columns: number = 2 (Column count); bordered: boolean = false (Show cell borders)
+- events: none
+- slots: none
+
+## 时间轴 Timeline (d-timeline)
+
+- package: @ui-kit/desktop
+- tags: d-timeline
+- category: data; since: 0.1.0
+- purpose: 按时间排列的事件轨迹，节点颜色表达状态而不喧宾夺主。
+- props: items: TimelineItem[] = [] (Title, description, time and tone); dense: boolean = false (Tighter spacing)
+- events: none
+- slots: none
+
+## 气泡卡片 Popover (d-popover)
+
+- package: @ui-kit/desktop
+- tags: d-popover
+- category: containers; since: 0.1.0
+- purpose: 锚定触发器的轻量浮层，180ms 缩放淡入，失焦或 Esc 关闭。
+- props: open: boolean = false (Control visibility); placement: 'top' | 'bottom' | 'left' | 'right' = 'bottom' (Direction relative to the trigger); title: string = '' (Optional title); label: string = ''
+- events: d-open-change { open: unknown }
+- slots: trigger, default
+
+## 下拉菜单 Dropdown (d-dropdown)
+
+- package: @ui-kit/desktop
+- tags: d-dropdown
+- category: buttons; since: 0.1.0
+- purpose: 触发器下方的菜单，支持禁用项、危险项与完整键盘导航。
+- props: open: boolean = false (Control visibility); items: DropdownItem[] = [] (Items, shortcuts and danger state); align: 'start' | 'end' = 'start' (Menu alignment); label: string = 'Menu'
+- events: d-close Record<string, never>; d-open-change { open: boolean }; d-select { id: unknown; item: unknown }
+- slots: trigger
+
+## 树形控件 Tree (d-tree)
+
+- package: @ui-kit/desktop
+- tags: d-tree
+- category: navigation; since: 0.1.0
+- purpose: 可展开的文件或层级树，方向键完成展开、折叠与选择。
+- props: items: TreeNode[] = [] (Nodes and children); expandedKeys: string[] = [] (Expanded node ids); selectedKey: string = '' (Selected node id); checkable: boolean = false; checkedKeys: string[] = []; draggable: boolean = false
+- events: d-check { keys: string[]; id: unknown; checked: unknown; node: unknown }; d-drop { dragId: unknown; targetId: unknown; position: unknown }; d-expand { keys: unknown }; d-select { id: unknown; node: unknown }
+- slots: none
+
+## 图表 Chart (d-chart)
+
+- package: @ui-kit/desktop
+- tags: d-chart
+- category: charts; since: 0.1.0
+- purpose: 纯 SVG 的折线、面积、柱状与环形图，不依赖任何图表库。
+- props: type: ChartType = 'line' (Chart type); series: ChartSeries[] = [] (Data series); categories: string[] = [] (Axis categories); title: string = ''; subtitle: string = ''; showLegend: boolean = true (Show legend); showGrid: boolean = true (Show grid)
+- events: none
+- slots: none
+
+## 自动完成 AutoComplete (d-autocomplete)
+
+- package: @ui-kit/desktop
+- tags: d-autocomplete
+- category: forms; since: 0.1.0
+- purpose: 输入时过滤建议，高亮命中片段；方向键与 Enter 完成选择。
+- props: label: string = ''; placeholder: string = 'Type to search…'; value: string = '' (Current value); options: AutoOption[] = [] (Suggestions with optional descriptions); disabled: boolean = false (Disable input); hint: string = ''; allowFree: boolean = true
+- events: d-change { value: string }; d-input { value: string }
+- slots: none
+
+## 数字输入框 InputNumber (d-input-number)
+
+- package: @ui-kit/desktop
+- tags: d-input-number
+- category: forms; since: 0.1.0
+- purpose: 带步进按钮的数值输入，自动收敛到范围并支持精度与单位。
+- props: label: string = ''; value: number = 0 (Current value); min: number = -Infinity; max: number = Infinity; step: number = 1; precision: number = 0; unit: string = '' (Trailing unit); hint: string = ''; disabled: boolean = false; invalid: boolean = false (Error border)
+- events: d-change { value: unknown }; d-input { value: unknown }
+- slots: none
+
+## 级联选择 Cascader (d-cascader)
+
+- package: @ui-kit/desktop
+- tags: d-cascader
+- category: forms; since: 0.1.0
+- purpose: 多列层级选择，路径以面包屑式文本回填到触发器。
+- props: label: string = ''; placeholder: string = 'Select a path…'; options: CascaderOption[] = [] (Tree options with children); value: string[] = [] (Values for the full path); separator: string = ' / ' (Path separator); disabled: boolean = false (Disable selection)
+- events: d-change { value: string[]; options: unknown }
+- slots: none
+
+## 树选择 TreeSelect (d-tree-select)
+
+- package: @ui-kit/desktop
+- tags: d-tree-select
+- category: forms; since: 0.1.0
+- purpose: 下拉中的可展开树，适合目录、组织与分类选择。
+- props: label: string = ''; placeholder: string = 'Select a node…' (Placeholder); options: TreeSelectOption[] = [] (Nodes and children); value: string = '' (Selected node id); disabled: boolean = false (Disable selection)
+- events: d-change { value: unknown; node: unknown }
+- slots: none
+
+## 颜色选择器 ColorPicker (d-color-picker)
+
+- package: @ui-kit/desktop
+- tags: d-color-picker
+- category: forms; since: 0.1.0
+- purpose: 预设色板与十六进制输入并存，原生取色器兜底。
+- props: label: string = ''; value: string = '#5b4bdc' (Hex color); presets: string[] = DEFAULT_PRESETS (Preset swatches); disabled: boolean = false (Disable selection)
+- events: d-change { value: unknown }
+- slots: none
+
+## 提及 Mentions (d-mentions)
+
+- package: @ui-kit/desktop
+- tags: d-mentions
+- category: forms; since: 0.1.0
+- purpose: 在文本中输入 @ 唤起成员列表，插入后继续自然书写。
+- props: label: string = ''; placeholder: string = 'Write a comment… use @ to mention'; value: string = '' (Text value); options: MentionOption[] = [] (Mentionable people); rows: number = 3 (Textarea rows); maxLength: number = 0; disabled: boolean = false
+- events: d-change { value: string; mention: unknown }; d-input { value: string }
+- slots: none
+
+## 表单 Form (d-form)
+
+- package: @ui-kit/desktop
+- tags: d-form, d-form-item
+- category: forms; since: 0.1.0
+- purpose: 垂直与水平两种排布，标签、必填、提示与错误共享同一条基线。
+- props: layout: 'vertical' | 'horizontal' = 'vertical' (Label placement); labelWidth: number = 120; gap: number = 20 (Row spacing); label: string = ''; hint: string = ''; error: string = ''; required: boolean = false
+- events: none
+- slots: default
+
+## 列表 List (d-list)
+
+- package: @ui-kit/desktop
+- tags: d-list
+- category: data; since: 0.1.0
+- purpose: 带头像、描述与操作的记录列表，支持骨架加载与加载更多。
+- props: items: ListItem[] = [] (Titles, descriptions, avatars and actions); loading: boolean = false (Skeleton rows); loadable: boolean = false (Show load more); loadText: string = 'Load more'; emptyText: string = 'No items yet'; loadingMore: boolean = false
+- events: d-action { id: unknown; action: unknown }; d-load-more Record<string, never>
+- slots: none
+
+## 折叠面板 Collapse (d-collapse)
+
+- package: @ui-kit/desktop
+- tags: d-collapse
+- category: data; since: 0.1.0
+- purpose: 手风琴与多开两种模式，高度动画沿 240ms 标准曲线。
+- props: items: CollapseItem[] = [] (Titles, content and disabled state); activeKeys: string[] = [] (Expanded ids); accordion: boolean = false (Allow only one open item)
+- events: d-change { activeKeys: string[] }
+- slots: none
+
+## 走马灯 Carousel (d-carousel)
+
+- package: @ui-kit/desktop
+- tags: d-carousel
+- category: data; since: 0.1.0
+- purpose: 渐隐轮播，圆点、前后按钮与可选自动播放；减少动态时停用自动切换。
+- props: items: CarouselItem[] = [] (Titles, descriptions and tone); index: number = 0 (Active slide); autoplayInterval: number = 0; loop: boolean = true (Wrap around)
+- events: d-change { index: unknown; item: unknown }
+- slots: none
+
+## 图片 Image (d-image)
+
+- package: @ui-kit/desktop
+- tags: d-image
+- category: data; since: 0.1.0
+- purpose: 带骨架与失败占位的图片，点击进入全屏预览并支持 Esc 关闭。
+- props: src: string = ''; alt: string = ''; width: string = ''; height: string = ''; fit: 'cover' | 'contain' = 'cover' (Object fit); preview: boolean = true (Enable zoom preview)
+- events: none
+- slots: none
+
+## 二维码 QRCode (d-qrcode)
+
+- package: @ui-kit/desktop
+- tags: d-qrcode
+- category: data; since: 0.1.0
+- purpose: 内置编码器的真实二维码，支持短链接与说明文字。
+- props: value: string = '' (Payload, up to about 108 bytes); size: number = 132 (Edge length in pixels); label: string = ''; caption: string = ''
+- events: none
+- slots: none
+
+## 水印 Watermark (d-watermark)
+
+- package: @ui-kit/desktop
+- tags: d-watermark
+- category: data; since: 0.1.0
+- purpose: 平铺文字水印，字号、间距、旋转与透明度均可控。
+- props: text: string = '' (Watermark text); gap: number = 36 (Tile spacing); rotate: number = -20 (Rotation angle); opacity: number = 0.08 (Opacity); fontSize: number = 13; rows: number = 0
+- events: none
+- slots: default
+
+## 日历 Calendar (d-calendar)
+
+- package: @ui-kit/desktop
+- tags: d-calendar
+- category: data; since: 0.1.0
+- purpose: 月与周两种视图，事件点与事件条共存，键盘按天移动。
+- props: value: string = '' (ISO selected date); view: 'month' | 'week' = 'month' (Month or week view); events: CalendarOccurrence[] = [] (Dates and event titles); locale: string = 'en-US' (Month and weekday locale); showViewSwitch: boolean = true; monthLabel: string = 'Month'; weekLabel: string = 'Week'; todayLabel: string = 'Today'
+- events: d-change { date: unknown }; d-event { event: unknown }; d-month-change { month: unknown }; d-view { view: unknown }
+- slots: none
+
+## 菜单 Menu (d-menu)
+
+- package: @ui-kit/desktop
+- tags: d-menu
+- category: navigation; since: 0.1.0
+- purpose: 多级纵向菜单，支持图标、徽标与折叠为图标栏。
+- props: items: MenuEntry[] = [] (Items with icons, badges and children); selectedKey: string = ''; openKeys: string[] = []; collapsed: boolean = false (Collapse to an icon rail)
+- events: d-open { openKeys: string[] }; d-select { id: unknown; item: unknown }
+- slots: none
+
+## 锚点 Anchor (d-anchor)
+
+- package: @ui-kit/desktop
+- tags: d-anchor
+- category: navigation; since: 0.1.0
+- purpose: 滚动监听的高亮目录，点击平滑滚动并避开固定顶栏。
+- props: items: AnchorItem[] = [] (Section ids and labels); root: string = '' (Scroll container selector); offset: number = 16 (Scroll offset)
+- events: d-change { id: unknown }
+- slots: none
+
+## 回到顶部 BackTop (d-back-top)
+
+- package: @ui-kit/desktop
+- tags: d-back-top
+- category: navigation; since: 0.1.0
+- purpose: 滚动超过阈值后浮现，平滑回到顶部，可限制在某个容器内。
+- props: target: string = '' (Scroll container selector); threshold: number = 240 (Reveal threshold in pixels); right: number = 24; bottom: number = 24; contained: boolean = false (Stay inside the parent container); label: string = 'Back to top'
+- events: d-click Record<string, never>
+- slots: none
+
+## 悬浮按钮 FloatButton (d-float-button)
+
+- package: @ui-kit/desktop
+- tags: d-float-button
+- category: navigation; since: 0.1.0
+- purpose: 悬浮的单一动作入口，支持描述气泡、徽标与固定定位。
+- props: icon: string = 'plus' (Built-in icon); label: string = ''; description: string = '' (Hover description); shape: 'circle' | 'square' = 'circle'; tone: 'default' | 'primary' = 'default' (Emphasis); badge: number = 0 (Corner count); fixed: boolean = false (Fix to viewport); right: number = 24; bottom: number = 24
+- events: d-click Record<string, never>
+- slots: none
+
+## 固钉 Affix (d-affix)
+
+- package: @ui-kit/desktop
+- tags: d-affix
+- category: navigation; since: 0.1.0
+- purpose: 滚动到阈值后把内容钉在顶部或底部，并暴露吸顶状态。
+- props: offsetTop: number = 0; offsetBottom: number = -1; root: string = '' (Scroll container selector)
+- events: d-change { stuck: unknown }
+- slots: default
+
+## 气泡确认框 Popconfirm (d-popconfirm)
+
+- package: @ui-kit/desktop
+- tags: d-popconfirm
+- category: containers; since: 0.1.0
+- purpose: 锚定在触发器旁的小确认层，四个方位、危险语气与焦点管理。
+- props: title: string = 'Are you sure?'; description: string = ''; confirmText: string = 'Confirm'; cancelText: string = 'Cancel'; placement: 'top' | 'bottom' | 'left' | 'right' = 'bottom' (Placement); danger: boolean = false (Danger tone); open: boolean = false (Controlled visibility)
+- events: d-cancel Record<string, never>; d-confirm Record<string, never>
+- slots: default
+
+## 通知提醒框 Notification (d-notification)
+
+- package: @ui-kit/desktop
+- tags: d-notification
+- category: containers; since: 0.1.0
+- purpose: 带标题、正文与操作的通知队列，最多同时三条并自动收起。
+- props: inline: boolean = false (Render in document flow)
+- events: d-action { id: unknown; item: unknown }; d-close { id: unknown }
+- slots: none
+
+## 结果页 Result (d-result)
+
+- package: @ui-kit/desktop
+- tags: d-result
+- category: essentials; since: 0.1.0
+- purpose: 成功、错误、警告与信息四种结果页，图标色只做语气提示。
+- props: status: ResultStatus = 'info' (Result type); title: string = ''; description: string = ''
+- events: none
+- slots: default
+
+## 加载中 Spin (d-spin)
+
+- package: @ui-kit/desktop
+- tags: d-spin
+- category: essentials; since: 0.1.0
+- purpose: 区域加载指示，可选文案与覆盖层；减少动态时降速而非消失。
+- props: size: number = 20 (Indicator size); label: string = ''; tip: string = ''; tone: 'accent' | 'neutral' | 'inverse' = 'accent' (Color tone); spinning: boolean = false (Overlay the content)
+- events: none
+- slots: default
+
+## 漫游式引导 Tour (d-tour)
+
+- package: @ui-kit/desktop
+- tags: d-tour
+- category: containers; since: 0.1.0
+- purpose: 逐步引导：聚光灯挖空目标，面板随步骤移动并支持跳过。
+- props: steps: TourStep[] = [] (Target selector, title and description); skipLabel: string = 'Skip'; backLabel: string = 'Back'; nextLabel: string = 'Next'; doneLabel: string = 'Done'; open: boolean = false (Control visibility); current: number = 0 (Current step index)
+- events: d-change { current: unknown; step: unknown }; d-close Record<string, never>
+- slots: none
+
+## 间距 Space (d-space)
+
+- package: @ui-kit/desktop
+- tags: d-space
+- category: essentials; since: 0.1.0
+- purpose: 用语义尺寸控制子项间距，横向、纵向与换行都可组合。
+- props: direction: 'horizontal' | 'vertical' = 'horizontal' (Direction); align: 'start' | 'center' | 'end' | 'baseline' = 'center' (Cross-axis alignment); wrap: boolean = false (Allow wrapping); size: SpaceSize = 'md' (Semantic size or pixels)
+- events: none
+- slots: default
+
+## 弹性布局 Flex (d-flex)
+
+- package: @ui-kit/desktop
+- tags: d-flex
+- category: essentials; since: 0.1.0
+- purpose: 一行声明完成方向、对齐、换行与间距，适合工具条与卡片头部。
+- props: direction: 'row' | 'column' = 'row' (Main axis); align: 'start' | 'center' | 'end' | 'stretch' | 'baseline' = 'center' (Cross-axis alignment); justify: 'start' | 'center' | 'end' | 'between' | 'around' = 'start' (Main-axis distribution); wrap: boolean = false; inline: boolean = false; gap: FlexGap = 'md'
+- events: none
+- slots: default
+
+## 栅格 Grid (d-grid)
+
+- package: @ui-kit/desktop, @ui-kit/mobile
+- tags: d-grid, m-grid
+- category: essentials; since: 0.1.0
+- purpose: 桌面为自适应栅格，移动为图标宫格；窄屏自动降列而不横向溢出。
+- props: columns: number = 0 (Fixed columns; 0 is adaptive (desktop)); minColumn: string = '200px'; gap: number | string = 'var(--ui-space-4)'; dense: boolean = false; fill: boolean = false; border: boolean = false; square: boolean = false; label: string = ''; badge: string = ''; disabled: boolean = false
+- events: none
+- slots: default, icon
+
+## 分割线 Divider (d-divider)
+
+- package: @ui-kit/desktop
+- tags: d-divider
+- category: essentials; since: 0.1.0
+- purpose: 水平或垂直分隔线，可带居中文字、虚线与内缩。
+- props: type: 'horizontal' | 'vertical' = 'horizontal' (Orientation); align: 'center' | 'start' | 'end' = 'center' (Label alignment); dashed: boolean = false; inset: boolean = false
+- events: none
+- slots: default
+
+## 穿梭框 Transfer (d-transfer)
+
+- package: @ui-kit/desktop
+- tags: d-transfer
+- category: data; since: 0.1.0
+- purpose: 双栏穿梭选择，支持搜索、全选、禁用项与移动方向反馈。
+- props: items: TransferItem[] = [] (All candidates with descriptions); value: string[] = [] (Keys on the selected side); leftTitle: string = 'Available'; rightTitle: string = 'Selected'; searchPlaceholder: string = 'Search'; emptyText: string = 'No items'; searchable: boolean = true; showCount: boolean = true; disabled: boolean = false (Disable moving)
+- events: d-change { value: unknown; moved: unknown; direction: unknown }
+- slots: none
+
+## 分隔面板 Splitter (d-splitter)
+
+- package: @ui-kit/desktop
+- tags: d-splitter
+- category: data; since: 0.1.0
+- purpose: 可拖动分栏，键盘方向键微调，分隔条有明确的抓握反馈。
+- props: orientation: 'horizontal' | 'vertical' = 'horizontal' (Split orientation); value: number = 50 (First pane percentage); min: number = 15; max: number = 85; disabled: boolean = false (Disable dragging)
+- events: d-change { value: unknown }
+- slots: start, end
+
+## 评论 Comment (d-comment)
+
+- package: @ui-kit/desktop
+- tags: d-comment
+- category: data; since: 0.1.0
+- purpose: 带回复层级的评论流，点赞与回复保留条目上下文。
+- props: comments: CommentItem[] = [] (Author, time, content, likes and replies); replyLabel: string = 'Reply'; likeLabel: string = 'Like'
+- events: d-like { id: unknown; likes: unknown }; d-reply { id: unknown; author: unknown }
+- slots: none
+
+## 标签 Tag (d-tag)
+
+- package: @ui-kit/desktop
+- tags: d-tag
+- category: essentials; since: 0.1.0
+- purpose: 低存在感的分类标签，可关闭、带圆点或描边，六种语义语气。
+- props: tone: 'default' | 'primary' | 'success' | 'warning' | 'danger' | 'info' = 'default' (Semantic tone); size: 'sm' | 'md' = 'sm'; closable: boolean = false (Show a remove button); round: boolean = false; bordered: boolean = false; dot: boolean = false (Leading status dot); disabled: boolean = false
+- events: d-close Record<string, never>
+- slots: default
+
+## 头像组 Avatar group (d-avatar-group)
+
+- package: @ui-kit/desktop
+- tags: d-avatar-group
+- category: essentials; since: 0.1.0
+- purpose: 重叠头像与 +N 计数，悬停抬起单个头像查看姓名。
+- props: items: AvatarGroupItem[] = [] (Names with optional images); max: number = 4 (Maximum visible avatars); size: number = 32 (Avatar diameter); total: number = 0 (Total count for +N)
+- events: none
+- slots: none
+
+## 滚轮选择器 Picker (m-picker)
+
+- package: @ui-kit/mobile
+- tags: m-picker
+- category: forms; since: 0.1.0
+- purpose: 从底部升起的滚轮选择器，支持多列、取消与完成。
+- props: open: boolean = false (Control visibility); title: string = 'Select'; confirmText: string = 'Done'; cancelText: string = 'Cancel'; columns: PickerColumn[] = [] (One or more option columns); value: string[] = [] (Selected value per column); disabled: boolean = false; closeOnConfirm: boolean = true
+- events: m-cancel { value: string[] }; m-change { value: unknown; column: unknown; option: unknown }; m-confirm { value: string[] }
+- slots: none
+
+## 下拉刷新 PullRefresh (m-pull-refresh)
+
+- package: @ui-kit/mobile
+- tags: m-pull-refresh
+- category: containers; since: 0.1.0
+- purpose: 下拉刷新容器，箭头随距离旋转，越过阈值后进入加载态。
+- props: disabled: boolean = false (Disable pulling); threshold: number = 56 (Refresh distance); pullText: string = 'Pull to refresh'; releaseText: string = 'Release to refresh'; loadingText: string = 'Refreshing…'
+- events: m-refresh Record<string, never>
+- slots: default
+
+## 通知栏 NoticeBar (m-notice-bar)
+
+- package: @ui-kit/mobile
+- tags: m-notice-bar
+- category: essentials; since: 0.1.0
+- purpose: 页内通告条，四种语气、可滚动、可关闭并带一个行内操作。
+- props: text: string = '' (Notice text); tone: 'info' | 'success' | 'warning' | 'error' = 'info' (Tone); marquee: boolean = false (Marquee long text); multiline: boolean = false; closable: boolean = false; actionText: string = ''; marqueeDuration: string = '16s'
+- events: m-click Record<string, never>; m-close Record<string, never>
+- slots: default
+
+## 索引栏 IndexBar (m-index-bar)
+
+- package: @ui-kit/mobile
+- tags: m-index-bar
+- category: navigation; since: 0.1.0
+- purpose: 字母索引列与分组滚动联动，拖动右侧字母显示放大气泡。
+- props: groups: IndexGroup[] = [] (Letters and items)
+- events: m-select { letter: unknown }
+- slots: none
+
+## 步进器 Stepper (m-stepper)
+
+- package: @ui-kit/mobile
+- tags: m-stepper
+- category: forms; since: 0.1.0
+- purpose: 数量步进器，44pt 减号与加号分列两侧，中间可直接编辑。
+- props: value: number = 1; min: number = 0; max: number = 99; step: number = 1; precision: number = 0; disabled: boolean = false (Disable adjustment); size: 'md' | 'sm' = 'md' (Size); label: string = 'Quantity'
+- events: m-change { value: unknown }
+- slots: none
+
+## 九宫格 Mobile grid (m-grid)
+
+- package: @ui-kit/mobile
+- tags: m-grid, m-grid-item
+- category: essentials; since: 0.1.0
+- purpose: 图标宫格入口，支持分隔线、角标、禁用与正方形格子。
+- props: columns: number = 4 (Columns per row (1–6)); border: boolean = false; square: boolean = false; label: string = ''; badge: string = ''; disabled: boolean = false
+- events: m-click { label: string }
+- slots: default, icon
+
