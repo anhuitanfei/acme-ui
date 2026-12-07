@@ -309,7 +309,7 @@ export class DList extends DesktopElement {
               const canExpand = this.canExpand(item);
               const detailId = `${this.controlId}-${index}`;
               return html`<div class="item" data-index=${index}>
-                <div class="row" part="item">
+                <div class="row" part="item" data-index=${index}>
                   ${item.avatar ? html`<span class="avatar">${this.initials(item.avatar)}</span>` : nothing}
                   <span class="body">
                     <span class="title">${item.title}</span>

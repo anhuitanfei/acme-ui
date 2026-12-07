@@ -7612,7 +7612,7 @@ const $o=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               </div>`):d}
         ${!this.loading&&this.items.length===0?l`<div class="empty">${this.emptyText}</div>`:d}
         ${this.loading?d:this.items.map((e,t)=>{const i=String(e.id),r=this.isExpanded(i),a=this.canExpand(e),s=`${this.controlId}-${t}`;return l`<div class="item" data-index=${t}>
-                <div class="row" part="item">
+                <div class="row" part="item" data-index=${t}>
                   ${e.avatar?l`<span class="avatar">${this.initials(e.avatar)}</span>`:d}
                   <span class="body">
                     <span class="title">${e.title}</span>
