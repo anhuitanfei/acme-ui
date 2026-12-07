@@ -1,4 +1,4 @@
-import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-DJ1WUleY.js";const bt=c`
+import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-13AJmWp-.js";const bt=c`
   :host {
     box-sizing: border-box;
     font-family: var(--ui-font-sans);
@@ -226,19 +226,15 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
           border-color var(--ui-duration-fast) var(--ui-ease-standard),
           box-shadow var(--ui-duration-fast) var(--ui-ease-standard);
       }
-      @media (hover: hover) and (pointer: fine) {
-        .field:focus-within {
-          border-color: var(--ui-color-primary);
-          box-shadow: inset 0 0 0 1px var(--ui-color-primary);
-        }
+      .field:focus-within {
+        border-color: var(--ui-color-primary);
+        box-shadow: inset 0 0 0 1px var(--ui-color-primary);
       }
       :host([invalid]) .field {
         border-color: var(--ui-color-system-red);
       }
-      @media (hover: hover) and (pointer: fine) {
-        :host([invalid]) .field:focus-within {
-          box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
-        }
+      :host([invalid]) .field:focus-within {
+        box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
       }
       input {
         flex: 1;
@@ -251,6 +247,10 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
         line-height: var(--ui-leading-body);
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-label);
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::placeholder {
         color: var(--ui-color-placeholder);
@@ -338,13 +338,11 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
       :host([inset][invalid]) .field {
         box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
       }
-      @media (hover: hover) and (pointer: fine) {
-        :host([inset]) .field:focus-within {
-          box-shadow: inset 0 0 0 2px var(--ui-color-primary);
-        }
-        :host([inset][invalid]) .field:focus-within {
-          box-shadow: inset 0 0 0 2px var(--ui-color-system-red);
-        }
+      :host([inset]) .field:focus-within {
+        box-shadow: inset 0 0 0 2px var(--ui-color-primary);
+      }
+      :host([inset][invalid]) .field:focus-within {
+        box-shadow: inset 0 0 0 2px var(--ui-color-system-red);
       }
       :host([inset]) input {
         text-align: right;
@@ -705,6 +703,9 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
         border-radius: 10px;
         background: var(--ui-color-fill-3);
       }
+      .field:focus-within {
+        box-shadow: 0 0 0 3px var(--ui-color-focus-ring);
+      }
       .icon {
         display: inline-flex;
         color: var(--ui-color-label-2);
@@ -720,6 +721,10 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
         line-height: var(--ui-leading-body);
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-label);
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::placeholder {
         color: var(--ui-color-label-3);
@@ -3093,6 +3098,10 @@ import{i as c,a as vt,n as o,b as l,t as d,A as h,r as g,o as Ye}from"./desktop-
         color: var(--ui-color-label);
         outline: none;
         -moz-appearance: textfield;
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::-webkit-outer-spin-button,
       input::-webkit-inner-spin-button {

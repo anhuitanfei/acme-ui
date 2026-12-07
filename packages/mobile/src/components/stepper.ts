@@ -66,6 +66,10 @@ export class MStepper extends MobileElement {
         outline: none;
         -moz-appearance: textfield;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::-webkit-outer-spin-button,
       input::-webkit-inner-spin-button {
         -webkit-appearance: none;

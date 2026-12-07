@@ -41,6 +41,7 @@ export const baseStyles = css`
     cursor: default;
   }
 
+  /* (0,1,0): 组件内覆盖焦点样式必须在 :focus-visible 上重置，元素选择器特异性不足。 */
   :focus-visible {
     outline: 2px solid var(--ui-color-primary);
     outline-offset: 2px;

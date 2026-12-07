@@ -40,19 +40,15 @@ export class MInput extends MobileElement {
           border-color var(--ui-duration-fast) var(--ui-ease-standard),
           box-shadow var(--ui-duration-fast) var(--ui-ease-standard);
       }
-      @media (hover: hover) and (pointer: fine) {
-        .field:focus-within {
-          border-color: var(--ui-color-primary);
-          box-shadow: inset 0 0 0 1px var(--ui-color-primary);
-        }
+      .field:focus-within {
+        border-color: var(--ui-color-primary);
+        box-shadow: inset 0 0 0 1px var(--ui-color-primary);
       }
       :host([invalid]) .field {
         border-color: var(--ui-color-system-red);
       }
-      @media (hover: hover) and (pointer: fine) {
-        :host([invalid]) .field:focus-within {
-          box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
-        }
+      :host([invalid]) .field:focus-within {
+        box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
       }
       input {
         flex: 1;
@@ -65,6 +61,10 @@ export class MInput extends MobileElement {
         line-height: var(--ui-leading-body);
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-label);
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::placeholder {
         color: var(--ui-color-placeholder);
@@ -152,13 +152,11 @@ export class MInput extends MobileElement {
       :host([inset][invalid]) .field {
         box-shadow: inset 0 0 0 1px var(--ui-color-system-red);
       }
-      @media (hover: hover) and (pointer: fine) {
-        :host([inset]) .field:focus-within {
-          box-shadow: inset 0 0 0 2px var(--ui-color-primary);
-        }
-        :host([inset][invalid]) .field:focus-within {
-          box-shadow: inset 0 0 0 2px var(--ui-color-system-red);
-        }
+      :host([inset]) .field:focus-within {
+        box-shadow: inset 0 0 0 2px var(--ui-color-primary);
+      }
+      :host([inset][invalid]) .field:focus-within {
+        box-shadow: inset 0 0 0 2px var(--ui-color-system-red);
       }
       :host([inset]) input {
         text-align: right;

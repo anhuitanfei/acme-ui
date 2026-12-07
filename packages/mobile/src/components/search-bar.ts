@@ -26,6 +26,9 @@ export class MSearchBar extends MobileElement {
         border-radius: 10px;
         background: var(--ui-color-fill-3);
       }
+      .field:focus-within {
+        box-shadow: 0 0 0 3px var(--ui-color-focus-ring);
+      }
       .icon {
         display: inline-flex;
         color: var(--ui-color-label-2);
@@ -41,6 +44,10 @@ export class MSearchBar extends MobileElement {
         line-height: var(--ui-leading-body);
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-label);
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::placeholder {
         color: var(--ui-color-label-3);

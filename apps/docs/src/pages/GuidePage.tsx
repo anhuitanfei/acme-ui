@@ -198,6 +198,22 @@ import '@ui-kit/tokens/base.css';    // 可选但推荐
 }
 :root { --ui-color-primary: #5b4bdc; }`}
           />
+          <p className="note">
+            {t(
+              '焦点基线注意：baseStyles 里的 :focus-visible 特异性是 (0,1,0)，高于 input { outline: none } 这类元素选择器 (0,0,1)。只改元素选择器不会生效，圆角容器里会多出方角 outline + 4px 阴影。要移除内层焦点框，必须在 :focus-visible 上同时重置 outline 和 box-shadow，再由容器 .field:focus-within 提供圆角焦点环。',
+              'Focus baseline: the shared :focus-visible rule has specificity (0,1,0), which outranks bare element selectors such as input { outline: none } at (0,0,1). An element-only override does not win and leaves a square outline plus 4px shadow inside a rounded field. Reset both outline and box-shadow on :focus-visible, then let the rounded container’s .field:focus-within draw the focus ring.',
+            )}
+          </p>
+          <CodeBlock
+            label="focus.css"
+            code={`.field:focus-within {
+  box-shadow: 0 0 0 3px var(--ui-color-focus-ring);
+}
+input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}`}
+          />
         </section>
 
         <section id="vanilla" className="doc-section">

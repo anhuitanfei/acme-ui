@@ -1117,6 +1117,9 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-color: var(--ui-color-primary);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
       }
+      .trigger:focus-visible {
+        outline: none;
+      }
       .value {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -6317,6 +6320,9 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-color: var(--ui-color-primary);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
       }
+      .trigger:focus-visible {
+        outline: none;
+      }
       :host([disabled]) .trigger {
         background: var(--ui-color-surface-muted);
         opacity: 0.6;
@@ -6486,6 +6492,9 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .trigger:focus-visible {
         border-color: var(--ui-color-primary);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
+      }
+      .trigger:focus-visible {
+        outline: none;
       }
       :host([disabled]) .trigger {
         background: var(--ui-color-surface-muted);
@@ -6660,6 +6669,9 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .trigger:focus-visible {
         border-color: var(--ui-color-primary);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
+      }
+      .trigger:focus-visible {
+        outline: none;
       }
       :host([disabled]) .trigger {
         background: var(--ui-color-surface-muted);

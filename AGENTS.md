@@ -72,6 +72,7 @@ import '@ui-kit/desktop';          // 全量，体积最大
 - 不自己实现按钮、输入框、弹层等基础组件，先用库里的。
 - 桌面代码只用 `d-*` 与 `@ui-kit/desktop`，移动代码只用 `m-*` 与 `@ui-kit/mobile`，不要互相替代。
 - 按需导入子路径，不要为了一个按钮 import 整包。
+- **焦点样式不要靠低特异性覆盖**：`baseStyles` 的 `:focus-visible` 特异性是 `(0,1,0)`，会压过组件里 `input { outline: none }` 这类 `(0,0,1)` 规则，圆角容器里就会出现方角 outline + 4px 阴影。要移除内层焦点框，必须写 `input:focus-visible { outline: none; box-shadow: none }`，把可见焦点环交给容器的 `.field:focus-within`；只改元素选择器无效。
 - 保持可访问性：标签、键盘、`disabled`、焦点样式都走组件内置行为，不要用 `opacity` 模拟禁用。
 
 ## 最小正确示例

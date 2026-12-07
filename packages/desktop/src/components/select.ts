@@ -52,6 +52,9 @@ export class DSelect extends DesktopElement {
         border-color: var(--ui-color-primary);
         box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
       }
+      .trigger:focus-visible {
+        outline: none;
+      }
       .value {
         overflow: hidden;
         text-overflow: ellipsis;
