@@ -140,8 +140,10 @@ export class MNoticeBar extends MobileElement {
   @property({ type: String, attribute: 'marquee-duration' }) marqueeDuration = '16s';
 
   private close(): void {
-    const event = new CustomEvent('d-close', { bubbles: true, composed: true, cancelable: true });
-    if (this.dispatchEvent(event)) this.remove();
+    const event = new CustomEvent('m-close', { bubbles: true, composed: true, cancelable: true });
+    const accepted = this.dispatchEvent(event);
+    this.dispatchEvent(new CustomEvent('d-close', { bubbles: true, composed: true, cancelable: true }));
+    if (accepted) this.remove();
   }
 
   override render() {

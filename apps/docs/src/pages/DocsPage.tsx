@@ -63,22 +63,28 @@ export function DocsPage() {
           <h2>{t('安装与注册', 'Install and register')}</h2>
           <p>
             {t(
-              '以 pnpm 工作区为例。自定义元素在导入时注册，无需额外插件；样式与主题由 token 文件提供。',
-              'Using a pnpm workspace as an example. Custom elements register on import with no extra plugin; tokens provide styles and theming.',
+              '以 pnpm 工作区为例。自定义元素在导入时注册，无需额外插件；v5.2 起导入组件包会自动注入 token 变量，base.css 为可选的基础排版层。',
+              'Using a pnpm workspace as an example. Custom elements register on import with no extra plugin; since v5.2 the component packages inject token variables automatically, and base.css is an optional document-level layer.',
             )}
           </p>
           <CodeBlock
             label="Terminal"
-            code={`pnpm add @ui-kit/tokens @ui-kit/desktop @ui-kit/mobile`}
+            code={`pnpm add @ui-kit/desktop @ui-kit/mobile`}
           />
           <CodeBlock
             label="main.ts"
-            code={`import '@ui-kit/tokens/tokens.css';
+            code={`import '@ui-kit/tokens/base.css';
 import '@ui-kit/desktop';
 import '@ui-kit/mobile';
 
 document.documentElement.dataset.theme = 'light';`}
           />
+          <p className="note">
+            {t(
+              '需要自己控制 token 时改用 @ui-kit/desktop/without-tokens 并显式引入 @ui-kit/tokens/tokens.css。React 与 Vue 的完整接入代码见接入指南。',
+              'To control tokens yourself, import @ui-kit/desktop/without-tokens and @ui-kit/tokens/tokens.css explicitly. Full React and Vue setup lives in the setup guide.',
+            )}
+          </p>
         </section>
 
         <section id="usage" className="doc-section">

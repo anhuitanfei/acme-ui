@@ -1,36 +1,455 @@
 {
   "name": "@ui-kit/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
-  "types": "./dist/types/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/types/index.d.ts",
-      "import": "./dist/index.js"
-    }
-  },
+  "types": "./dist/index.d.ts",
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "node ../../scripts/generate-adapters.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.build.json --noEmit"
   },
   "peerDependencies": {
-    "@ui-kit/core": "workspace:*",
+    "@ui-kit/desktop": "workspace:^",
+    "@ui-kit/mobile": "workspace:^",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@ui-kit/core": "workspace:*",
+    "@ui-kit/desktop": "workspace:*",
+    "@ui-kit/mobile": "workspace:*",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "typescript": "^5.7.3",
-    "vite": "^6.0.11"
+    "typescript": "^5.7.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./desktop": {
+      "types": "./dist/desktop/index.d.ts",
+      "import": "./dist/desktop/index.js"
+    },
+    "./desktop/affix": {
+      "types": "./dist/desktop/affix.d.ts",
+      "import": "./dist/desktop/affix.js"
+    },
+    "./desktop/alert": {
+      "types": "./dist/desktop/alert.d.ts",
+      "import": "./dist/desktop/alert.js"
+    },
+    "./desktop/anchor": {
+      "types": "./dist/desktop/anchor.d.ts",
+      "import": "./dist/desktop/anchor.js"
+    },
+    "./desktop/autocomplete": {
+      "types": "./dist/desktop/autocomplete.d.ts",
+      "import": "./dist/desktop/autocomplete.js"
+    },
+    "./desktop/avatar-group": {
+      "types": "./dist/desktop/avatar-group.d.ts",
+      "import": "./dist/desktop/avatar-group.js"
+    },
+    "./desktop/avatar": {
+      "types": "./dist/desktop/avatar.d.ts",
+      "import": "./dist/desktop/avatar.js"
+    },
+    "./desktop/back-top": {
+      "types": "./dist/desktop/back-top.d.ts",
+      "import": "./dist/desktop/back-top.js"
+    },
+    "./desktop/badge": {
+      "types": "./dist/desktop/badge.d.ts",
+      "import": "./dist/desktop/badge.js"
+    },
+    "./desktop/breadcrumbs": {
+      "types": "./dist/desktop/breadcrumbs.d.ts",
+      "import": "./dist/desktop/breadcrumbs.js"
+    },
+    "./desktop/button": {
+      "types": "./dist/desktop/button.d.ts",
+      "import": "./dist/desktop/button.js"
+    },
+    "./desktop/calendar": {
+      "types": "./dist/desktop/calendar.d.ts",
+      "import": "./dist/desktop/calendar.js"
+    },
+    "./desktop/carousel": {
+      "types": "./dist/desktop/carousel.d.ts",
+      "import": "./dist/desktop/carousel.js"
+    },
+    "./desktop/cascader": {
+      "types": "./dist/desktop/cascader.d.ts",
+      "import": "./dist/desktop/cascader.js"
+    },
+    "./desktop/chart": {
+      "types": "./dist/desktop/chart.d.ts",
+      "import": "./dist/desktop/chart.js"
+    },
+    "./desktop/checkbox": {
+      "types": "./dist/desktop/checkbox.d.ts",
+      "import": "./dist/desktop/checkbox.js"
+    },
+    "./desktop/collapse": {
+      "types": "./dist/desktop/collapse.d.ts",
+      "import": "./dist/desktop/collapse.js"
+    },
+    "./desktop/color-picker": {
+      "types": "./dist/desktop/color-picker.d.ts",
+      "import": "./dist/desktop/color-picker.js"
+    },
+    "./desktop/command-palette": {
+      "types": "./dist/desktop/command-palette.d.ts",
+      "import": "./dist/desktop/command-palette.js"
+    },
+    "./desktop/comment": {
+      "types": "./dist/desktop/comment.d.ts",
+      "import": "./dist/desktop/comment.js"
+    },
+    "./desktop/context-menu": {
+      "types": "./dist/desktop/context-menu.d.ts",
+      "import": "./dist/desktop/context-menu.js"
+    },
+    "./desktop/date-picker": {
+      "types": "./dist/desktop/date-picker.d.ts",
+      "import": "./dist/desktop/date-picker.js"
+    },
+    "./desktop/description-list": {
+      "types": "./dist/desktop/description-list.d.ts",
+      "import": "./dist/desktop/description-list.js"
+    },
+    "./desktop/dialog": {
+      "types": "./dist/desktop/dialog.d.ts",
+      "import": "./dist/desktop/dialog.js"
+    },
+    "./desktop/divider": {
+      "types": "./dist/desktop/divider.d.ts",
+      "import": "./dist/desktop/divider.js"
+    },
+    "./desktop/dropdown": {
+      "types": "./dist/desktop/dropdown.d.ts",
+      "import": "./dist/desktop/dropdown.js"
+    },
+    "./desktop/empty": {
+      "types": "./dist/desktop/empty.d.ts",
+      "import": "./dist/desktop/empty.js"
+    },
+    "./desktop/flex": {
+      "types": "./dist/desktop/flex.d.ts",
+      "import": "./dist/desktop/flex.js"
+    },
+    "./desktop/float-button": {
+      "types": "./dist/desktop/float-button.d.ts",
+      "import": "./dist/desktop/float-button.js"
+    },
+    "./desktop/form": {
+      "types": "./dist/desktop/form.d.ts",
+      "import": "./dist/desktop/form.js"
+    },
+    "./desktop/grid": {
+      "types": "./dist/desktop/grid.d.ts",
+      "import": "./dist/desktop/grid.js"
+    },
+    "./desktop/image": {
+      "types": "./dist/desktop/image.d.ts",
+      "import": "./dist/desktop/image.js"
+    },
+    "./desktop/input-number": {
+      "types": "./dist/desktop/input-number.d.ts",
+      "import": "./dist/desktop/input-number.js"
+    },
+    "./desktop/input": {
+      "types": "./dist/desktop/input.d.ts",
+      "import": "./dist/desktop/input.js"
+    },
+    "./desktop/list": {
+      "types": "./dist/desktop/list.d.ts",
+      "import": "./dist/desktop/list.js"
+    },
+    "./desktop/mentions": {
+      "types": "./dist/desktop/mentions.d.ts",
+      "import": "./dist/desktop/mentions.js"
+    },
+    "./desktop/menu": {
+      "types": "./dist/desktop/menu.d.ts",
+      "import": "./dist/desktop/menu.js"
+    },
+    "./desktop/notification": {
+      "types": "./dist/desktop/notification.d.ts",
+      "import": "./dist/desktop/notification.js"
+    },
+    "./desktop/pagination": {
+      "types": "./dist/desktop/pagination.d.ts",
+      "import": "./dist/desktop/pagination.js"
+    },
+    "./desktop/popconfirm": {
+      "types": "./dist/desktop/popconfirm.d.ts",
+      "import": "./dist/desktop/popconfirm.js"
+    },
+    "./desktop/popover": {
+      "types": "./dist/desktop/popover.d.ts",
+      "import": "./dist/desktop/popover.js"
+    },
+    "./desktop/progress": {
+      "types": "./dist/desktop/progress.d.ts",
+      "import": "./dist/desktop/progress.js"
+    },
+    "./desktop/qrcode": {
+      "types": "./dist/desktop/qrcode.d.ts",
+      "import": "./dist/desktop/qrcode.js"
+    },
+    "./desktop/radio": {
+      "types": "./dist/desktop/radio.d.ts",
+      "import": "./dist/desktop/radio.js"
+    },
+    "./desktop/rating": {
+      "types": "./dist/desktop/rating.d.ts",
+      "import": "./dist/desktop/rating.js"
+    },
+    "./desktop/result": {
+      "types": "./dist/desktop/result.d.ts",
+      "import": "./dist/desktop/result.js"
+    },
+    "./desktop/search-field": {
+      "types": "./dist/desktop/search-field.d.ts",
+      "import": "./dist/desktop/search-field.js"
+    },
+    "./desktop/segmented": {
+      "types": "./dist/desktop/segmented.d.ts",
+      "import": "./dist/desktop/segmented.js"
+    },
+    "./desktop/select": {
+      "types": "./dist/desktop/select.d.ts",
+      "import": "./dist/desktop/select.js"
+    },
+    "./desktop/sheet": {
+      "types": "./dist/desktop/sheet.d.ts",
+      "import": "./dist/desktop/sheet.js"
+    },
+    "./desktop/sidebar": {
+      "types": "./dist/desktop/sidebar.d.ts",
+      "import": "./dist/desktop/sidebar.js"
+    },
+    "./desktop/skeleton": {
+      "types": "./dist/desktop/skeleton.d.ts",
+      "import": "./dist/desktop/skeleton.js"
+    },
+    "./desktop/slider": {
+      "types": "./dist/desktop/slider.d.ts",
+      "import": "./dist/desktop/slider.js"
+    },
+    "./desktop/space": {
+      "types": "./dist/desktop/space.d.ts",
+      "import": "./dist/desktop/space.js"
+    },
+    "./desktop/spin": {
+      "types": "./dist/desktop/spin.d.ts",
+      "import": "./dist/desktop/spin.js"
+    },
+    "./desktop/splitter": {
+      "types": "./dist/desktop/splitter.d.ts",
+      "import": "./dist/desktop/splitter.js"
+    },
+    "./desktop/statistic": {
+      "types": "./dist/desktop/statistic.d.ts",
+      "import": "./dist/desktop/statistic.js"
+    },
+    "./desktop/steps": {
+      "types": "./dist/desktop/steps.d.ts",
+      "import": "./dist/desktop/steps.js"
+    },
+    "./desktop/switch": {
+      "types": "./dist/desktop/switch.d.ts",
+      "import": "./dist/desktop/switch.js"
+    },
+    "./desktop/table": {
+      "types": "./dist/desktop/table.d.ts",
+      "import": "./dist/desktop/table.js"
+    },
+    "./desktop/tabs": {
+      "types": "./dist/desktop/tabs.d.ts",
+      "import": "./dist/desktop/tabs.js"
+    },
+    "./desktop/tag": {
+      "types": "./dist/desktop/tag.d.ts",
+      "import": "./dist/desktop/tag.js"
+    },
+    "./desktop/timeline": {
+      "types": "./dist/desktop/timeline.d.ts",
+      "import": "./dist/desktop/timeline.js"
+    },
+    "./desktop/toast": {
+      "types": "./dist/desktop/toast.d.ts",
+      "import": "./dist/desktop/toast.js"
+    },
+    "./desktop/toolbar": {
+      "types": "./dist/desktop/toolbar.d.ts",
+      "import": "./dist/desktop/toolbar.js"
+    },
+    "./desktop/tooltip": {
+      "types": "./dist/desktop/tooltip.d.ts",
+      "import": "./dist/desktop/tooltip.js"
+    },
+    "./desktop/tour": {
+      "types": "./dist/desktop/tour.d.ts",
+      "import": "./dist/desktop/tour.js"
+    },
+    "./desktop/transfer": {
+      "types": "./dist/desktop/transfer.d.ts",
+      "import": "./dist/desktop/transfer.js"
+    },
+    "./desktop/tree-select": {
+      "types": "./dist/desktop/tree-select.d.ts",
+      "import": "./dist/desktop/tree-select.js"
+    },
+    "./desktop/tree": {
+      "types": "./dist/desktop/tree.d.ts",
+      "import": "./dist/desktop/tree.js"
+    },
+    "./desktop/upload": {
+      "types": "./dist/desktop/upload.d.ts",
+      "import": "./dist/desktop/upload.js"
+    },
+    "./desktop/watermark": {
+      "types": "./dist/desktop/watermark.d.ts",
+      "import": "./dist/desktop/watermark.js"
+    },
+    "./mobile": {
+      "types": "./dist/mobile/index.d.ts",
+      "import": "./dist/mobile/index.js"
+    },
+    "./mobile/action-sheet": {
+      "types": "./dist/mobile/action-sheet.d.ts",
+      "import": "./dist/mobile/action-sheet.js"
+    },
+    "./mobile/alert": {
+      "types": "./dist/mobile/alert.d.ts",
+      "import": "./dist/mobile/alert.js"
+    },
+    "./mobile/avatar": {
+      "types": "./dist/mobile/avatar.d.ts",
+      "import": "./dist/mobile/avatar.js"
+    },
+    "./mobile/badge": {
+      "types": "./dist/mobile/badge.d.ts",
+      "import": "./dist/mobile/badge.js"
+    },
+    "./mobile/button": {
+      "types": "./dist/mobile/button.d.ts",
+      "import": "./dist/mobile/button.js"
+    },
+    "./mobile/checkbox": {
+      "types": "./dist/mobile/checkbox.d.ts",
+      "import": "./dist/mobile/checkbox.js"
+    },
+    "./mobile/date-picker": {
+      "types": "./dist/mobile/date-picker.d.ts",
+      "import": "./dist/mobile/date-picker.js"
+    },
+    "./mobile/empty": {
+      "types": "./dist/mobile/empty.d.ts",
+      "import": "./dist/mobile/empty.js"
+    },
+    "./mobile/grid": {
+      "types": "./dist/mobile/grid.d.ts",
+      "import": "./dist/mobile/grid.js"
+    },
+    "./mobile/index-bar": {
+      "types": "./dist/mobile/index-bar.d.ts",
+      "import": "./dist/mobile/index-bar.js"
+    },
+    "./mobile/input": {
+      "types": "./dist/mobile/input.d.ts",
+      "import": "./dist/mobile/input.js"
+    },
+    "./mobile/list-cell": {
+      "types": "./dist/mobile/list-cell.d.ts",
+      "import": "./dist/mobile/list-cell.js"
+    },
+    "./mobile/list-section": {
+      "types": "./dist/mobile/list-section.d.ts",
+      "import": "./dist/mobile/list-section.js"
+    },
+    "./mobile/nav-bar": {
+      "types": "./dist/mobile/nav-bar.d.ts",
+      "import": "./dist/mobile/nav-bar.js"
+    },
+    "./mobile/notice-bar": {
+      "types": "./dist/mobile/notice-bar.d.ts",
+      "import": "./dist/mobile/notice-bar.js"
+    },
+    "./mobile/picker": {
+      "types": "./dist/mobile/picker.d.ts",
+      "import": "./dist/mobile/picker.js"
+    },
+    "./mobile/progress": {
+      "types": "./dist/mobile/progress.d.ts",
+      "import": "./dist/mobile/progress.js"
+    },
+    "./mobile/pull-refresh": {
+      "types": "./dist/mobile/pull-refresh.d.ts",
+      "import": "./dist/mobile/pull-refresh.js"
+    },
+    "./mobile/radio": {
+      "types": "./dist/mobile/radio.d.ts",
+      "import": "./dist/mobile/radio.js"
+    },
+    "./mobile/search-bar": {
+      "types": "./dist/mobile/search-bar.d.ts",
+      "import": "./dist/mobile/search-bar.js"
+    },
+    "./mobile/segmented": {
+      "types": "./dist/mobile/segmented.d.ts",
+      "import": "./dist/mobile/segmented.js"
+    },
+    "./mobile/sheet": {
+      "types": "./dist/mobile/sheet.d.ts",
+      "import": "./dist/mobile/sheet.js"
+    },
+    "./mobile/skeleton": {
+      "types": "./dist/mobile/skeleton.d.ts",
+      "import": "./dist/mobile/skeleton.js"
+    },
+    "./mobile/slider": {
+      "types": "./dist/mobile/slider.d.ts",
+      "import": "./dist/mobile/slider.js"
+    },
+    "./mobile/stepper": {
+      "types": "./dist/mobile/stepper.d.ts",
+      "import": "./dist/mobile/stepper.js"
+    },
+    "./mobile/swipe-action": {
+      "types": "./dist/mobile/swipe-action.d.ts",
+      "import": "./dist/mobile/swipe-action.js"
+    },
+    "./mobile/switch": {
+      "types": "./dist/mobile/switch.d.ts",
+      "import": "./dist/mobile/switch.js"
+    },
+    "./mobile/tab-bar": {
+      "types": "./dist/mobile/tab-bar.d.ts",
+      "import": "./dist/mobile/tab-bar.js"
+    },
+    "./mobile/toast": {
+      "types": "./dist/mobile/toast.d.ts",
+      "import": "./dist/mobile/toast.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependenciesMeta": {
+    "@ui-kit/desktop": {
+      "optional": true
+    },
+    "@ui-kit/mobile": {
+      "optional": true
+    }
   }
 }

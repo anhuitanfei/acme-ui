@@ -1,8 +1,11 @@
 {
   "name": "@ui-kit/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "./dist/auto.js"
+  ],
   "files": [
     "dist"
   ],
@@ -11,7 +14,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js"
+    },
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "import": "./dist/css.js"
+    },
     "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
     "./tokens.json": "./dist/tokens.json"
   },
   "scripts": {

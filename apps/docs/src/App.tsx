@@ -11,6 +11,7 @@ import { ComponentsPage } from './pages/ComponentsPage';
 import { ComponentPage } from './pages/ComponentPage';
 import { DesignPage } from './pages/DesignPage';
 import { DocsPage } from './pages/DocsPage';
+import { GuidePage } from './pages/GuidePage';
 import { HomePage } from './pages/Home';
 import { ScenePage, type SceneId } from './pages/ScenePage';
 import { hrefFor } from './lib/router';
@@ -65,6 +66,13 @@ export function App() {
         })),
       ),
       {
+        id: 'page:/guide',
+        label: t('接入指南', 'Setup guide'),
+        description: t('React、Vue 与原生项目的完整代码', 'Full code for React, Vue and vanilla apps'),
+        group: t('页面', 'Pages'),
+        keywords: 'guide setup react vue install tokens entry',
+      },
+      {
         id: 'page:/docs',
         label: t('快速开始', 'Getting started'),
         description: t('安装、注册与运行文档', 'Install, register and run the docs'),
@@ -116,6 +124,7 @@ export function App() {
   let page = <NotFound />;
   if (path === '/') page = <HomePage />;
   else if (path === '/docs') page = <DocsPage />;
+  else if (path === '/guide') page = <GuidePage />;
   else if (path === '/design') page = <DesignPage />;
   else if (path === '/components') page = <ComponentsPage />;
   else if (sceneId === 'forms' || sceneId === 'settings' || sceneId === 'list') page = <ScenePage key={sceneId} id={sceneId} />;
@@ -149,10 +158,11 @@ export function App() {
         <div className="footer-inner">
           <span className="footer-brand">
             <MenuIcon width={14} height={14} />
-            Acme UI · v5.1
+            Acme UI · v5.2
           </span>
           <span>{t('83 个组件 · 桌面 70 · 移动 29', '83 components · 70 desktop · 29 mobile')}</span>
           <span className="footer-links">
+            <a href={hrefFor('/guide')}>{t('接入', 'Setup')}</a>
             <a href={hrefFor('/docs')}>{t('文档', 'Docs')}</a>
             <a href={hrefFor('/components')}>{t('组件', 'Components')}</a>
             <a href={hrefFor('/design')}>{t('设计', 'Design')}</a>

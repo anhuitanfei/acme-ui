@@ -86,8 +86,20 @@ export const touchTarget = css`
   }
 `;
 
+const warned = new Set<string>();
+
 export class MobileElement extends LitElement {
   protected emit<T>(name: string, detail: T): void {
+    const legacy = name.startsWith('d-');
+    const eventName = legacy ? `m-${name.slice(2)}` : name;
+    this.dispatchEvent(new CustomEvent(eventName, { detail, bubbles: true, composed: true }));
+    if (!legacy) return;
+    if (!warned.has(name)) {
+      warned.add(name);
+      if (!(globalThis as { __UI_KIT_SILENCE_DEPRECATIONS__?: boolean }).__UI_KIT_SILENCE_DEPRECATIONS__) {
+        console.warn(`[ui-kit] ${name} on mobile is deprecated; listen for ${eventName} instead.`);
+      }
+    }
     this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
   }
 }

@@ -4141,3 +4141,48 @@ body {
   line-height: 16px;
   color: var(--ui-color-label-2);
 }
+
+/* Setup guide */
+.guide-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2);
+  margin: 18px 0 10px;
+}
+
+.guide-filters select,
+.guide-filters input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-label);
+  font-size: var(--ui-text-body-dense);
+}
+
+.guide-filters input {
+  min-width: 220px;
+}
+
+.guide-count {
+  color: var(--ui-color-text-muted);
+  font-size: var(--ui-text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.event-table-scroll {
+  max-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius-lg);
+}
+
+.event-table-scroll .props-table {
+  margin: 0;
+}
+
+.event-table td code {
+  white-space: nowrap;
+}

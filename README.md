@@ -41,16 +41,18 @@ pnpm verify:v5         # 重建组件包与文档站 + 运行 242 项 v5 HIG 验
 | 桌面 Web 应用 / 后台工具 | `@ui-kit/tokens` + `@ui-kit/desktop` | 248px 侧栏、52px 工具栏、44px 表格行、320px 检查器 |
 | 移动 Web / H5 应用 | `@ui-kit/tokens` + `@ui-kit/mobile` | 44pt 导航、49pt 标签栏、44/60pt 列表、底部 Sheet |
 | 同时覆盖桌面与移动 | 两个平台包都安装 | **按页面或路由选择语言**，不要让同一组件随视口变形 |
-| React 19 | 可直接使用 `d-*` / `m-*` 标签 | 新组件为原生 Custom Elements；`@ui-kit/react` 仅保留 v2 `ui-*` 适配层 |
-| Vue 3 | 可直接使用 `d-*` / `m-*` 标签 | 新组件为原生 Custom Elements；`@ui-kit/vue` 仅保留 v2 `ui-*` 适配层 |
+| React 18 / 19 | `@ui-kit/react`（可选） | 属性按 property 写入，事件为 `onDInput` / `onDChange`；也可直接用 `d-*` / `m-*` 标签 |
+| Vue 3 | `@ui-kit/vue`（可选） | `uiKitVueConfig` 注册自定义元素，适配层组件支持 `v-model`；也可直接用标签 |
+| 旧版 v2 `ui-*` | `@ui-kit/react-v2` / `@ui-kit/vue-v2` | 仅兼容层，不再与 v5 适配层共用包名 |
 
 核心原则：**先判断这是桌面任务还是移动任务，再选包**。桌面是信息密集的工具语言；移动是单手、触控、内容优先的语言。二者可以共存在同一产品中，但不应互相缩放。
 
+v5.2 起导入组件包会自动注入 token 变量；需要自行控制时用 `@ui-kit/desktop/without-tokens` 并显式引入 `@ui-kit/tokens/tokens.css`。每个组件也有独立子路径（如 `@ui-kit/desktop/button`），只注册自身依赖。
+
 ```html
 <!-- 桌面 -->
-<link rel="stylesheet" href="@ui-kit/tokens/tokens.css" />
 <script type="module">
-  import '@ui-kit/desktop';
+  import '@ui-kit/desktop/button';
 </script>
 <d-button variant="primary">New project</d-button>
 
@@ -326,17 +328,17 @@ pnpm verify:v5     # 242/242 Playwright 检查通过
 
 ## 10. React / Vue
 
-桌面与移动组件是标准 Custom Elements，React 19 与 Vue 3 模板可直接使用，无需强制适配层。复杂属性（数组 / 对象）通过 ref 赋值或框架的属性绑定传入；自定义事件使用 `addEventListener`。
+桌面与移动组件是标准 Custom Elements。v5.2 提供了面向 `d-*` / `m-*` 的适配层，同时保留直接用标签的路径。
 
 ```tsx
-import '@ui-kit/tokens/tokens.css';
-import '@ui-kit/desktop';
+import { DButton, DInput, DTable } from '@ui-kit/react';
 
-export function Invite() {
+export function Invite({ rows }: { rows: TableRow[] }) {
   return (
     <form>
-      <d-input label="Email" placeholder="lin@acme.com"></d-input>
-      <d-button variant="primary">Send invite</d-button>
+      <DInput label="Email" placeholder="lin@acme.com" onDInput={(event) => console.log(event.detail.value)} />
+      <DTable columns={[{ key: 'name', label: 'Name' }]} rows={rows} />
+      <DButton variant="primary">Send invite</DButton>
     </form>
   );
 }
@@ -344,17 +346,26 @@ export function Invite() {
 
 ```vue
 <script setup lang="ts">
-import '@ui-kit/tokens/tokens.css';
-import '@ui-kit/mobile';
+import { ref } from 'vue';
+import { DInput, DSwitch } from '@ui-kit/vue';
+const email = ref('');
+const enabled = ref(false);
 </script>
 
 <template>
-  <m-list-cell title="Interface Motion" subtitle="Sofia Alvarez" chevron interactive />
-  <m-button variant="primary" block>继续阅读</m-button>
+  <DInput v-model="email" label="Email" />
+  <DSwitch v-model="enabled" label="Enabled" />
 </template>
 ```
 
-`@ui-kit/react` 与 `@ui-kit/vue` 仍随仓库构建，提供 v2 `ui-*` 组件的包装与 `useLocale()`；它们是兼容层，不是 v5 桌面 / 移动包的唯一入口。
+```ts
+// vite.config.ts —— 使用原生 d-* / m-* 标签时需要
+import vue from '@vitejs/plugin-vue';
+import { uiKitVueConfig } from '@ui-kit/vue';
+export default { plugins: [vue({ template: { compilerOptions: uiKitVueConfig } })] };
+```
+
+`@ui-kit/react-v2` 与 `@ui-kit/vue-v2` 保留旧 v2 `ui-*` 包装与 `useLocale()`；`@ui-kit/react` / `@ui-kit/vue` 自 v5.2 起专指 `d-*` / `m-*` 适配层。完整接入代码与事件表见文档站「接入」页（`docs/EVENTS.md` 为生成的完整事件表）。
 
 ---
 

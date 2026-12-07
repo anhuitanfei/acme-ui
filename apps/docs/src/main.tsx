@@ -1,4 +1,3 @@
-import '@ui-kit/tokens/tokens.css';
 import '@ui-kit/desktop';
 import '@ui-kit/mobile';
 import { StrictMode } from 'react';

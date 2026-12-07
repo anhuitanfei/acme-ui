@@ -1,0 +1,21 @@
+{
+  "name": "v52-vue3",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 5183 --strictPort"
+  },
+  "dependencies": {
+    "@ui-kit/desktop": "file:../../../release-v5.2/ui-kit-desktop-0.2.0.tgz",
+    "@ui-kit/mobile": "file:../../../release-v5.2/ui-kit-mobile-0.2.0.tgz",
+    "@ui-kit/tokens": "file:../../../release-v5.2/ui-kit-tokens-0.2.0.tgz",
+    "@ui-kit/vue": "file:../../../release-v5.2/ui-kit-vue-0.2.0.tgz",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.0.11"
+  }
+}

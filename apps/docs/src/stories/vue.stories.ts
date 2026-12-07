@@ -9,7 +9,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'A real Vue 3 SFC mounted with createApp, consuming @ui-kit/vue wrappers. ' +
+          'A real Vue 3 SFC mounted with createApp, consuming @ui-kit/vue-v2 wrappers (legacy ui-* API). ' +
           'Props become element properties, ui-* events are re-emitted as Vue events, and named slots are forwarded.',
       },
     },

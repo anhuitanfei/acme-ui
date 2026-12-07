@@ -1,0 +1,21 @@
+{
+  "name": "v52-react18",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview --port 5181 --strictPort"
+  },
+  "dependencies": {
+    "@ui-kit/desktop": "file:../../../release-v5.2/ui-kit-desktop-0.2.0.tgz",
+    "@ui-kit/mobile": "file:../../../release-v5.2/ui-kit-mobile-0.2.0.tgz",
+    "@ui-kit/react": "file:../../../release-v5.2/ui-kit-react-0.2.0.tgz",
+    "@ui-kit/tokens": "file:../../../release-v5.2/ui-kit-tokens-0.2.0.tgz",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.11"
+  }
+}

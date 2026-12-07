@@ -213,6 +213,60 @@ await writeFile(
   resolve(dist, 'index.js'),
   `export const tokens = ${JSON.stringify(tokens, null, 2)};\n\nexport const cssText = ${JSON.stringify(css)};\n\nexport const breakpoints = ${JSON.stringify(tokens.breakpoints, null, 2)};\n\nexport const containerBreakpoints = ${JSON.stringify(tokens.containerBreakpoints, null, 2)};\n\nexport default tokens;\n`,
 );
+await writeFile(resolve(dist, 'css.js'), `export const tokensCSS = ${JSON.stringify(css)};\n`);
+await writeFile(resolve(dist, 'css.d.ts'), `export declare const tokensCSS: string;\n`);
+await writeFile(
+  resolve(dist, 'auto.js'),
+  `import { tokensCSS } from './css.js';
+
+const STYLE_ID = 'ui-kit-tokens';
+const INJECTED = '__UI_KIT_TOKENS_INJECTED__';
+
+/** Removes the injected token stylesheet. Safe to call when nothing was injected. */
+export function removeAutoTokens() {
+  if (typeof document === 'undefined') return false;
+  const style = document.getElementById(STYLE_ID);
+  if (!style) return false;
+  style.remove();
+  globalThis[INJECTED] = false;
+  return true;
+}
+
+function injectTokens() {
+  if (typeof document === 'undefined') return false;
+  const parent = document.head || document.documentElement;
+  if (!parent) return false;
+  if (document.getElementById(STYLE_ID)) {
+    globalThis[INJECTED] = true;
+    return true;
+  }
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.setAttribute('data-ui-kit', 'tokens');
+  style.textContent = tokensCSS;
+  parent.appendChild(style);
+  globalThis[INJECTED] = true;
+  return true;
+}
+
+if (!globalThis.__UI_KIT_NO_AUTO_TOKENS__ && !globalThis[INJECTED]) injectTokens();
+
+export { injectTokens as injectAutoTokens, STYLE_ID as TOKENS_STYLE_ID };
+`,
+);
+await writeFile(
+  resolve(dist, 'auto.d.ts'),
+  `export declare function removeAutoTokens(): boolean;
+export declare function injectAutoTokens(): boolean;
+export declare const TOKENS_STYLE_ID: string;
+
+declare global {
+  var __UI_KIT_NO_AUTO_TOKENS__: boolean | undefined;
+  var __UI_KIT_SILENCE_DEPRECATIONS__: boolean | undefined;
+}
+`,
+);
+await copyFile(resolve(root, 'src/base.css'), resolve(dist, 'base.css'));
 await writeFile(
   resolve(dist, 'index.d.ts'),
   `export interface TokenSet {\n  meta: { name: string; version: string };\n  palette: Record<string, Record<string, string>>;\n  brands: Record<string, string>;\n  defaultBrand: string;\n  semantic: { light: Record<string, unknown>; dark: Record<string, unknown> };\n  font: Record<string, Record<string, string>>;\n  space: Record<string, string>;\n  radius: Record<string, string>;\n  shadow: Record<string, string>;\n  motion: Record<string, Record<string, string>>;\n  zIndex: Record<string, string>;\n  breakpoints: Record<string, string>;\n  containerBreakpoints: Record<string, string>;\n}\n\nexport declare const tokens: TokenSet;\nexport declare const cssText: string;\nexport declare const breakpoints: Record<string, string>;\nexport declare const containerBreakpoints: Record<string, string>;\nexport default tokens;\n`,

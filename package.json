@@ -11,7 +11,7 @@
     "build": "pnpm -r build",
     "build:tokens": "pnpm --filter @ui-kit/tokens build",
     "build:core": "pnpm --filter @ui-kit/core build",
-    "build:adapters": "pnpm --filter @ui-kit/react --filter @ui-kit/vue build",
+    "build:adapters": "pnpm --filter @ui-kit/react --filter @ui-kit/vue --filter @ui-kit/react-v2 --filter @ui-kit/vue-v2 build",
     "build:docs": "pnpm --filter @ui-kit/docs build",
     "build:demo": "vite build demo --base=./ --outDir=dist",
     "docs": "pnpm --filter @ui-kit/docs dev",

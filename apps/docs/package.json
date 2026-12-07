@@ -32,6 +32,8 @@
     "storybook": "^8.6.0",
     "typescript": "^5.7.3",
     "vite": "^6.0.11",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "@ui-kit/react-v2": "workspace:*",
+    "@ui-kit/vue-v2": "workspace:*"
   }
 }

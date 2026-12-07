@@ -3,6 +3,7 @@ import { hrefFor } from '../lib/router';
 import { GithubIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 
 const links = [
+  { path: '/guide', zh: '接入', en: 'Setup', test: 'nav-guide' },
   { path: '/docs', zh: '文档', en: 'Docs', test: 'nav-docs' },
   { path: '/components', zh: '组件', en: 'Components', test: 'nav-components' },
   { path: '/design', zh: '设计', en: 'Design', test: 'nav-design' },
@@ -35,7 +36,7 @@ export function TopNav({
             </svg>
           </span>
           <span className="brand-name">Acme UI</span>
-          <span className="brand-version">v5.1</span>
+          <span className="brand-version">v5.2</span>
         </a>
 
         <nav className="topnav-links" aria-label={t('主导航', 'Primary')}>

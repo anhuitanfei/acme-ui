@@ -60,7 +60,7 @@ export function HomePage() {
     <div className="home">
       <section className="hero" data-testid="home-hero">
         <div className="hero-halo" aria-hidden="true"></div>
-        <span className="hero-eyebrow">Acme UI · v5.1</span>
+        <span className="hero-eyebrow">Acme UI · v5.2</span>
         <h1>{t('两套原生设计语言，一条质量底线。', 'Two native design languages. One quality bar.')}</h1>
         <p className="hero-lead">
           {t(

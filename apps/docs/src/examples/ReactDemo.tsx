@@ -10,7 +10,7 @@ import {
   Tabs,
   Table,
   Tooltip,
-} from '@ui-kit/react';
+} from '@ui-kit/react-v2';
 import type { SelectOption, TabItem, TableColumn, TableRow } from '@ui-kit/core';
 
 const teams: SelectOption[] = [

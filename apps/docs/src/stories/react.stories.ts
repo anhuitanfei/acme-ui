@@ -9,7 +9,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'A real React 19 tree mounted via react-dom, consuming @ui-kit/react wrappers. ' +
+          'A real React 19 tree mounted via react-dom, consuming @ui-kit/react-v2 wrappers (legacy ui-* API). ' +
           'Props are assigned to custom element properties, and ui-* DOM events are exposed as onUi* props.',
       },
     },

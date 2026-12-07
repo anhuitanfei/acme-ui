@@ -13,3 +13,6 @@ packages/*/dist/
 demo/dist/
 .tmp/
 .video/
+
+verify/v5.2/*/dist/
+release-v5.2/*.zip

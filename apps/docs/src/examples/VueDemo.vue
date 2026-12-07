@@ -10,7 +10,7 @@ import {
   Select,
   Table,
   Tooltip,
-} from '@ui-kit/vue';
+} from '@ui-kit/vue-v2';
 import type { SelectOption, TableColumn, TableRow } from '@ui-kit/core';
 
 const name = ref('Grace Hopper');
