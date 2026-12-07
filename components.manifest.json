@@ -712,7 +712,7 @@
         },
         {
           "name": "d-column-resize",
-          "detail": "{ index: unknown; key: unknown; width: unknown }"
+          "detail": "{ index: unknown; key: unknown; width: unknown; widthPx: unknown }"
         },
         {
           "name": "d-expand",

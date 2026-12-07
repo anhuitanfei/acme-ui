@@ -1,4 +1,4 @@
-import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-D0xt5CEY.js";const Rt=c`
+import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-7onG2w7P.js";const Rt=c`
   :host {
     box-sizing: border-box;
     font-family: var(--ui-font-sans);

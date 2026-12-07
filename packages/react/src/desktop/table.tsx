@@ -14,7 +14,7 @@ export interface DTableProps extends UiElementProps<Elements.DTable> {
   onDExpand?: (event: CustomEvent<{ key: unknown; expanded: unknown; expandedKeys: unknown }>) => void;
   onDSelectionChange?: (event: CustomEvent<{ keys: Array<string | number>; selectedRows: unknown }>) => void;
   onDPageChange?: (event: CustomEvent<{ page: unknown; pageSize: unknown; total: unknown }>) => void;
-  onDColumnResize?: (event: CustomEvent<{ index: unknown; key: unknown; width: unknown }>) => void;
+  onDColumnResize?: (event: CustomEvent<{ index: unknown; key: unknown; width: unknown; widthPx: unknown }>) => void;
   onDRowMenu?: (event: CustomEvent<{ key: unknown; row: unknown; x: unknown; y: unknown }>) => void;
   onDCellEdit?: (event: CustomEvent<{ key: unknown; column: unknown; value: unknown; row: unknown }>) => void;
   onDSearch?: (event: CustomEvent<{ value: unknown }>) => void;

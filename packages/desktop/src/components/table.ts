@@ -1278,7 +1278,7 @@ export class DTable extends DesktopElement {
       document.removeEventListener('pointermove', move);
       document.removeEventListener('pointerup', up);
       this.resizedWidths = { ...this.resizedWidths, [key]: latest };
-      this.emit('d-column-resize', { index, key, width: latest });
+      this.emit('d-column-resize', { index, key, width: `${latest}px`, widthPx: latest });
     };
     document.addEventListener('pointermove', move);
     document.addEventListener('pointerup', up);

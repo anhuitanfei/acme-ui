@@ -440,7 +440,7 @@ export const eventRows: EventRow[] = [
     "tag": "d-table",
     "event": "d-column-resize",
     "legacy": "",
-    "detail": "{ index: unknown; key: unknown; width: unknown }"
+    "detail": "{ index: unknown; key: unknown; width: unknown; widthPx: unknown }"
   },
   {
     "package": "@ui-kit/desktop",

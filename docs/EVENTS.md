@@ -67,7 +67,7 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/desktop | `d-table` | `d-cell-edit` | — | `{ key: unknown; column: unknown; value: unknown; row: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-column-change` | — | `{ hiddenKeys: unknown; order: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-column-order` | — | `{ order: unknown }` |
-| @ui-kit/desktop | `d-table` | `d-column-resize` | — | `{ index: unknown; key: unknown; width: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-column-resize` | — | `{ index: unknown; key: unknown; width: unknown; widthPx: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-expand` | — | `{ key: unknown; expanded: unknown; expandedKeys: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-filter` | — | `{ key: unknown; value: unknown; values: unknown; filters: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-page-change` | — | `{ page: unknown; pageSize: unknown; total: unknown }` |
