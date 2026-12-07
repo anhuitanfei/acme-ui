@@ -1,6 +1,6 @@
 import { css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import { MobileElement, sharedStyles } from '../internal/base.js';
+import { MobileElement, activeElementDeep, lockScroll, restoreFocus, sharedStyles, unlockScroll } from '../internal/base.js';
 
 export interface ActionSheetItem {
   id: string;
@@ -130,6 +130,7 @@ export class MActionSheet extends MobileElement {
   @property({ attribute: 'cancel-label' }) cancelLabel = 'Cancel';
 
   #returnFocus: HTMLElement | null = null;
+  #scrollLocked = false;
 
   private close = () => {
     this.open = false;
@@ -171,14 +172,20 @@ export class MActionSheet extends MobileElement {
   override updated(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
       if (this.open) {
-        this.#returnFocus = document.activeElement as HTMLElement | null;
+        this.#returnFocus = activeElementDeep();
+        lockScroll();
+        this.#scrollLocked = true;
         document.addEventListener('keydown', this.onKey);
         requestAnimationFrame(() => {
           this.renderRoot.querySelector<HTMLElement>('.cancel')?.focus();
         });
       } else {
         document.removeEventListener('keydown', this.onKey);
-        this.#returnFocus?.focus?.();
+        if (this.#scrollLocked) {
+          unlockScroll();
+          this.#scrollLocked = false;
+        }
+        restoreFocus(this.#returnFocus);
         this.#returnFocus = null;
       }
     }
@@ -187,6 +194,10 @@ export class MActionSheet extends MobileElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this.onKey);
+    if (this.#scrollLocked) {
+      unlockScroll();
+      this.#scrollLocked = false;
+    }
   }
 
   override render() {

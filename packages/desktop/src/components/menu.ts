@@ -140,7 +140,7 @@ export class DMenu extends DesktopElement {
   ];
 
   @property({ attribute: false }) items: MenuEntry[] = [];
-  @property() selectedKey = '';
+  @property({ attribute: 'selected-key' }) selectedKey = '';
   @property({ attribute: false }) openKeys: string[] = [];
   @property({ type: Boolean, reflect: true }) collapsed = false;
 

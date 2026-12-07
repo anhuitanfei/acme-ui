@@ -1076,6 +1076,7 @@ p {
   flex-direction: column;
   justify-content: center;
   background: var(--ui-color-bg);
+  color: var(--ui-color-text);
   overflow: hidden;
 }
 
@@ -1202,6 +1203,7 @@ p {
   flex-direction: column;
   overflow: hidden;
   background: var(--ui-color-grouped-bg);
+  color: var(--ui-color-text);
 }
 
 .phone-home {

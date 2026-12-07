@@ -78,6 +78,12 @@
           "description": "Field label"
         },
         {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
           "name": "hint",
           "type": "string",
           "default": "''",

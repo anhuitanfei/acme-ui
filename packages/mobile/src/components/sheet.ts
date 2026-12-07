@@ -1,6 +1,6 @@
 import { css, html } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { MobileElement, sharedStyles } from '../internal/base.js';
+import { MobileElement, activeElementDeep, lockScroll, restoreFocus, sharedStyles, unlockScroll } from '../internal/base.js';
 
 @customElement('m-sheet')
 export class MSheet extends MobileElement {
@@ -143,6 +143,7 @@ export class MSheet extends MobileElement {
   #startY = 0;
   #height = 0;
   #returnFocus: HTMLElement | null = null;
+  #scrollLocked = false;
 
   private onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
@@ -181,14 +182,20 @@ export class MSheet extends MobileElement {
     if (changed.has('open')) {
       if (this.open) {
         this.offset = 0;
-        this.#returnFocus = document.activeElement as HTMLElement | null;
+        this.#returnFocus = activeElementDeep();
+        lockScroll();
+        this.#scrollLocked = true;
         document.addEventListener('keydown', this.onKey);
         requestAnimationFrame(() => {
           this.renderRoot.querySelector<HTMLElement>('.close')?.focus();
         });
       } else {
         document.removeEventListener('keydown', this.onKey);
-        this.#returnFocus?.focus?.();
+        if (this.#scrollLocked) {
+          unlockScroll();
+          this.#scrollLocked = false;
+        }
+        restoreFocus(this.#returnFocus);
         this.#returnFocus = null;
       }
     }
@@ -197,6 +204,10 @@ export class MSheet extends MobileElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this.onKey);
+    if (this.#scrollLocked) {
+      unlockScroll();
+      this.#scrollLocked = false;
+    }
   }
 
   private close = () => {

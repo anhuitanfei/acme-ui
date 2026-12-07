@@ -248,7 +248,7 @@ export class DCarousel extends DesktopElement {
               >
                 <div class="copy">
                   ${item.eyebrow ? html`<span class="eyebrow">${item.eyebrow}</span>` : nothing}
-                  <h3 class="title">${item.title}</h3>
+                  <h2 class="title">${item.title}</h2>
                   ${item.description ? html`<p class="desc">${item.description}</p>` : nothing}
                 </div>
               </div>`,

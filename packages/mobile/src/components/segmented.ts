@@ -59,6 +59,11 @@ export class MSegmented extends MobileElement {
       button:focus-visible {
         outline-offset: -2px;
       }
+      button::after {
+        content: '';
+        position: absolute;
+        inset: -6px 0;
+      }
       @media (prefers-reduced-motion: reduce) {
         .thumb {
           transition: none;

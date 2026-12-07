@@ -93,19 +93,18 @@ export class DRating extends DesktopElement {
     else return;
     event.preventDefault();
     this.set(next);
+    const index = Math.max(0, Math.min(this.max - 1, (next || 1) - 1));
+    this.updateComplete.then(() => this.renderRoot.querySelectorAll<HTMLElement>('button')[index]?.focus());
   }
 
   override render() {
     const shown = this.hover || this.value;
+    const active = Math.max(0, Math.min(this.max - 1, Math.min(this.value, this.max) - 1));
     return html`
       <div
         class="group"
-        role="slider"
+        role="radiogroup"
         aria-label=${this.label || 'Rating'}
-        aria-valuemin="0"
-        aria-valuemax=${this.max}
-        aria-valuenow=${this.value}
-        tabindex=${this.disabled ? -1 : 0}
         style=${`--d-rating-size:${this.size}px`}
         @keydown=${this.onKey}
         @mouseleave=${() => (this.hover = 0)}
@@ -113,8 +112,11 @@ export class DRating extends DesktopElement {
         ${Array.from({ length: this.max }).map(
           (_, index) => html`<button
             type="button"
-            class=${shown > index ? 'on' : ''}
+            role="radio"
+            aria-checked=${this.value > index ? 'true' : 'false'}
             aria-label="${index + 1} ${index === 0 ? 'star' : 'stars'}"
+            tabindex=${this.disabled || this.readonly ? -1 : index === active ? 0 : -1}
+            class=${shown > index ? 'on' : ''}
             ?disabled=${this.disabled || this.readonly}
             @mouseenter=${() => {
               if (!this.readonly && !this.disabled) this.hover = index + 1;

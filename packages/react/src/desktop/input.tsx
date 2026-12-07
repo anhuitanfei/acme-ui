@@ -11,6 +11,6 @@ export interface DInputProps extends UiElementProps<Elements.DInput> {
   onDChange?: (event: CustomEvent<{ value: string }>) => void;
 }
 
-export const DInput = createUiElement<Elements.DInput, DInputProps>('d-input', ['label', 'hint', 'value', 'placeholder', 'type', 'disabled', 'invalid', 'clearable']);
+export const DInput = createUiElement<Elements.DInput, DInputProps>('d-input', ['label', 'ariaLabel', 'hint', 'value', 'placeholder', 'type', 'disabled', 'invalid', 'clearable']);
 
 export default { DInput };

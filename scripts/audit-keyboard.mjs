@@ -10,7 +10,8 @@ const page = await context.newPage();
 
 const focusInfo = () =>
   page.evaluate(() => {
-    const el = document.activeElement;
+    let el = document.activeElement;
+    while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
     if (!el || el === document.body) return '';
     const root = el.getRootNode();
     const label = el.getAttribute('aria-label') || el.getAttribute('part') || el.getAttribute('data-testid') || '';

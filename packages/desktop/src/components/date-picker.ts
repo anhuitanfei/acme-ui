@@ -136,6 +136,9 @@ export class DDatePicker extends DesktopElement {
         grid-template-columns: repeat(7, 1fr);
         gap: 1px;
       }
+      .row {
+        display: contents;
+      }
       .weekdays span {
         height: 24px;
         display: flex;
@@ -376,6 +379,7 @@ export class DDatePicker extends DesktopElement {
       new Intl.DateTimeFormat(this.locale, { weekday: 'narrow' }).format(new Date(2024, 0, 7 + index)),
     );
     const monthTitle = new Intl.DateTimeFormat(this.locale, { month: 'long', year: 'numeric' }).format(this.view);
+    const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, index) => cells.slice(index * 7, index * 7 + 7));
     return html`
       <button
         class="trigger"
@@ -383,13 +387,13 @@ export class DDatePicker extends DesktopElement {
         ?disabled=${this.disabled}
         aria-haspopup="dialog"
         aria-expanded=${this.open ? 'true' : 'false'}
-        aria-label=${this.label || 'Choose date'}
         @click=${() => {
           if (this.disabled) return;
           this.open = !this.open;
           this.emit('d-open-change', { open: this.open });
         }}
       >
+        <span class="sr-only">${this.label || 'Choose date'}: </span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect>
           <path d="M8 3.5V7M16 3.5V7M3.5 10h17"></path>
@@ -411,32 +415,36 @@ export class DDatePicker extends DesktopElement {
         <div class="weekdays" aria-hidden="true">
           ${weekdays.map((day) => html`<span>${day}</span>`)}
         </div>
-        <div class="grid" role="grid" @keydown=${this.onGridKey}>
-          ${cells.map((date) => {
-            const value = iso(date);
-            const outside = date.getMonth() !== this.view.getMonth();
-            return html`<button
-              class="day"
-              type="button"
-              role="gridcell"
-              data-date=${value}
-              data-outside=${outside ? 'true' : 'false'}
-              data-today=${sameDay(date, today) ? 'true' : 'false'}
-              aria-selected=${value === this.value ? 'true' : 'false'}
-              tabindex=${value === this.focusIso ? 0 : -1}
-              ?disabled=${this.isDisabled(date)}
-              @click=${() => this.choose(date)}
-            >
-              ${date.getDate()}
-              ${this.eventsFor(value).length
-                ? html`<span class="event-dots" aria-hidden="true">
-                    ${this.eventsFor(value).map(
-                      (event) => html`<span class=${`event-dot tone-${event.tone ?? 'indigo'}`}></span>`,
-                    )}
-                  </span>`
-                : ''}
-            </button>`;
-          })}
+        <div class="grid" role="grid" aria-label=${this.label || 'Calendar'} @keydown=${this.onGridKey}>
+          ${weeks.map(
+            (row) => html`<div class="row" role="row">
+              ${row.map((date) => {
+                const value = iso(date);
+                const outside = date.getMonth() !== this.view.getMonth();
+                return html`<button
+                  class="day"
+                  type="button"
+                  role="gridcell"
+                  data-date=${value}
+                  data-outside=${outside ? 'true' : 'false'}
+                  data-today=${sameDay(date, today) ? 'true' : 'false'}
+                  aria-selected=${value === this.value ? 'true' : 'false'}
+                  tabindex=${value === this.focusIso ? 0 : -1}
+                  ?disabled=${this.isDisabled(date)}
+                  @click=${() => this.choose(date)}
+                >
+                  ${date.getDate()}
+                  ${this.eventsFor(value).length
+                    ? html`<span class="event-dots" aria-hidden="true">
+                        ${this.eventsFor(value).map(
+                          (event) => html`<span class=${`event-dot tone-${event.tone ?? 'indigo'}`}></span>`,
+                        )}
+                      </span>`
+                    : ''}
+                </button>`;
+              })}
+            </div>`,
+          )}
         </div>
         <div class="foot">
           <button type="button" @click=${() => this.choose(new Date())}>${this.locale.startsWith('zh') ? '今天' : 'Today'}</button>

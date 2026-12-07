@@ -103,6 +103,11 @@ export class MIndexBar extends MobileElement {
         transition: color var(--ui-duration-fast) var(--ui-ease-standard),
           background-color var(--ui-duration-fast) var(--ui-ease-standard);
       }
+      .rail button::after {
+        content: '';
+        position: absolute;
+        inset: -3px -2px;
+      }
       .rail button[aria-current='true'] {
         color: var(--ui-color-primary-on);
         background: var(--ui-color-primary);
@@ -191,7 +196,7 @@ export class MIndexBar extends MobileElement {
   override render() {
     return html`
       <div class="wrap">
-        <div class="scroller" @scroll=${this.onScroll}>
+        <div class="scroller" tabindex="0" role="region" aria-label="Index list" @scroll=${this.onScroll}>
           ${this.groups.map(
             (group) => html`
               <section data-letter=${group.letter} aria-label=${group.letter}>

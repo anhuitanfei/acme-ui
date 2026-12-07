@@ -101,6 +101,9 @@ export class DCalendar extends DesktopElement {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
       }
+      .row {
+        display: contents;
+      }
       .weekdays {
         border-bottom: 1px solid var(--ui-color-separator);
       }
@@ -138,7 +141,6 @@ export class DCalendar extends DesktopElement {
       }
       .cell[data-outside='true'] .day {
         color: var(--ui-color-text-subtle);
-        opacity: 0.6;
       }
       .cell[data-selected='true'] {
         background: color-mix(in srgb, var(--ui-color-primary) 7%, transparent);
@@ -379,6 +381,7 @@ export class DCalendar extends DesktopElement {
   override render() {
     const today = iso(new Date());
     const days = this.monthDays();
+    const weeks = Array.from({ length: Math.ceil(days.length / 7) }, (_, index) => days.slice(index * 7, index * 7 + 7));
     const week = this.weekDays();
     return html`
       <div class="card" part="calendar">
@@ -403,34 +406,38 @@ export class DCalendar extends DesktopElement {
           ? html`
               <div class="weekdays">${this.weekdayLabels().map((label) => html`<span>${label}</span>`)}</div>
               <div class="grid" role="grid" aria-label=${this.describe()} @keydown=${this.onGridKey}>
-                ${days.map((date) => {
-                  const key = iso(date);
-                  const outside = date.getMonth() !== this.cursor.getMonth();
-                  const events = this.eventsOn(key);
-                  return html`<button
-                    class="cell"
-                    type="button"
-                    role="gridcell"
-                    data-date=${key}
-                    data-outside=${outside ? 'true' : 'false'}
-                    data-today=${key === today ? 'true' : 'false'}
-                    data-selected=${key === this.selected ? 'true' : 'false'}
-                    aria-selected=${key === this.selected ? 'true' : 'false'}
-                    tabindex=${key === this.selected ? 0 : -1}
-                    @click=${() => this.select(key)}
-                  >
-                    <span class="day">${date.getDate()}</span>
-                    ${events.slice(0, 2).map(
-                      (event) => html`<span class=${`event ${event.tone ?? ''}`} @click=${(click: MouseEvent) => {
-                        click.stopPropagation();
-                        this.emit('d-event', { event });
-                      }}>${event.title}</span>`,
-                    )}
-                    ${events.length > 2 ? html`<span class="more">+${events.length - 2} more</span>` : nothing}
-                  </button>`;
-                })}
+                ${weeks.map(
+                  (row) => html`<div class="row" role="row">
+                    ${row.map((date) => {
+                      const key = iso(date);
+                      const outside = date.getMonth() !== this.cursor.getMonth();
+                      const events = this.eventsOn(key);
+                      return html`<button
+                        class="cell"
+                        type="button"
+                        role="gridcell"
+                        data-date=${key}
+                        data-outside=${outside ? 'true' : 'false'}
+                        data-today=${key === today ? 'true' : 'false'}
+                        data-selected=${key === this.selected ? 'true' : 'false'}
+                        aria-selected=${key === this.selected ? 'true' : 'false'}
+                        tabindex=${key === this.selected ? 0 : -1}
+                        @click=${() => this.select(key)}
+                      >
+                        <span class="day">${date.getDate()}</span>
+                        ${events.slice(0, 2).map(
+                          (event) => html`<span class=${`event ${event.tone ?? ''}`} @click=${(click: MouseEvent) => {
+                            click.stopPropagation();
+                            this.emit('d-event', { event });
+                          }}>${event.title}</span>`,
+                        )}
+                        ${events.length > 2 ? html`<span class="more">+${events.length - 2} more</span>` : nothing}
+                      </button>`;
+                    })}
+                  </div>`,
+                )}
               </div>`
-          : html`<div class="week" role="grid" aria-label=${this.describe()} @keydown=${this.onGridKey}>
+          : html`<div class="week" role="group" aria-label=${this.describe()} @keydown=${this.onGridKey}>
               ${week.map((date) => {
                 const key = iso(date);
                 const events = this.eventsOn(key);

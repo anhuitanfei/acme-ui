@@ -2,6 +2,8 @@ import { css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { DesktopElement, sharedStyles } from '../internal/base.js';
 
+let instances = 0;
+
 @customElement('d-input')
 export class DInput extends DesktopElement {
   static override styles = [
@@ -103,6 +105,7 @@ export class DInput extends DesktopElement {
   ];
 
   @property() label = '';
+  @property({ attribute: 'aria-label' }) ariaLabel = '';
   @property() hint = '';
   @property() value = '';
   @property() placeholder = '';
@@ -110,6 +113,7 @@ export class DInput extends DesktopElement {
   @property({ type: Boolean, reflect: true }) disabled = false;
   @property({ type: Boolean, reflect: true }) invalid = false;
   @property({ type: Boolean }) clearable = false;
+  private readonly inputId = `d-input-${++instances}`;
 
   private onInput = (event: Event) => {
     const target = event.target as HTMLInputElement;
@@ -128,15 +132,16 @@ export class DInput extends DesktopElement {
 
   override render() {
     return html`
-      ${this.label ? html`<label for="control">${this.label}</label>` : nothing}
+      ${this.label ? html`<label for=${this.inputId}>${this.label}</label>` : nothing}
       <div class="field" part="field">
         <span class="leading"><slot name="icon"></slot></span>
         <input
-          id="control"
+          id=${this.inputId}
           part="input"
           type=${this.type}
           .value=${this.value}
           placeholder=${this.placeholder}
+          aria-label=${this.ariaLabel || (!this.label ? this.placeholder || nothing : nothing)}
           ?disabled=${this.disabled}
           aria-invalid=${this.invalid ? 'true' : 'false'}
           @input=${this.onInput}

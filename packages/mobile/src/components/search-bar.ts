@@ -53,6 +53,7 @@ export class MSearchBar extends MobileElement {
         color: var(--ui-color-label-3);
       }
       .clear {
+        position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -61,6 +62,11 @@ export class MSearchBar extends MobileElement {
         border-radius: 50%;
         background: var(--ui-color-fill-3);
         color: var(--ui-color-label-2);
+      }
+      .clear::after {
+        content: '';
+        position: absolute;
+        inset: -3px;
       }
       .cancel {
         flex: none;

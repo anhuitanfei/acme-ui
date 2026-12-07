@@ -96,7 +96,7 @@ export class DAvatar extends DesktopElement {
         class="avatar"
         role="img"
         aria-label=${this.name || 'Avatar'}
-        style=${`--avatar-size:${this.size}px;--avatar-bg:color-mix(in srgb, ${family} 15%, transparent);--avatar-fg:${family}`}
+        style=${`--avatar-size:${this.size}px;--avatar-bg:color-mix(in srgb, ${family} 15%, transparent);--avatar-fg:color-mix(in srgb, ${family} 55%, var(--ui-color-text))`}
       >
         ${this.src ? html`<img src=${this.src} alt="" />` : this.initials()}
         ${this.status ? html`<span class=${`status ${this.status === 'online' ? '' : this.status}`} aria-hidden="true"></span>` : ''}

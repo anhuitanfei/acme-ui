@@ -95,6 +95,7 @@ export class MNoticeBar extends MobileElement {
         }
       }
       .action {
+        position: relative;
         flex: none;
         min-height: 28px;
         padding: 0 4px;
@@ -103,10 +104,17 @@ export class MNoticeBar extends MobileElement {
         font-weight: 600;
         text-decoration: none;
       }
+      .action::after,
+      .close::after {
+        content: '';
+        position: absolute;
+        inset: -8px -4px;
+      }
       .action:active {
         opacity: 0.55;
       }
       .close {
+        position: relative;
         display: grid;
         place-items: center;
         flex: none;

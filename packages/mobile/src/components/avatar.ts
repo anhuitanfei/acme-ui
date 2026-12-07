@@ -20,7 +20,7 @@ export class MAvatar extends MobileElement {
         height: var(--avatar-size, 44px);
         border-radius: 50%;
         background: color-mix(in srgb, var(--ui-color-primary) 14%, transparent);
-        color: var(--ui-color-primary);
+        color: color-mix(in srgb, var(--ui-color-primary) 55%, var(--ui-color-text));
         font-size: calc(var(--avatar-size, 44px) * 0.34);
         font-weight: 600;
         flex: none;

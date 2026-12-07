@@ -8,6 +8,8 @@ export interface MentionOption {
   description?: string;
 }
 
+let instances = 0;
+
 @customElement('d-mentions')
 export class DMentions extends DesktopElement {
   static override styles = [
@@ -153,13 +155,14 @@ export class DMentions extends DesktopElement {
   @property() value = '';
   @property({ attribute: false }) options: MentionOption[] = [];
   @property({ type: Number }) rows = 3;
-  @property({ type: Number }) maxLength = 0;
+  @property({ type: Number, attribute: 'max-length' }) maxLength = 0;
   @property({ type: Boolean, reflect: true }) disabled = false;
 
   @state() private open = false;
   @state() private query = '';
   @state() private start = -1;
   @state() private activeIndex = 0;
+  private readonly listId = `d-mentions-list-${++instances}`;
 
   private get filtered(): MentionOption[] {
     const needle = this.query.toLowerCase();
@@ -236,14 +239,15 @@ export class DMentions extends DesktopElement {
           placeholder=${this.placeholder}
           maxlength=${this.maxLength || nothing}
           ?disabled=${this.disabled}
-          aria-expanded=${this.open ? 'true' : 'false'}
-          aria-controls="d-mentions-list"
+          aria-autocomplete="list"
+          aria-haspopup="listbox"
+          aria-controls=${this.open ? this.listId : nothing}
           @input=${this.onInput}
           @keydown=${this.onKey}
         ></textarea>
       </div>
       ${this.open
-        ? html`<div class="panel" id="d-mentions-list" role="listbox" part="panel">
+        ? html`<div class="panel" id=${this.listId} role="listbox" part="panel">
             ${items.length
               ? items.map(
                   (option, index) => html`<button

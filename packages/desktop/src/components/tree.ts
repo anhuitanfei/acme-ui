@@ -124,7 +124,7 @@ export class DTree extends DesktopElement {
 
   @property({ attribute: false }) items: TreeNode[] = [];
   @property({ attribute: false }) expandedKeys: string[] = [];
-  @property() selectedKey = '';
+  @property({ attribute: 'selected-key' }) selectedKey = '';
   @property({ type: Boolean, reflect: true }) checkable = false;
   @property({ attribute: false }) checkedKeys: string[] = [];
   @property({ type: Boolean, reflect: true }) draggable = false;

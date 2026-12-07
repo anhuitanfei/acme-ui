@@ -56,19 +56,19 @@ export class DBadge extends DesktopElement {
       }
       .pink {
         background: var(--ui-color-accent-pink-soft);
-        color: var(--ui-color-accent-pink);
+        color: color-mix(in srgb, var(--ui-color-accent-pink) 80%, var(--ui-color-text));
       }
       .success {
         background: color-mix(in srgb, var(--ui-color-success) 12%, transparent);
-        color: var(--ui-color-success);
+        color: color-mix(in srgb, var(--ui-color-success) 80%, var(--ui-color-text));
       }
       .warning {
         background: color-mix(in srgb, var(--ui-color-warning) 14%, transparent);
-        color: var(--ui-color-warning);
+        color: color-mix(in srgb, var(--ui-color-warning) 80%, var(--ui-color-text));
       }
       .danger {
         background: color-mix(in srgb, var(--ui-color-danger) 11%, transparent);
-        color: var(--ui-color-danger);
+        color: color-mix(in srgb, var(--ui-color-danger) 80%, var(--ui-color-text));
       }
       :host([variant='solid']) .neutral {
         background: var(--ui-color-neutral);

@@ -1,6 +1,7 @@
 import { css, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { DesktopElement, sharedStyles } from '../internal/base.js';
+import { activeElementDeep, lockScroll, restoreFocus, trapTab, unlockScroll } from '../internal/overlay.js';
 
 @customElement('d-sheet')
 export class DSheet extends DesktopElement {
@@ -98,23 +99,45 @@ export class DSheet extends DesktopElement {
   @property({ type: Boolean, reflect: true }) open = false;
   @property() title = '';
 
+  private returnFocus: HTMLElement | null = null;
+  private scrollLocked = false;
+
   private onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.close();
+      return;
     }
+    trapTab(event, this);
   };
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
-      if (this.open) document.addEventListener('keydown', this.onKey);
-      else document.removeEventListener('keydown', this.onKey);
+      if (this.open) {
+        this.returnFocus = activeElementDeep();
+        lockScroll();
+        this.scrollLocked = true;
+        document.addEventListener('keydown', this.onKey);
+        requestAnimationFrame(() => this.renderRoot.querySelector<HTMLElement>('.panel')?.focus());
+      } else {
+        document.removeEventListener('keydown', this.onKey);
+        if (this.scrollLocked) {
+          unlockScroll();
+          this.scrollLocked = false;
+        }
+        restoreFocus(this.returnFocus);
+        this.returnFocus = null;
+      }
     }
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this.onKey);
+    if (this.scrollLocked) {
+      unlockScroll();
+      this.scrollLocked = false;
+    }
   }
 
   private close = () => {
@@ -131,7 +154,7 @@ export class DSheet extends DesktopElement {
           if (event.target === event.currentTarget) this.close();
         }}
       >
-        <aside class="panel" part="panel" role="dialog" aria-modal="true" aria-label=${this.title}>
+        <aside class="panel" part="panel" role="dialog" aria-modal="true" aria-label=${this.title} tabindex="-1">
           <div class="head">
             <div class="title">${this.title}</div>
             <button class="close" type="button" aria-label="Close" @click=${this.close}>

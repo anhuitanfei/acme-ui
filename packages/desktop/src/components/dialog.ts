@@ -1,6 +1,7 @@
 import { css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { DesktopElement, sharedStyles } from '../internal/base.js';
+import { activeElementDeep, lockScroll, restoreFocus, trapTab, unlockScroll } from '../internal/overlay.js';
 
 @customElement('d-dialog')
 export class DDialog extends DesktopElement {
@@ -105,20 +106,34 @@ export class DDialog extends DesktopElement {
   @property() description = '';
   @property({ type: Boolean }) dismissible = true;
 
+  private returnFocus: HTMLElement | null = null;
+  private scrollLocked = false;
+
   private onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape' && this.dismissible) {
       event.preventDefault();
       this.close();
+      return;
     }
+    trapTab(event, this);
   };
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
       if (this.open) {
+        this.returnFocus = activeElementDeep();
+        lockScroll();
+        this.scrollLocked = true;
         document.addEventListener('keydown', this.onKey);
         requestAnimationFrame(() => this.renderRoot.querySelector<HTMLElement>('.panel')?.focus());
       } else {
         document.removeEventListener('keydown', this.onKey);
+        if (this.scrollLocked) {
+          unlockScroll();
+          this.scrollLocked = false;
+        }
+        restoreFocus(this.returnFocus);
+        this.returnFocus = null;
       }
     }
   }
@@ -126,6 +141,10 @@ export class DDialog extends DesktopElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this.onKey);
+    if (this.scrollLocked) {
+      unlockScroll();
+      this.scrollLocked = false;
+    }
   }
 
   private close = () => {

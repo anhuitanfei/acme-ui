@@ -97,6 +97,33 @@ export class DFormItem extends DesktopElement {
   @property({ reflect: true }) layout: 'vertical' | 'horizontal' = 'vertical';
   @property({ type: Number, attribute: 'label-width' }) labelWidth = 120;
 
+  private labelled = new WeakSet<HTMLElement>();
+
+  private syncLabels(): void {
+    const slot = this.renderRoot.querySelector('slot');
+    if (!slot) return;
+    for (const element of slot.assignedElements({ flatten: true })) {
+      if (!(element instanceof HTMLElement)) continue;
+      if (!element.matches('input, select, textarea, d-input, d-input-number, d-select, d-date-picker, d-mentions, d-cascader, d-tree-select, d-color-picker')) {
+        continue;
+      }
+      if (!this.label.trim()) {
+        if (this.labelled.has(element)) {
+          element.removeAttribute('aria-label');
+          this.labelled.delete(element);
+        }
+        continue;
+      }
+      if (!this.labelled.has(element) && (element.hasAttribute('aria-label') || element.hasAttribute('aria-labelledby'))) continue;
+      element.setAttribute('aria-label', this.label);
+      this.labelled.add(element);
+    }
+  }
+
+  override updated(changed: Map<PropertyKey, unknown>): void {
+    if (changed.has('label')) this.syncLabels();
+  }
+
   override render() {
     return html`<div
       class=${`item ${this.layout === 'horizontal' ? 'horizontal' : ''}`}
@@ -109,7 +136,7 @@ export class DFormItem extends DesktopElement {
           </span>`
         : nothing}
       <div class="control" part="control">
-        <slot></slot>
+        <slot @slotchange=${this.syncLabels}></slot>
         ${this.error
           ? html`<div class="help error" role="alert">${this.error}</div>`
           : this.hint

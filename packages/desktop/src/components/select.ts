@@ -19,6 +19,7 @@ export class DSelect extends DesktopElement {
         display: inline-block;
         position: relative;
         min-width: 160px;
+        max-width: 100%;
       }
       .label {
         margin-bottom: 6px;
@@ -56,6 +57,8 @@ export class DSelect extends DesktopElement {
         outline: none;
       }
       .value {
+        flex: 1;
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;

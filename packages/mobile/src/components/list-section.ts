@@ -45,7 +45,7 @@ export class MListSection extends MobileElement {
   override render() {
     return html`
       <div class="header" part="header" ?hidden=${!this.header}>${this.header}</div>
-      <div class="card" part="card" role="list"><slot></slot></div>
+      <div class="card" part="card"><slot></slot></div>
       <div class="footer" part="footer" ?hidden=${!this.footer}>${this.footer}</div>
     `;
   }

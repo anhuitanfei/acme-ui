@@ -59,7 +59,7 @@ export class DTabs extends DesktopElement {
         padding: 0 4px;
         border-radius: var(--ui-radius-full);
         background: color-mix(in srgb, var(--ui-color-text) 6%, transparent);
-        color: var(--ui-color-text-subtle);
+        color: var(--ui-color-text-muted);
         font-size: 10px;
         font-variant-numeric: tabular-nums;
       }

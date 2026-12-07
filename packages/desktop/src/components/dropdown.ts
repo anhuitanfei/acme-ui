@@ -114,6 +114,26 @@ export class DDropdown extends DesktopElement {
   ];
 
   @property({ type: Boolean, reflect: true }) open = false;
+  @state() private triggerIsNested = false;
+  private nestedTrigger: HTMLElement | null = null;
+
+  private focusTarget(element: Element): HTMLElement | null {
+    if (element instanceof HTMLElement && element.matches('button, a[href], input, select, textarea, [tabindex]')) {
+      return element;
+    }
+    return element.shadowRoot?.querySelector<HTMLElement>('button, a[href], input, select, textarea, [tabindex]') ?? null;
+  }
+
+  private onTriggerSlotChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    const target = slot.assignedElements({ flatten: true }).map((element) => this.focusTarget(element)).find(Boolean) ?? null;
+    this.nestedTrigger = target;
+    this.triggerIsNested = Boolean(target);
+    if (target) {
+      target.setAttribute('aria-haspopup', 'menu');
+      target.setAttribute('aria-expanded', this.open ? 'true' : 'false');
+    }
+  };
   @property({ attribute: false }) items: DropdownItem[] = [];
   @property({ reflect: true }) align: 'start' | 'end' = 'start';
   @property() label = 'Menu';
@@ -133,6 +153,7 @@ export class DDropdown extends DesktopElement {
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
+      if (this.nestedTrigger) this.nestedTrigger.setAttribute('aria-expanded', this.open ? 'true' : 'false');
       if (this.open) {
         document.addEventListener('pointerdown', this.onDocPointer, true);
         document.addEventListener('keydown', this.onDocKey);
@@ -158,9 +179,7 @@ export class DDropdown extends DesktopElement {
     if (!this.open) return;
     this.open = false;
     this.emit('d-close', {});
-    if (restoreFocus) {
-      this.renderRoot.querySelector<HTMLElement>('[data-trigger]')?.focus();
-    }
+    if (restoreFocus) (this.nestedTrigger ?? this.renderRoot.querySelector<HTMLElement>('[data-trigger]'))?.focus();
   }
 
   private choose(item: DropdownItem) {
@@ -204,16 +223,16 @@ export class DDropdown extends DesktopElement {
 
   override render() {
     return html`
-      <span class="trigger" data-trigger tabindex="0" role="button" aria-haspopup="menu" aria-expanded=${this.open ? 'true' : 'false'} @click=${() => {
+      <span class="trigger" data-trigger role=${this.triggerIsNested ? nothing : 'button'} tabindex=${this.triggerIsNested ? nothing : '0'} aria-haspopup=${this.triggerIsNested ? nothing : 'menu'} aria-expanded=${this.triggerIsNested ? nothing : (this.open ? 'true' : 'false')} @click=${() => {
         this.open = !this.open;
         this.emit('d-open-change', { open: this.open });
       }} @keydown=${(event: KeyboardEvent) => {
-        if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+        if (event.key === 'ArrowDown' || (!this.triggerIsNested && (event.key === 'Enter' || event.key === ' '))) {
           event.preventDefault();
           this.open = true;
         }
       }}>
-        <slot name="trigger"></slot>
+        <slot name="trigger" @slotchange=${this.onTriggerSlotChange}></slot>
       </span>
       <div class="menu" part="menu" role="menu" aria-label=${this.label} @keydown=${this.onMenuKey}>
         ${this.items.map((item) =>

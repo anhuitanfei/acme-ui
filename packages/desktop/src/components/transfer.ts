@@ -177,8 +177,8 @@ export class DTransfer extends DesktopElement {
 
   @property({ attribute: false }) items: TransferItem[] = [];
   @property({ attribute: false }) value: string[] = [];
-  @property({ type: String }) leftTitle = 'Available';
-  @property({ type: String }) rightTitle = 'Selected';
+  @property({ type: String, attribute: 'left-title' }) leftTitle = 'Available';
+  @property({ type: String, attribute: 'right-title' }) rightTitle = 'Selected';
   @property({ attribute: 'search-placeholder' }) searchPlaceholder = 'Search';
   @property({ attribute: 'empty-text' }) emptyText = 'No items';
   @property({ type: Boolean }) searchable = true;

@@ -146,7 +146,7 @@ export class DComment extends DesktopElement {
           <div class="actions">
             <button
               type="button"
-              aria-label=${`Reply to ${item.author}`}
+              aria-label=${`${this.replyLabel} ${item.author}`}
               @click=${() => this.emit('d-reply', { id: item.id, author: item.author })}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17 4 12l5-5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/></svg>
@@ -155,7 +155,7 @@ export class DComment extends DesktopElement {
             <button
               type="button"
               class=${item.likes ? 'liked' : ''}
-              aria-label=${`Like ${item.author}'s comment`}
+              aria-label=${`${this.likeLabel} ${item.author}${item.likes ? ` ${item.likes}` : ''}`}
               @click=${() => this.emit('d-like', { id: item.id, likes: item.likes ?? 0 })}
             >
               <svg viewBox="0 0 24 24" fill=${item.likes ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>

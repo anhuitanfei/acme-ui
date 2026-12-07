@@ -133,10 +133,12 @@ export class DFloatButton extends DesktopElement {
 
   override render() {
     const path = ICONS[this.icon] ?? ICONS.plus;
+    const badge = this.badge > 99 ? '99+' : String(this.badge);
+    const label = this.label || this.description || 'Quick action';
     return html`
-      <button type="button" part="button" aria-label=${this.label || this.description || 'Quick action'} @click=${() => this.emit('d-click', {})}>
+      <button type="button" part="button" aria-label=${this.badge ? `${label}, ${badge}` : label} @click=${() => this.emit('d-click', {})}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${path}></svg>
-        ${this.badge ? html`<span class="badge">${this.badge > 99 ? '99+' : this.badge}</span>` : nothing}
+        ${this.badge ? html`<span class="badge">${badge}</span>` : nothing}
       </button>
       ${this.description ? html`<span class="tip" role="tooltip">${this.description}</span>` : nothing}
     `;

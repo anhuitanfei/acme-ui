@@ -413,7 +413,7 @@ const DesktopAnchorDemo: ComponentType<DemoProps> = ({ locale }) => (
           { id: 'anchor-a11y', label: c(locale, '可访问性', 'Accessibility') },
         ]}
       ></d-anchor>
-      <div id="demo-anchor-scroll" style={{ height: 230, overflowY: 'auto', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-card)', padding: 16 }}>
+      <div id="demo-anchor-scroll" tabIndex={0} style={{ height: 230, overflowY: 'auto', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-card)', padding: 16 }}>
         <section id="anchor-intro" style={{ minHeight: 140 }}>
           <strong>{c(locale, '介绍', 'Introduction')}</strong>
           <p className="demo-note">{c(locale, '滚动此区域，左侧目录会跟随高亮。', 'Scroll this box and the left rail follows along.')}</p>
@@ -434,7 +434,7 @@ const DesktopAnchorDemo: ComponentType<DemoProps> = ({ locale }) => (
 const DesktopBackTopDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Wide>
     <div style={{ position: 'relative', height: 210, border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-card)', background: 'var(--ui-color-surface)' }}>
-      <div id="demo-backtop-scroll" style={{ height: '100%', overflowY: 'auto', padding: 16 }}>
+      <div id="demo-backtop-scroll" tabIndex={0} style={{ height: '100%', overflowY: 'auto', padding: 16 }}>
         {Array.from({ length: 8 }).map((_, index) => (
           <p className="demo-note" key={index} style={{ padding: '12px 0', borderBottom: '1px solid var(--ui-color-separator)' }}>
             {c(locale, `日志条目 ${index + 1}`, `Log entry ${index + 1}`)}
@@ -456,7 +456,7 @@ const DesktopFloatButtonDemo: ComponentType<DemoProps> = ({ locale }) => (
 
 const DesktopAffixDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Wide>
-    <div id="demo-affix-scroll" style={{ height: 230, overflowY: 'auto', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-card)' }}>
+    <div id="demo-affix-scroll" tabIndex={0} style={{ height: 230, overflowY: 'auto', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-card)' }}>
       <d-affix offset-top={0} root="#demo-affix-scroll">
         <div style={{ padding: '12px 16px', background: 'var(--ui-color-surface-raised)', borderBottom: '1px solid var(--ui-color-border-subtle)', fontWeight: 600, fontSize: 13 }}>
           {c(locale, '筛选与排序', 'Filters & sorting')}
@@ -1158,5 +1158,6 @@ export const mobileDemosPhase2: Record<string, ComponentType<DemoProps>> = {
   'notice-bar': MobileNoticeBarDemo,
   'index-bar': MobileIndexBarDemo,
   stepper: MobileStepperDemo,
+  grid: MobileGridDemo,
   'mobile-grid': MobileGridDemo,
 };

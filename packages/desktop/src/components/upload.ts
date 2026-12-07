@@ -410,7 +410,6 @@ export class DUpload extends DesktopElement {
           class=${`zone ${this.dragging ? 'dragging' : ''} ${this.variant === 'picture' ? 'picture' : ''}`}
           type="button"
           ?disabled=${this.disabled}
-          aria-label=${this.label}
           @click=${this.pick}
           @dragenter=${(event: DragEvent) => {
             event.preventDefault();

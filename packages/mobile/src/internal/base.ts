@@ -86,6 +86,39 @@ export const touchTarget = css`
   }
 `;
 
+let locks = 0;
+let previousOverflow = '';
+let previousPadding = '';
+
+export function lockScroll(): void {
+  if (locks++ > 0) return;
+  previousOverflow = document.body.style.overflow;
+  previousPadding = document.body.style.paddingRight;
+  const gap = window.innerWidth - document.documentElement.clientWidth;
+  if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+  document.body.style.overflow = 'hidden';
+}
+
+export function unlockScroll(): void {
+  if (locks === 0) return;
+  if (--locks > 0) return;
+  document.body.style.overflow = previousOverflow;
+  document.body.style.paddingRight = previousPadding;
+}
+
+export function activeElementDeep(): HTMLElement | null {
+  let element = document.activeElement as HTMLElement | null;
+  while (element?.shadowRoot?.activeElement) {
+    element = element.shadowRoot.activeElement as HTMLElement;
+  }
+  return element;
+}
+
+export function restoreFocus(element: HTMLElement | null): void {
+  if (!element?.isConnected) return;
+  element.focus({ preventScroll: true });
+}
+
 const warned = new Set<string>();
 
 export class MobileElement extends LitElement {

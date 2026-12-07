@@ -620,7 +620,7 @@ const DesktopSidebarDemo: ComponentType<DemoProps> = ({ locale }) => {
       </d-sidebar>
       <div className="desk-sidebar-content">
         <span className="demo-eyebrow">{c(locale, '当前分区', 'Active section')}</span>
-        <h3>{selected}</h3>
+        <h2>{selected}</h2>
         <p>
           {c(
             locale,

@@ -412,7 +412,7 @@ export class DTable extends DesktopElement {
   @property({ attribute: false }) columns: TableColumn[] = [];
   @property({ attribute: false }) rows: TableRow[] = [];
   @property({ attribute: false }) selectedKeys: Array<string | number> = [];
-  @property() keyField = 'id';
+  @property({ attribute: 'key-field' }) keyField = 'id';
   @property({ type: Boolean, reflect: true }) selectable = false;
   @property({ type: Boolean, reflect: true }) resizable = false;
   @property({ type: Boolean, reflect: true }) loading = false;
@@ -667,7 +667,7 @@ export class DTable extends DesktopElement {
                     </div>
                   </th>`,
                 )}
-                <th></th>
+                <th><span class="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>

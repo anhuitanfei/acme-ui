@@ -4,6 +4,6 @@ import '@ui-kit/desktop/input';
 import type * as Elements from '@ui-kit/desktop';
 import { createVueElement } from '../create-element.js';
 
-export const DInput = createVueElement<Elements.DInput>('d-input', ['label', 'hint', 'value', 'placeholder', 'type', 'disabled', 'invalid', 'clearable'], { prop: 'value', detailKey: 'value', events: ['d-input', 'd-change'] });
+export const DInput = createVueElement<Elements.DInput>('d-input', ['label', 'ariaLabel', 'hint', 'value', 'placeholder', 'type', 'disabled', 'invalid', 'clearable'], { prop: 'value', detailKey: 'value', events: ['d-input', 'd-change'] });
 
 export default { DInput };

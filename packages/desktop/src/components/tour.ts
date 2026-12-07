@@ -1,6 +1,7 @@
 import { css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { DesktopElement, sharedStyles } from '../internal/base.js';
+import { activeElementDeep, lockScroll, restoreFocus, trapTab, unlockScroll } from '../internal/overlay.js';
 
 export interface TourStep {
   target: string;
@@ -168,6 +169,8 @@ export class DTour extends DesktopElement {
   @state() private box: Box | null = null;
   @state() private panelTop = 0;
   @state() private panelLeft = 0;
+  private returnFocus: HTMLElement | null = null;
+  private scrollLocked = false;
 
   override willUpdate(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('current')) this.index = Math.max(0, Math.min(this.steps.length - 1, this.current));
@@ -186,6 +189,27 @@ export class DTour extends DesktopElement {
     window.removeEventListener('resize', this.measure);
     window.removeEventListener('scroll', this.measure, true);
     document.removeEventListener('keydown', this.onKey);
+    if (this.scrollLocked) {
+      unlockScroll();
+      this.scrollLocked = false;
+    }
+  }
+
+  override updated(changed: Map<PropertyKey, unknown>): void {
+    if (!changed.has('open')) return;
+    if (this.open) {
+      this.returnFocus = activeElementDeep();
+      lockScroll();
+      this.scrollLocked = true;
+      requestAnimationFrame(() => this.renderRoot.querySelector<HTMLElement>('.panel')?.focus());
+    } else {
+      if (this.scrollLocked) {
+        unlockScroll();
+        this.scrollLocked = false;
+      }
+      restoreFocus(this.returnFocus);
+      this.returnFocus = null;
+    }
   }
 
   private measure = () => {
@@ -222,8 +246,12 @@ export class DTour extends DesktopElement {
 
   private onKey = (event: KeyboardEvent) => {
     if (!this.open) return;
-    if (event.key === 'Escape') this.close();
-    else if (event.key === 'ArrowRight') this.next();
+    if (event.key === 'Escape') {
+      this.close();
+      return;
+    }
+    trapTab(event, this);
+    if (event.key === 'ArrowRight') this.next();
     else if (event.key === 'ArrowLeft') this.prev();
   };
 
@@ -257,7 +285,7 @@ export class DTour extends DesktopElement {
       ${this.box
         ? html`<div class="spot" style=${`top:${this.box.top}px;left:${this.box.left}px;width:${this.box.width}px;height:${this.box.height}px`}></div>`
         : nothing}
-      <div class="panel" role="dialog" aria-modal="true" aria-label=${step.title} style=${`top:${this.panelTop}px;left:${this.panelLeft}px`}>
+      <div class="panel" role="dialog" aria-modal="true" aria-label=${step.title} tabindex="-1" style=${`top:${this.panelTop}px;left:${this.panelLeft}px`}>
         <div class="head">
           <span class="count">Step ${this.index + 1} of ${this.steps.length}</span>
           <button class="close" type="button" aria-label="Close tour" @click=${this.close}>

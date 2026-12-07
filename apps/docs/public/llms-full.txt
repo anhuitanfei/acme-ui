@@ -29,7 +29,7 @@
 - tags: d-input, m-input
 - category: forms; since: 0.1.0
 - purpose: 安静的输入容器，聚焦时才出现清晰的强调色轮廓。
-- props: label: string = '' (Field label); hint: string = '' (Hint or error message); value: string = '' (Current value); placeholder: string = ''; type: 'text' | 'email' | 'password' | 'search' | 'url' = 'text'; disabled: boolean = false; invalid: boolean = false (Show error border and color); clearable: boolean = false (Show a clear button when filled); inset: boolean = false
+- props: label: string = '' (Field label); ariaLabel: string = ''; hint: string = '' (Hint or error message); value: string = '' (Current value); placeholder: string = ''; type: 'text' | 'email' | 'password' | 'search' | 'url' = 'text'; disabled: boolean = false; invalid: boolean = false (Show error border and color); clearable: boolean = false (Show a clear button when filled); inset: boolean = false
 - events: d-change { value: string }; d-input { value: string }; m-input { value: string }
 - slots: icon
 

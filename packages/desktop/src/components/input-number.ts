@@ -200,6 +200,7 @@ export class DInputNumber extends DesktopElement {
           type="text"
           inputmode="decimal"
           role="spinbutton"
+          aria-label=${this.label || 'Number'}
           aria-valuemin=${this.min === -Infinity ? nothing : this.min}
           aria-valuemax=${this.max === Infinity ? nothing : this.max}
           aria-valuenow=${this.value}

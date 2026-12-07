@@ -89,7 +89,7 @@ export class DTag extends DesktopElement {
       }
       :host([tone='success']) .tag {
         --tag-bg: var(--ui-color-success-soft);
-        --tag-fg: var(--ui-color-success);
+        --tag-fg: color-mix(in srgb, var(--ui-color-success) 80%, var(--ui-color-text));
         --tag-border: var(--ui-color-success-border);
       }
       :host([tone='warning']) .tag {
@@ -146,12 +146,12 @@ export class DTag extends DesktopElement {
 
   override render() {
     return html`
-      <span class="tag">
+      <span class="tag" aria-disabled=${this.disabled ? 'true' : nothing}>
         ${this.dot ? html`<span class="dot" aria-hidden="true"></span>` : nothing}
         <span class="label"><slot></slot></span>
         ${this.closable
           ? html`
-              <button type="button" class="close" aria-label="Remove tag" @click=${this.close}>
+              <button type="button" class="close" aria-label="Remove tag" ?disabled=${this.disabled} @click=${this.close}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6 6 18" />
                 </svg>

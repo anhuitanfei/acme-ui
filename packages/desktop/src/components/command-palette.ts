@@ -1,6 +1,7 @@
 import { css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { DesktopElement, sharedStyles } from '../internal/base.js';
+import { activeElementDeep, lockScroll, restoreFocus, trapTab, unlockScroll } from '../internal/overlay.js';
 
 export interface CommandItem {
   id: string;
@@ -236,6 +237,8 @@ export class DCommandPalette extends DesktopElement {
   @state() private query = '';
   @state() private active = 0;
   @state() private recents: string[] = [];
+  private returnFocus: HTMLElement | null = null;
+  private scrollLocked = false;
 
   override connectedCallback(): void {
     super.connectedCallback();
@@ -289,6 +292,10 @@ export class DCommandPalette extends DesktopElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     document.removeEventListener('keydown', this.onDocumentKey);
+    if (this.scrollLocked) {
+      unlockScroll();
+      this.scrollLocked = false;
+    }
   }
 
   private onDocumentKey = (event: KeyboardEvent) => {
@@ -296,19 +303,30 @@ export class DCommandPalette extends DesktopElement {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.close();
+      return;
     }
+    trapTab(event, this);
   };
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
       if (this.open) {
         this.active = 0;
+        this.returnFocus = activeElementDeep();
+        lockScroll();
+        this.scrollLocked = true;
         document.addEventListener('keydown', this.onDocumentKey);
         requestAnimationFrame(() => {
           this.renderRoot.querySelector<HTMLInputElement>('input')?.focus();
         });
       } else {
         document.removeEventListener('keydown', this.onDocumentKey);
+        if (this.scrollLocked) {
+          unlockScroll();
+          this.scrollLocked = false;
+        }
+        restoreFocus(this.returnFocus);
+        this.returnFocus = null;
         this.query = '';
       }
     }

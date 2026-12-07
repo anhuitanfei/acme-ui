@@ -18,7 +18,6 @@ export class MStepper extends MobileElement {
         border: 1px solid var(--ui-color-border);
         border-radius: 9px;
         background: var(--ui-color-surface);
-        overflow: hidden;
         transition: border-color var(--ui-duration-fast) var(--ui-ease-standard),
           box-shadow var(--ui-duration-fast) var(--ui-ease-standard);
       }
@@ -27,6 +26,7 @@ export class MStepper extends MobileElement {
         box-shadow: 0 0 0 3px var(--ui-color-focus-ring);
       }
       button {
+        position: relative;
         display: grid;
         place-items: center;
         width: 44px;
@@ -34,6 +34,17 @@ export class MStepper extends MobileElement {
         color: var(--ui-color-primary);
         transition: background-color var(--ui-duration-fast) var(--ui-ease-standard),
           color var(--ui-duration-fast) var(--ui-ease-standard);
+      }
+      button::after {
+        content: '';
+        position: absolute;
+        inset: -5px 0;
+      }
+      button:first-of-type {
+        border-radius: 8px 0 0 8px;
+      }
+      button:last-of-type {
+        border-radius: 0 8px 8px 0;
       }
       button:hover:not(:disabled) {
         background: var(--ui-color-fill-2);
@@ -84,6 +95,9 @@ export class MStepper extends MobileElement {
       }
       :host([size='sm']) button {
         width: 36px;
+      }
+      :host([size='sm']) button::after {
+        inset: -8px 0;
       }
       :host([size='sm']) input {
         width: 42px;

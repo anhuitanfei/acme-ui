@@ -1,6 +1,6 @@
 import { css, html, nothing } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
-import { MobileElement, sharedStyles, touchTarget } from '../internal/base.js';
+import { MobileElement, activeElementDeep, lockScroll, restoreFocus, sharedStyles, touchTarget, unlockScroll } from '../internal/base.js';
 
 export interface PickerOption {
   label: string;
@@ -165,6 +165,8 @@ export class MPicker extends MobileElement {
   @property({ type: Boolean, attribute: 'close-on-confirm' }) closeOnConfirm = true;
 
   @state() private pending: string[] = [];
+  #returnFocus: HTMLElement | null = null;
+  #scrollLocked = false;
 
   override willUpdate(changed: Map<string, unknown>): void {
     if (changed.has('value') || changed.has('open')) {
@@ -185,28 +187,62 @@ export class MPicker extends MobileElement {
     if (this.disabled) return;
     this.value = [...this.pending];
     this.emit('d-confirm', { value: this.value });
-    if (this.closeOnConfirm) this.close();
+    if (this.closeOnConfirm) this.close(false);
   }
 
-  private close(): void {
+  private close(notify = true): void {
     this.open = false;
-    this.emit('d-cancel', { value: this.value });
+    if (notify) this.emit('d-cancel', { value: this.value });
   }
+
+  private trapFocus = (event: KeyboardEvent): void => {
+    if (event.key !== 'Tab') return;
+    const sheet = this.renderRoot.querySelector<HTMLElement>('.sheet');
+    if (!sheet) return;
+    const focusables = [
+      ...sheet.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+    ].filter((node) => node.getClientRects().length > 0);
+    if (!focusables.length) {
+      event.preventDefault();
+      return;
+    }
+    const active = (this.renderRoot as ShadowRoot).activeElement as HTMLElement | null;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && (active === first || !active || !sheet.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !active || !sheet.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   private onKey = (event: KeyboardEvent): void => {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.close();
+      return;
     }
+    this.trapFocus(event);
   };
 
   override updated(changed: Map<string, unknown>): void {
     if (changed.has('open')) {
       if (this.open) {
+        this.#returnFocus = activeElementDeep();
+        lockScroll();
+        this.#scrollLocked = true;
         window.addEventListener('keydown', this.onKey);
-        this.renderRoot.querySelector<HTMLElement>('.confirm')?.focus();
+        requestAnimationFrame(() => this.renderRoot.querySelector<HTMLElement>('.confirm')?.focus());
       } else {
         window.removeEventListener('keydown', this.onKey);
+        if (this.#scrollLocked) {
+          unlockScroll();
+          this.#scrollLocked = false;
+        }
+        restoreFocus(this.#returnFocus);
+        this.#returnFocus = null;
       }
     }
   }
@@ -214,6 +250,10 @@ export class MPicker extends MobileElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener('keydown', this.onKey);
+    if (this.#scrollLocked) {
+      unlockScroll();
+      this.#scrollLocked = false;
+    }
   }
 
   override render() {

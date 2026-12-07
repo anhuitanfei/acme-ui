@@ -735,7 +735,7 @@ function MiniPreview({ id, locale }: { id: string; locale: 'zh' | 'en' }) {
     case 'pull-refresh':
       return (
         <div className="mini-phone" style={{ height: 128, overflow: 'hidden' }}>
-          <div style={{ height: 22, display: 'grid', placeItems: 'center', fontSize: 9, color: 'var(--ui-color-label-3)' }}>↓ {c('下拉刷新', 'Pull to refresh')}</div>
+          <div style={{ height: 22, display: 'grid', placeItems: 'center', fontSize: 10, color: 'var(--ui-color-label-2)' }}>↓ {c('下拉刷新', 'Pull to refresh')}</div>
           <m-list-cell title={c('消息 1', 'Message 1')} subtitle={c('下拉刷新', 'Pull down to refresh')} chevron></m-list-cell>
           <m-list-cell title={c('消息 2', 'Message 2')} subtitle={c('下拉刷新', 'Pull down to refresh')} chevron></m-list-cell>
         </div>
