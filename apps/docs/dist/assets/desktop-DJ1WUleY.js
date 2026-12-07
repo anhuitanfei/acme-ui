@@ -997,6 +997,10 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         font-size: 13px;
         outline: none;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::placeholder {
         color: var(--ui-color-text-subtle);
       }
@@ -1532,6 +1536,10 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         background: transparent;
         outline: none;
         font-size: 13px;
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::placeholder {
         color: var(--ui-color-text-subtle);
@@ -6037,6 +6045,10 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         font-size: 13px;
         outline: none;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::placeholder {
         color: var(--ui-color-text-subtle);
       }
@@ -6210,6 +6222,10 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         font-variant-numeric: tabular-nums;
         text-align: center;
         outline: none;
+      }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       input::-webkit-outer-spin-button,
       input::-webkit-inner-spin-button {
@@ -6835,6 +6851,10 @@ const ao=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         line-height: 1.55;
         resize: vertical;
         outline: none;
+      }
+      textarea:focus-visible {
+        outline: none;
+        box-shadow: none;
       }
       textarea::placeholder {
         color: var(--ui-color-text-subtle);

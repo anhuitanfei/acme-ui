@@ -40,6 +40,10 @@ export class DSearchField extends DesktopElement {
         outline: none;
         font-size: 13px;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::placeholder {
         color: var(--ui-color-text-subtle);
       }

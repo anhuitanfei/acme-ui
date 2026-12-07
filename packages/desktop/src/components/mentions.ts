@@ -66,6 +66,10 @@ export class DMentions extends DesktopElement {
         resize: vertical;
         outline: none;
       }
+      textarea:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       textarea::placeholder {
         color: var(--ui-color-text-subtle);
       }

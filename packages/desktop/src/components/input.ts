@@ -63,6 +63,10 @@ export class DInput extends DesktopElement {
         font-size: 13px;
         outline: none;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::placeholder {
         color: var(--ui-color-text-subtle);
       }

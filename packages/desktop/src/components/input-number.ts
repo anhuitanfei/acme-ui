@@ -84,6 +84,10 @@ export class DInputNumber extends DesktopElement {
         text-align: center;
         outline: none;
       }
+      input:focus-visible {
+        outline: none;
+        box-shadow: none;
+      }
       input::-webkit-outer-spin-button,
       input::-webkit-inner-spin-button {
         appearance: none;
