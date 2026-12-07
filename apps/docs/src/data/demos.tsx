@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { showToast } from '../lib/feedback';
 import { desktopDemosV4, mobileDemosV4 } from './demos-v4';
 import { desktopDemosPhase2, mobileDemosPhase2 } from './demos-phase2';
@@ -290,6 +290,353 @@ const DesktopTableDemo: ComponentType<DemoProps> = ({ locale }) => {
     </AppSurface>
   );
 };
+
+
+type TableRichRow = {
+  id: string;
+  name: string;
+  owner: string;
+  status: 'live' | 'draft' | 'review';
+  amount: number;
+  updated: string;
+  note: string;
+  children?: TableRichRow[];
+};
+
+const tableStatusLabel = (locale: string, status: TableRichRow['status']): string =>
+  status === 'live' ? c(locale, '运行中', 'Live') : status === 'draft' ? c(locale, '草稿', 'Draft') : c(locale, '审核中', 'Review');
+
+const tableRichRowsFor = (locale: string): TableRichRow[] =>
+  Array.from({ length: 12 }).map((_, index) => ({
+    id: `rich-${index + 1}`,
+    name: `${c(locale, '项目', 'Project')} ${String(index + 1).padStart(2, '0')}`,
+    owner: ['Lin Chen', 'Maya Ortiz', 'Kenji Sato', 'Ana Silva'][index % 4],
+    status: (index % 3 === 0 ? 'live' : index % 3 === 1 ? 'draft' : 'review') as TableRichRow['status'],
+    amount: (index + 1) * 1280,
+    updated: c(locale, `${(index % 6) + 1} 小时前`, `${(index % 6) + 1}h ago`),
+    note: c(locale, `第 ${index + 1} 条备注，用于展示省略与编辑。`, `Note ${index + 1} for ellipsis and editing.`),
+  }));
+
+const tableTreeRowsFor = (locale: string): TableRichRow[] => [
+  {
+    id: 'tree-1',
+    name: c(locale, '设计系统', 'Design system'),
+    owner: 'Maya Ortiz',
+    status: 'live',
+    amount: 12800,
+    updated: c(locale, '2 分钟前', '2m ago'),
+    note: c(locale, '包含设计与文档两个子项目。', 'Contains design and docs sub-projects.'),
+    children: [
+      { id: 'tree-1-1', name: c(locale, '令牌', 'Tokens'), owner: 'Lin Chen', status: 'draft', amount: 3600, updated: c(locale, '1 小时前', '1h ago'), note: c(locale, '颜色与间距令牌。', 'Color and spacing tokens.') },
+      { id: 'tree-1-2', name: c(locale, '文档站', 'Docs site'), owner: 'Ana Silva', status: 'review', amount: 5200, updated: c(locale, '3 小时前', '3h ago'), note: c(locale, '组件文档与示例。', 'Component docs and examples.') },
+    ],
+  },
+  {
+    id: 'tree-2',
+    name: c(locale, '数据平台', 'Data platform'),
+    owner: 'Kenji Sato',
+    status: 'live',
+    amount: 21400,
+    updated: c(locale, '昨天', 'Yesterday'),
+    note: c(locale, '查询与同步子任务。', 'Query and sync sub-tasks.'),
+    children: [
+      { id: 'tree-2-1', name: c(locale, '查询网关', 'Query gateway'), owner: 'Lin Chen', status: 'live', amount: 9600, updated: c(locale, '2 天前', '2d ago'), note: c(locale, '只读查询入口。', 'Read-only query entry.') },
+    ],
+  },
+  {
+    id: 'tree-3',
+    name: c(locale, '账单门户', 'Billing portal'),
+    owner: 'Ana Silva',
+    status: 'draft',
+    amount: 7400,
+    updated: c(locale, '3 天前', '3d ago'),
+    note: c(locale, '按月结算视图。', 'Monthly settlement views.'),
+  },
+];
+
+const richTableColumns = (locale: string, withControlledFilter = false) => [
+  { key: 'name', label: c(locale, '项目', 'Project'), width: 200, sortable: true, fixed: 'left' as const, ellipsis: true, editable: true },
+  { key: 'owner', label: c(locale, '负责人', 'Owner'), width: 120, sortable: true },
+  {
+    key: 'status',
+    label: c(locale, '状态', 'Status'),
+    width: 120,
+    sortable: true,
+    filter: [
+      { label: c(locale, '运行中', 'Live'), value: 'live' },
+      { label: c(locale, '草稿', 'Draft'), value: 'draft' },
+      { label: c(locale, '审核中', 'Review'), value: 'review' },
+    ],
+    filterMultiple: true,
+    ...(withControlledFilter ? { filteredValue: [] as string[] } : {}),
+    render: (value: unknown) => tableStatusLabel(locale, value as TableRichRow['status']),
+  },
+  { key: 'amount', label: c(locale, '金额', 'Amount'), width: 120, align: 'right' as const, mono: true, sortable: true, render: (value: unknown) => `$${Number(value).toLocaleString()}` },
+  { key: 'updated', label: c(locale, '更新时间', 'Updated'), width: 120, align: 'right' as const, mono: true },
+  { key: 'note', label: c(locale, '备注', 'Note'), width: 220, ellipsis: true, editable: true },
+];
+
+const DesktopTableSortFilterDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [columns, setColumns] = useState(() => richTableColumns(locale, true));
+  const [sorts, setSorts] = useState<Array<{ key: string; direction: 'asc' | 'desc' }>>([]);
+  const [filter, setFilter] = useState<string[]>([]);
+  const ref = useDetails<HTMLElement>({
+    'd-sort': (detail) => setSorts((detail.sorts as Array<{ key: string; direction: 'asc' | 'desc' }>) ?? []),
+    'd-filter': (detail) => {
+      const values = (detail.values as string[]) ?? [];
+      setFilter(values);
+      setColumns((current) => current.map((column) => (column.key === detail.key ? { ...column, filteredValue: values } : column)));
+    },
+  });
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-sort-filter"
+        columns={columns}
+        rows={tableRichRowsFor(locale)}
+        sort-mode="multiple"
+        searchable
+        search-placeholder={c(locale, '搜索项目', 'Search projects')}
+        paginated
+        page-size={5}
+        summary={{ amount: '$99,840' }}
+        summary-label={c(locale, '当前页合计', 'Page total')}
+      ></d-table>
+      <p className="demo-note">
+        {c(locale, '点击列头可多列排序；状态筛选为受控模式。', 'Column headers sort across multiple keys; the status filter is controlled.')}
+      </p>
+      <p className="demo-note" data-testid="table-state-note">
+        {c(locale, `排序 ${sorts.length} 列`, `Sorted by ${sorts.length} columns`)} · {c(locale, `筛选 ${filter.length} 项`, `${filter.length} filter values`)}
+      </p>
+    </Stack>
+  );
+};
+
+const DesktopTableFixedDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const columns = [
+    { key: 'name', label: c(locale, '项目', 'Project'), width: 240, fixed: 'left' as const },
+    { key: 'owner', label: c(locale, '负责人', 'Owner'), width: 200 },
+    { key: 'status', label: c(locale, '状态', 'Status'), width: 160 },
+    { key: 'amount', label: c(locale, '金额', 'Amount'), width: 160, align: 'right' as const },
+    { key: 'note', label: c(locale, '备注', 'Note'), width: 220, ellipsis: true },
+    { key: 'updated', label: c(locale, '更新时间', 'Updated'), width: 220, fixed: 'right' as const },
+  ];
+  return (
+    <Stack>
+      <d-table
+        data-testid="table-fixed"
+        columns={columns}
+        rows={tableRichRowsFor(locale)}
+        height={260}
+        caption={c(locale, '固定首列与末列，横向滚动查看中间列', 'First and last columns stay fixed while the middle scrolls')}
+      ></d-table>
+    </Stack>
+  );
+};
+
+const DesktopTableTreeDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [expanded, setExpanded] = useState<string[]>(['tree-1']);
+  const ref = useDetails<HTMLElement>({
+    'd-expand': (detail) => setExpanded((detail.expandedKeys as string[]) ?? []),
+  });
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-tree-expand"
+        columns={richTableColumns(locale).filter((column) => ['name', 'owner', 'status', 'amount'].includes(column.key))}
+        rows={tableTreeRowsFor(locale)}
+        expandable
+        expandedRowKeys={expanded}
+        expandRender={(row: TableRichRow) => row.note}
+      ></d-table>
+      <p className="demo-note">
+        {c(locale, '箭头展开树形子行，右侧按钮展开详情行；也可用方向键操作。', 'Arrows expand tree children; the row toggle reveals detail rows. Arrow keys also work.')}
+      </p>
+    </Stack>
+  );
+};
+
+const DesktopTableEditableDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [rows, setRows] = useState(() => tableRichRowsFor(locale).slice(0, 5));
+  const [lastEdit, setLastEdit] = useState('');
+  const ref = useDetails<HTMLElement>({
+    'd-cell-edit': (detail) => {
+      setRows((current) => current.map((row) => (row.id === detail.key ? { ...row, [String(detail.column)]: detail.value } : row)));
+      setLastEdit(`${detail.key} · ${detail.column} = ${detail.value}`);
+      showToast(c(locale, '单元格已更新', 'Cell updated'), 'success');
+    },
+  });
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-editable"
+        columns={richTableColumns(locale).filter((column) => ['name', 'owner', 'amount', 'note'].includes(column.key))}
+        rows={rows}
+        editable
+      ></d-table>
+      <p className="demo-note" data-testid="table-edit-note">
+        {lastEdit || c(locale, '双击单元格编辑，Enter 保存，Esc 取消。', 'Double-click a cell to edit; Enter saves and Esc cancels.')}
+      </p>
+    </Stack>
+  );
+};
+
+const virtualRows = (locale: string): TableRichRow[] =>
+  Array.from({ length: 2000 }).map((_, index) => ({
+    id: `virtual-${index + 1}`,
+    name: `${c(locale, '记录', 'Record')} ${index + 1}`,
+    owner: ['Lin Chen', 'Maya Ortiz', 'Kenji Sato', 'Ana Silva'][index % 4],
+    status: (index % 3 === 0 ? 'live' : index % 3 === 1 ? 'draft' : 'review') as TableRichRow['status'],
+    amount: (index + 1) * 17,
+    updated: c(locale, `${(index % 24) + 1} 小时前`, `${(index % 24) + 1}h ago`),
+    note: c(locale, '虚拟滚动行', 'Virtual row'),
+  }));
+
+const DesktopTableVirtualDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const rows = useMemo(() => virtualRows(locale), [locale]);
+  const columns = useMemo(
+    () => [
+      { key: 'name', label: c(locale, '记录', 'Record'), width: 220, fixed: 'left' as const },
+      { key: 'owner', label: c(locale, '负责人', 'Owner'), width: 180 },
+      { key: 'status', label: c(locale, '状态', 'Status'), width: 140, render: (value: unknown) => tableStatusLabel(locale, value as TableRichRow['status']) },
+      { key: 'amount', label: c(locale, '金额', 'Amount'), width: 140, align: 'right' as const, mono: true },
+      { key: 'note', label: c(locale, '备注', 'Note'), width: 320 },
+    ],
+    [locale],
+  );
+  return (
+    <Stack>
+      <d-table
+        data-testid="table-virtual"
+        columns={columns}
+        rows={rows}
+        virtual
+        row-height={44}
+        height={360}
+        caption={c(locale, '2000 行虚拟滚动，只渲染可视窗口', '2,000 rows with virtual scrolling; only the visible window renders')}
+      ></d-table>
+    </Stack>
+  );
+};
+
+const DesktopTableRemoteDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const master = useMemo(() => tableRichRowsFor(locale).concat(tableRichRowsFor(locale), tableRichRowsFor(locale), tableRichRowsFor(locale)).slice(0, 47), [locale]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
+  const [loading, setLoading] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const ref = useDetails<HTMLElement>({
+    'd-page-change': (detail) => {
+      setPage(Number(detail.page));
+      setPageSize(Number(detail.pageSize));
+      setLoading(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setLoading(false), 180);
+    },
+  });
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const rows = master.slice((page - 1) * pageSize, page * pageSize);
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-remote"
+        columns={richTableColumns(locale).filter((column) => ['name', 'owner', 'status', 'amount'].includes(column.key))}
+        rows={rows}
+        loading={loading}
+        selectable
+        preserveSelectedRowKeys
+        pagination={{ current: page, pageSize, total: master.length, remote: true, showSizeChanger: true, pageSizes: [5, 10] }}
+      ></d-table>
+      <p className="demo-note">
+        {c(locale, '分页由外部数据驱动，翻页时显示加载骨架；勾选会跨页保留。', 'Pagination is driven by external data and shows a loading skeleton; selections persist across pages.')}
+      </p>
+    </Stack>
+  );
+};
+
+const DesktopTableColumnsDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [order, setOrder] = useState<string[]>([]);
+  const ref = useDetails<HTMLElement>({
+    'd-column-change': (detail) => {
+      setHidden((detail.hiddenKeys as string[]) ?? []);
+      setOrder((detail.order as string[]) ?? []);
+    },
+    'd-column-order': (detail) => setOrder((detail.order as string[]) ?? []),
+  });
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-columns"
+        columns={richTableColumns(locale)}
+        rows={tableRichRowsFor(locale).slice(0, 6)}
+        column-panel
+        column-draggable
+        searchable
+        hiddenColumnKeys={hidden}
+        columnOrder={order}
+        caption={c(locale, '列显示面板与拖动排序', 'Column visibility panel and drag ordering')}
+      ></d-table>
+      <p className="demo-note">
+        {c(locale, '右上角“Columns”可显示/隐藏并上下移动列，也可直接拖动列头。', 'Use “Columns” to show, hide or reorder columns, or drag the headers directly.')}
+      </p>
+    </Stack>
+  );
+};
+
+const DesktopTableGroupedDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const columns = [
+    { key: 'name', label: c(locale, '项目', 'Project'), width: 220, sortable: true },
+    { key: 'owner', label: c(locale, '负责人', 'Owner'), width: 160 },
+    {
+      key: 'delivery',
+      label: c(locale, '交付', 'Delivery'),
+      children: [
+        {
+          key: 'status',
+          label: c(locale, '状态', 'Status'),
+          width: 150,
+          render: (value: unknown) => tableStatusLabel(locale, value as TableRichRow['status']),
+        },
+        { key: 'amount', label: c(locale, '金额', 'Amount'), width: 150, align: 'right' as const, mono: true, render: (value: unknown) => `$${Number(value).toLocaleString()}` },
+      ],
+    },
+    { key: 'updated', label: c(locale, '更新时间', 'Updated'), width: 150, align: 'right' as const },
+  ];
+  return (
+    <Stack>
+      <d-table
+        data-testid="table-grouped"
+        columns={columns}
+        rows={tableRichRowsFor(locale).slice(0, 6)}
+        bordered
+        caption={c(locale, '两级表头分组', 'Two-level grouped header')}
+      ></d-table>
+    </Stack>
+  );
+};
+
+const DesktopTableStatesDemo: ComponentType<DemoProps> = ({ locale }) => (
+  <Stack>
+    <p className="demo-note">{c(locale, '加载骨架', 'Loading skeleton')}</p>
+    <d-table data-testid="table-loading" loading columns={richTableColumns(locale).slice(0, 4)} rows={[]}></d-table>
+    <p className="demo-note">{c(locale, '空状态插槽', 'Empty slot')}</p>
+    <d-table data-testid="table-empty" columns={richTableColumns(locale).slice(0, 4)} rows={[]} empty-title={c(locale, '暂无项目', 'No projects yet')} empty-hint={c(locale, '新建项目后会显示在这里。', 'New projects will appear here.')}>
+      <div slot="empty" className="demo-note">
+        {c(locale, '自定义空状态内容', 'Custom empty content')}
+      </div>
+    </d-table>
+    <p className="demo-note">{c(locale, '尺寸、边框与斑马纹', 'Size, borders and zebra rows')}</p>
+    <d-table data-testid="table-styled" bordered striped size="lg" columns={richTableColumns(locale).slice(0, 4)} rows={tableRichRowsFor(locale).slice(0, 4)}></d-table>
+    <p className="demo-note">{c(locale, '单选行', 'Radio row selection')}</p>
+    <d-table data-testid="table-radio" selectionType="radio" columns={richTableColumns(locale).slice(0, 3)} rows={tableRichRowsFor(locale).slice(0, 3)}></d-table>
+  </Stack>
+);
 
 const DesktopDialogDemo: ComponentType<DemoProps> = ({ locale }) => {
   const [open, setOpen] = useState(false);
@@ -1213,6 +1560,15 @@ const desktopDemosBase: Record<string, ComponentType<DemoProps>> = {
   radio: DesktopRadioDemo,
   segmented: DesktopSegmentedDemo,
   table: DesktopTableDemo,
+  'table:sort-filter': DesktopTableSortFilterDemo,
+  'table:fixed': DesktopTableFixedDemo,
+  'table:tree-expand': DesktopTableTreeDemo,
+  'table:editable': DesktopTableEditableDemo,
+  'table:virtual': DesktopTableVirtualDemo,
+  'table:remote': DesktopTableRemoteDemo,
+  'table:columns': DesktopTableColumnsDemo,
+  'table:grouped': DesktopTableGroupedDemo,
+  'table:states': DesktopTableStatesDemo,
   dialog: DesktopDialogDemo,
   sheet: DesktopSheetDemo,
   toast: DesktopToastDemo,

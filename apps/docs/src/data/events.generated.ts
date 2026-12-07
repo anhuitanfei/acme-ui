@@ -417,23 +417,51 @@ export const eventRows: EventRow[] = [
   {
     "package": "@ui-kit/desktop",
     "tag": "d-table",
+    "event": "d-cell-edit",
+    "legacy": "",
+    "detail": "{ key: unknown; column: unknown; value: unknown; row: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
+    "event": "d-column-change",
+    "legacy": "",
+    "detail": "{ hiddenKeys: unknown; order: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
+    "event": "d-column-order",
+    "legacy": "",
+    "detail": "{ order: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
     "event": "d-column-resize",
     "legacy": "",
-    "detail": "{ index: unknown; width: unknown }"
+    "detail": "{ index: unknown; key: unknown; width: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
+    "event": "d-expand",
+    "legacy": "",
+    "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
   },
   {
     "package": "@ui-kit/desktop",
     "tag": "d-table",
     "event": "d-filter",
     "legacy": "",
-    "detail": "{ key: unknown; value: unknown; filters: Record<string, string> }"
+    "detail": "{ key: unknown; value: unknown; values: unknown; filters: unknown }"
   },
   {
     "package": "@ui-kit/desktop",
     "tag": "d-table",
     "event": "d-page-change",
     "legacy": "",
-    "detail": "{ page: unknown; pageSize: number }"
+    "detail": "{ page: unknown; pageSize: unknown; total: unknown }"
   },
   {
     "package": "@ui-kit/desktop",
@@ -445,16 +473,23 @@ export const eventRows: EventRow[] = [
   {
     "package": "@ui-kit/desktop",
     "tag": "d-table",
+    "event": "d-search",
+    "legacy": "",
+    "detail": "{ value: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
     "event": "d-selection-change",
     "legacy": "",
-    "detail": "{ keys: Array<string | number> }"
+    "detail": "{ keys: Array<string | number>; selectedRows: unknown }"
   },
   {
     "package": "@ui-kit/desktop",
     "tag": "d-table",
     "event": "d-sort",
     "legacy": "",
-    "detail": "{ key: unknown; direction: unknown }"
+    "detail": "{ key: unknown; direction: unknown; sorts: unknown }"
   },
   {
     "package": "@ui-kit/desktop",

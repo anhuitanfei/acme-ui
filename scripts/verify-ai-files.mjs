@@ -60,7 +60,7 @@ const parseProperties = (file) => {
     }
     const end = source.indexOf(';', index);
     if (end < 0) break;
-    const match = source.slice(index, end).match(/^\s*(?:override\s+)?([A-Za-z_$][\w$]*)\s*(?::|=[^=])/);
+    const match = source.slice(index, end).match(/^\s*(?:override\s+)?([A-Za-z_$][\w$]*)\s*\??\s*(?::|=[^=])/);
     if (match) props.push(match[1]);
     cursor = end + 1;
   }

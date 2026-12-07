@@ -64,12 +64,17 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/desktop | `d-splitter` | `d-change` | — | `{ value: unknown }` |
 | @ui-kit/desktop | `d-steps` | `d-change` | — | `{ index: unknown; id: unknown }` |
 | @ui-kit/desktop | `d-switch` | `d-change` | — | `{ checked: boolean }` |
-| @ui-kit/desktop | `d-table` | `d-column-resize` | — | `{ index: unknown; width: unknown }` |
-| @ui-kit/desktop | `d-table` | `d-filter` | — | `{ key: unknown; value: unknown; filters: Record<string, string> }` |
-| @ui-kit/desktop | `d-table` | `d-page-change` | — | `{ page: unknown; pageSize: number }` |
+| @ui-kit/desktop | `d-table` | `d-cell-edit` | — | `{ key: unknown; column: unknown; value: unknown; row: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-column-change` | — | `{ hiddenKeys: unknown; order: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-column-order` | — | `{ order: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-column-resize` | — | `{ index: unknown; key: unknown; width: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-expand` | — | `{ key: unknown; expanded: unknown; expandedKeys: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-filter` | — | `{ key: unknown; value: unknown; values: unknown; filters: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-page-change` | — | `{ page: unknown; pageSize: unknown; total: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-row-menu` | — | `{ key: unknown; row: unknown; x: unknown; y: unknown }` |
-| @ui-kit/desktop | `d-table` | `d-selection-change` | — | `{ keys: Array<string | number> }` |
-| @ui-kit/desktop | `d-table` | `d-sort` | — | `{ key: unknown; direction: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-search` | — | `{ value: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-selection-change` | — | `{ keys: Array<string | number>; selectedRows: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-sort` | — | `{ key: unknown; direction: unknown; sorts: unknown }` |
 | @ui-kit/desktop | `d-tabs` | `d-add` | — | `Record<string, never>` |
 | @ui-kit/desktop | `d-tabs` | `d-change` | — | `{ value: unknown }` |
 | @ui-kit/desktop | `d-tabs` | `d-close` | — | `Record<string, never>` |

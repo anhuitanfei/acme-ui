@@ -7,14 +7,19 @@ import { createUiElement, type UiElementProps } from '../create-element.js';
 
 export interface DTableProps extends UiElementProps<Elements.DTable> {
   children?: ReactNode;
-  onDSort?: (event: CustomEvent<{ key: unknown; direction: unknown }>) => void;
-  onDFilter?: (event: CustomEvent<{ key: unknown; value: unknown; filters: Record<string, string> }>) => void;
-  onDPageChange?: (event: CustomEvent<{ page: unknown; pageSize: number }>) => void;
-  onDSelectionChange?: (event: CustomEvent<{ keys: Array<string | number> }>) => void;
-  onDColumnResize?: (event: CustomEvent<{ index: unknown; width: unknown }>) => void;
+  onDSort?: (event: CustomEvent<{ key: unknown; direction: unknown; sorts: unknown }>) => void;
+  onDFilter?: (event: CustomEvent<{ key: unknown; value: unknown; values: unknown; filters: unknown }>) => void;
+  onDColumnChange?: (event: CustomEvent<{ hiddenKeys: unknown; order: unknown }>) => void;
+  onDColumnOrder?: (event: CustomEvent<{ order: unknown }>) => void;
+  onDExpand?: (event: CustomEvent<{ key: unknown; expanded: unknown; expandedKeys: unknown }>) => void;
+  onDSelectionChange?: (event: CustomEvent<{ keys: Array<string | number>; selectedRows: unknown }>) => void;
+  onDPageChange?: (event: CustomEvent<{ page: unknown; pageSize: unknown; total: unknown }>) => void;
+  onDColumnResize?: (event: CustomEvent<{ index: unknown; key: unknown; width: unknown }>) => void;
   onDRowMenu?: (event: CustomEvent<{ key: unknown; row: unknown; x: unknown; y: unknown }>) => void;
+  onDCellEdit?: (event: CustomEvent<{ key: unknown; column: unknown; value: unknown; row: unknown }>) => void;
+  onDSearch?: (event: CustomEvent<{ value: unknown }>) => void;
 }
 
-export const DTable = createUiElement<Elements.DTable, DTableProps>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes']);
+export const DTable = createUiElement<Elements.DTable, DTableProps>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes', 'pagination', 'selectionType', 'preserveSelectedRowKeys', 'sortMode', 'sorts', 'expandable', 'expandedRowKeys', 'expandRender', 'rowExpandable', 'editable', 'editValues', 'height', 'stickyHeader', 'virtual', 'rowHeight', 'summary', 'summaryLabel', 'bordered', 'striped', 'size', 'rowClassName', 'searchable', 'searchPlaceholder', 'searchText', 'columnPanel', 'columnDraggable', 'hiddenColumnKeys', 'columnOrder', 'caption', 'label']);
 
 export default { DTable };

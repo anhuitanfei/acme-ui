@@ -100,7 +100,7 @@
 
 ## 数据展示 Data display
 
-- [表格 Table](https://anhuitanfei.github.io/acme-ui/#/components/table): 44px 行高、粘性表头、可调列宽；悬停只用 4% 底色，没有斑马纹。
+- [表格 Table](https://anhuitanfei.github.io/acme-ui/#/components/table): 数据表格：固定列、列宽拖拽、列设置、多列排序、筛选、内置与远程分页、选择、展开、树形、编辑、虚拟滚动与汇总。
 - [列表项 List cell](https://anhuitanfei.github.io/acme-ui/#/components/list-cell): 56 / 64pt 行高，分隔线从 16px 处内缩，整行按压高亮 6%。
 - [骨架屏 Skeleton](https://anhuitanfei.github.io/acme-ui/#/components/skeleton): 加载占位保持布局稳定，1.4s 微光在减少动效时自动静止。
 - [空状态 Empty](https://anhuitanfei.github.io/acme-ui/#/components/empty): 空状态用极简线稿插画与一句可行动的说明，不使用表情符号。

@@ -35,7 +35,7 @@ const inferType = (initializer) => {
 
 function properties(body) {
   const map = new Map();
-  for (const match of body.matchAll(/@property\((?:[^)]*)\)\s+(\w+)\s*([:=])\s*([^;\n]*)/g)) {
+  for (const match of body.matchAll(/@property\((?:[^)]*)\)\s+(\w+)\??\s*([:=])\s*([^;\n]*)/g)) {
     const [, name, operator, rest] = match;
     if (operator === ':') {
       map.set(name, rest.replace(/=.*$/, '').trim() || 'unknown');

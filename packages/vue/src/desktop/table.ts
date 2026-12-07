@@ -4,6 +4,6 @@ import '@ui-kit/desktop/table';
 import type * as Elements from '@ui-kit/desktop';
 import { createVueElement } from '../create-element.js';
 
-export const DTable = createVueElement<Elements.DTable>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes']);
+export const DTable = createVueElement<Elements.DTable>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes', 'pagination', 'selectionType', 'preserveSelectedRowKeys', 'sortMode', 'sorts', 'expandable', 'expandedRowKeys', 'expandRender', 'rowExpandable', 'editable', 'editValues', 'height', 'stickyHeader', 'virtual', 'rowHeight', 'summary', 'summaryLabel', 'bordered', 'striped', 'size', 'rowClassName', 'searchable', 'searchPlaceholder', 'searchText', 'columnPanel', 'columnDraggable', 'hiddenColumnKeys', 'columnOrder', 'caption', 'label']);
 
 export default { DTable };

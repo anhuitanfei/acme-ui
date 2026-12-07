@@ -430,19 +430,19 @@
           "name": "columns",
           "type": "TableColumn[]",
           "default": "[]",
-          "description": "Column definitions and widths"
+          "description": "Column definitions (see column fields)"
         },
         {
           "name": "rows",
           "type": "TableRow[]",
           "default": "[]",
-          "description": "Data rows keyed by id"
+          "description": ""
         },
         {
           "name": "selectedKeys",
           "type": "Array<string | number>",
           "default": "[]",
-          "description": "Controlled selected keys"
+          "description": "Controlled selected keys, kept across pages"
         },
         {
           "name": "keyField",
@@ -460,13 +460,13 @@
           "name": "resizable",
           "type": "boolean",
           "default": "false",
-          "description": "Enable column resizing"
+          "description": "Drag column edges to resize"
         },
         {
           "name": "loading",
           "type": "boolean",
           "default": "false",
-          "description": "Render skeleton rows"
+          "description": "Render loading skeleton"
         },
         {
           "name": "emptyTitle",
@@ -496,13 +496,13 @@
           "name": "filters",
           "type": "Record<string, string>",
           "default": "{}",
-          "description": ""
+          "description": "Legacy single-value filters"
         },
         {
           "name": "paginated",
           "type": "boolean",
           "default": "false",
-          "description": ""
+          "description": "Enable built-in pagination"
         },
         {
           "name": "pageSize",
@@ -515,36 +515,238 @@
           "type": "number[]",
           "default": "[5, 10, 20]",
           "description": ""
+        },
+        {
+          "name": "pagination",
+          "type": "TablePagination",
+          "default": "undefined",
+          "description": "current, pageSize, total, remote, showSizeChanger"
+        },
+        {
+          "name": "selectionType",
+          "type": "'checkbox' | 'radio'",
+          "default": "'checkbox'",
+          "description": "Checkbox multi-select or radio single-select"
+        },
+        {
+          "name": "preserveSelectedRowKeys",
+          "type": "boolean",
+          "default": "false",
+          "description": "Keep selections from other pages on select-all"
+        },
+        {
+          "name": "sortMode",
+          "type": "'single' | 'multiple'",
+          "default": "'single'",
+          "description": "Single or cumulative multi-column sort"
+        },
+        {
+          "name": "sorts",
+          "type": "TableSort[]",
+          "default": "undefined",
+          "description": "Controlled sort state"
+        },
+        {
+          "name": "expandable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show row expansion toggles"
+        },
+        {
+          "name": "expandedRowKeys",
+          "type": "Array<string | number>",
+          "default": "undefined",
+          "description": "Controlled expanded row keys"
+        },
+        {
+          "name": "expandRender",
+          "type": "(row: TableRow)",
+          "default": "> unknown",
+          "description": "Expanded row content"
+        },
+        {
+          "name": "rowExpandable",
+          "type": "(row: TableRow)",
+          "default": "> boolean",
+          "description": "Limit which rows can expand"
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Enable double-click cell editing"
+        },
+        {
+          "name": "editValues",
+          "type": "Record<string, unknown>",
+          "default": "undefined",
+          "description": "Controlled edit values keyed row:column"
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "default": "undefined",
+          "description": "Scroll viewport height"
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "default": "true",
+          "description": "Keep the header sticky"
+        },
+        {
+          "name": "virtual",
+          "type": "boolean",
+          "default": "false",
+          "description": "Virtual scrolling for large data"
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "default": "44",
+          "description": "Estimated row height for virtualization"
+        },
+        {
+          "name": "summary",
+          "type": "Record<string, unknown>",
+          "default": "undefined",
+          "description": "Summary cells keyed by column"
+        },
+        {
+          "name": "summaryLabel",
+          "type": "string",
+          "default": "'Summary'",
+          "description": "First summary cell label"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "TableSize",
+          "default": "'md'",
+          "description": "Row height and density"
+        },
+        {
+          "name": "rowClassName",
+          "type": "string | ((row: TableRow, index: number)",
+          "default": "> string)",
+          "description": "Custom row class names"
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a global search box"
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "default": "'Search'",
+          "description": ""
+        },
+        {
+          "name": "searchText",
+          "type": "string",
+          "default": "undefined",
+          "description": "Controlled search text"
+        },
+        {
+          "name": "columnPanel",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show the column visibility and order panel"
+        },
+        {
+          "name": "columnDraggable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Allow drag-sorting column headers"
+        },
+        {
+          "name": "hiddenColumnKeys",
+          "type": "string[]",
+          "default": "undefined",
+          "description": "Controlled hidden column keys"
+        },
+        {
+          "name": "columnOrder",
+          "type": "string[]",
+          "default": "undefined",
+          "description": "Controlled column order"
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "'Data table'",
+          "description": ""
         }
       ],
       "events": [
         {
+          "name": "d-cell-edit",
+          "detail": "{ key: unknown; column: unknown; value: unknown; row: unknown }"
+        },
+        {
+          "name": "d-column-change",
+          "detail": "{ hiddenKeys: unknown; order: unknown }"
+        },
+        {
+          "name": "d-column-order",
+          "detail": "{ order: unknown }"
+        },
+        {
           "name": "d-column-resize",
-          "detail": "{ index: unknown; width: unknown }"
+          "detail": "{ index: unknown; key: unknown; width: unknown }"
+        },
+        {
+          "name": "d-expand",
+          "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
         },
         {
           "name": "d-filter",
-          "detail": "{ key: unknown; value: unknown; filters: Record<string, string> }"
+          "detail": "{ key: unknown; value: unknown; values: unknown; filters: unknown }"
         },
         {
           "name": "d-page-change",
-          "detail": "{ page: unknown; pageSize: number }"
+          "detail": "{ page: unknown; pageSize: unknown; total: unknown }"
         },
         {
           "name": "d-row-menu",
           "detail": "{ key: unknown; row: unknown; x: unknown; y: unknown }"
         },
         {
+          "name": "d-search",
+          "detail": "{ value: unknown }"
+        },
+        {
           "name": "d-selection-change",
-          "detail": "{ keys: Array<string | number> }"
+          "detail": "{ keys: Array<string | number>; selectedRows: unknown }"
         },
         {
           "name": "d-sort",
-          "detail": "{ key: unknown; direction: unknown }"
+          "detail": "{ key: unknown; direction: unknown; sorts: unknown }"
         }
       ],
       "slots": [
-        "batch"
+        "batch",
+        "toolbar",
+        "empty"
       ],
       "since": "0.1.0"
     },
