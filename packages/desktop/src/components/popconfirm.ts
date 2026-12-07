@@ -127,8 +127,8 @@ export class DPopconfirm extends DesktopElement {
 
   @property() title = 'Are you sure?';
   @property() description = '';
-  @property() confirmText = 'Confirm';
-  @property() cancelText = 'Cancel';
+  @property({ attribute: 'confirm-text' }) confirmText = 'Confirm';
+  @property({ attribute: 'cancel-text' }) cancelText = 'Cancel';
   @property({ reflect: true }) placement: 'top' | 'bottom' | 'left' | 'right' = 'bottom';
   @property({ type: Boolean, reflect: true }) danger = false;
   @property({ type: Boolean, reflect: true }) open = false;

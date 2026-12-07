@@ -1,4 +1,5 @@
 import { DocsShell, type TocItem } from '../components/DocsShell';
+import { componentNamesZh } from '../data/labels';
 import { categoryMeta, categoryOrder, entriesForCategory } from '../data/navigation';
 import type { RegistryEntry } from '../data/registry';
 import { useApp } from '../lib/app-context';
@@ -7,20 +8,24 @@ import { hrefFor } from '../lib/router';
 const categories = [...categoryOrder];
 const toc: TocItem[] = categories.map((id) => ({ id: `category-${id}`, zh: categoryMeta[id].zh, en: categoryMeta[id].en }));
 
-const platformLabel = (platform: RegistryEntry['platform']): string =>
-  platform === 'both' ? 'Desktop + Mobile' : platform === 'desktop' ? 'Desktop' : 'Mobile';
+const platformLabel = (platform: RegistryEntry['platform'], locale: 'zh' | 'en'): string => {
+  if (platform === 'both') return locale === 'zh' ? '桌面 + 移动' : 'Desktop + Mobile';
+  if (platform === 'desktop') return locale === 'zh' ? '桌面' : 'Desktop';
+  return locale === 'zh' ? '移动' : 'Mobile';
+};
 
 const miniImage = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5cff"/><stop offset="1" stop-color="#22c3a6"/></linearGradient></defs><rect width="480" height="220" fill="url(#g)"/><circle cx="110" cy="70" r="64" fill="#ffffff" opacity=".16"/><path d="M0 180 120 130 240 158 360 100 480 132V220H0Z" fill="#ffffff" opacity=".18"/></svg>',
 )}`;
 
-function MiniPreview({ id }: { id: string }) {
+function MiniPreview({ id, locale }: { id: string; locale: 'zh' | 'en' }) {
+  const c = (zh: string, en: string) => (locale === 'zh' ? zh : en);
   switch (id) {
     case 'button':
       return (
         <div className="mini-row">
-          <d-button size="sm" variant="primary">Continue</d-button>
-          <d-button size="sm" variant="secondary">Cancel</d-button>
+          <d-button size="sm" variant="primary">{c('继续', 'Continue')}</d-button>
+          <d-button size="sm" variant="secondary">{c('取消', 'Cancel')}</d-button>
         </div>
       );
     case 'input':
@@ -29,8 +34,8 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <d-select
           options={[
-            { value: 'production', label: 'Production' },
-            { value: 'staging', label: 'Staging' },
+            { value: 'production', label: c('生产', 'Production') },
+            { value: 'staging', label: c('预发', 'Staging') },
           ]}
           value="production"
         ></d-select>
@@ -38,22 +43,22 @@ function MiniPreview({ id }: { id: string }) {
     case 'switch':
       return (
         <div className="mini-col">
-          <d-switch checked label="Alerts"></d-switch>
-          <d-switch label="Weekly digest"></d-switch>
+          <d-switch checked label={c('通知', 'Alerts')}></d-switch>
+          <d-switch label={c('每周摘要', 'Weekly digest')}></d-switch>
         </div>
       );
     case 'checkbox':
       return (
         <div className="mini-col">
-          <d-checkbox checked label="Include archived"></d-checkbox>
-          <d-checkbox label="Notify followers"></d-checkbox>
+          <d-checkbox checked label={c('包含归档', 'Include archived')}></d-checkbox>
+          <d-checkbox label={c('通知关注者', 'Notify followers')}></d-checkbox>
         </div>
       );
     case 'radio':
       return (
         <div className="mini-col">
-          <d-radio checked label="Pro" name="mini-plan" value="pro"></d-radio>
-          <d-radio label="Team" name="mini-plan" value="team"></d-radio>
+          <d-radio checked label={c('专业版', 'Pro')} name="mini-plan" value="pro"></d-radio>
+          <d-radio label={c('团队版', 'Team')} name="mini-plan" value="team"></d-radio>
         </div>
       );
     case 'segmented':
@@ -61,9 +66,9 @@ function MiniPreview({ id }: { id: string }) {
         <d-segmented
           value="week"
           options={[
-            { value: 'day', label: 'Day' },
-            { value: 'week', label: 'Week' },
-            { value: 'month', label: 'Month' },
+            { value: 'day', label: c('日', 'Day') },
+            { value: 'week', label: c('周', 'Week') },
+            { value: 'month', label: c('月', 'Month') },
           ]}
         ></d-segmented>
       );
@@ -71,12 +76,12 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <d-table
           columns={[
-            { key: 'name', label: 'Project', width: 130 },
-            { key: 'status', label: 'Status', width: 74 },
+            { key: 'name', label: c('项目', 'Project'), width: 130 },
+            { key: 'status', label: c('状态', 'Status'), width: 74 },
           ]}
           rows={[
-            { id: '1', name: 'Storefront', status: 'Live' },
-            { id: '2', name: 'Tokens', status: 'Draft' },
+            { id: '1', name: c('商店', 'Storefront'), status: c('运行中', 'Live') },
+            { id: '2', name: c('设计令牌', 'Tokens'), status: c('草稿', 'Draft') },
           ]}
         ></d-table>
       );
@@ -85,8 +90,8 @@ function MiniPreview({ id }: { id: string }) {
         <d-tabs
           value="all"
           items={[
-            { id: 'all', label: 'All', count: 24 },
-            { id: 'open', label: 'Open', count: 3 },
+            { id: 'all', label: c('全部', 'All'), count: 24 },
+            { id: 'open', label: c('进行中', 'Open'), count: 3 },
           ]}
         ></d-tabs>
       );
@@ -95,10 +100,10 @@ function MiniPreview({ id }: { id: string }) {
     case 'badge':
       return (
         <div className="mini-row">
-          <d-badge tone="success" dot>Live</d-badge>
-          <d-badge tone="info">Review</d-badge>
-          <d-badge tone="violet">Design</d-badge>
-          <d-badge tone="lemon">Pinned</d-badge>
+          <d-badge tone="success" dot>{c('运行中', 'Live')}</d-badge>
+          <d-badge tone="info">{c('审核中', 'Review')}</d-badge>
+          <d-badge tone="violet">{c('设计', 'Design')}</d-badge>
+          <d-badge tone="lemon">{c('置顶', 'Pinned')}</d-badge>
         </div>
       );
     case 'avatar':
@@ -110,18 +115,18 @@ function MiniPreview({ id }: { id: string }) {
         </div>
       );
     case 'search-field':
-      return <d-search-field placeholder="Search projects" shortcut="⌘K"></d-search-field>;
+      return <d-search-field placeholder={c('搜索项目', 'Search projects')} shortcut="⌘K"></d-search-field>;
     case 'toolbar':
       return (
-        <d-toolbar title="Projects" subtitle="24 active">
-          <d-button slot="actions" size="sm" variant="primary">New</d-button>
+        <d-toolbar title={c('项目', 'Projects')} subtitle={c('24 个活跃项目', '24 active')}>
+          <d-button slot="actions" size="sm" variant="primary">{c('新建', 'New')}</d-button>
         </d-toolbar>
       );
     case 'nav-bar':
       return (
         <div className="mini-phone">
-          <m-nav-bar title="Library"></m-nav-bar>
-          <m-list-cell title="Interface Motion" subtitle="Sofia Alvarez" chevron></m-list-cell>
+          <m-nav-bar title={c('资料库', 'Library')}></m-nav-bar>
+          <m-list-cell title={c('界面动效', 'Interface Motion')} subtitle="Sofia Alvarez" chevron></m-list-cell>
         </div>
       );
     case 'tab-bar':
@@ -129,28 +134,28 @@ function MiniPreview({ id }: { id: string }) {
         <m-tab-bar
           value="library"
           items={[
-            { id: 'home', label: 'Home', icon: 'home' },
-            { id: 'search', label: 'Search', icon: 'search' },
-            { id: 'library', label: 'Library', icon: 'library' },
-            { id: 'profile', label: 'Profile', icon: 'user' },
+            { id: 'home', label: c('首页', 'Home'), icon: 'home' },
+            { id: 'search', label: c('搜索', 'Search'), icon: 'search' },
+            { id: 'library', label: c('资料库', 'Library'), icon: 'library' },
+            { id: 'profile', label: c('我的', 'Profile'), icon: 'user' },
           ]}
         ></m-tab-bar>
       );
     case 'list-cell':
       return (
         <div className="mini-group">
-          <m-list-cell title="Wi-Fi" value="Acme Office" chevron></m-list-cell>
-          <m-list-cell title="Bluetooth" value="On" chevron></m-list-cell>
+          <m-list-cell title={c('无线局域网', 'Wi-Fi')} value={c('办公网络', 'Acme Office')} chevron></m-list-cell>
+          <m-list-cell title={c('蓝牙', 'Bluetooth')} value={c('开启', 'On')} chevron></m-list-cell>
         </div>
       );
     case 'dialog':
       return (
         <div className="mini-dialog">
-          <strong>Delete project?</strong>
-          <span>This cannot be undone.</span>
+          <strong>{c('删除项目？', 'Delete project?')}</strong>
+          <span>{c('此操作无法撤销。', 'This cannot be undone.')}</span>
           <div className="mini-dialog-actions">
-            <i>Cancel</i>
-            <i className="danger">Delete</i>
+            <i>{c('取消', 'Cancel')}</i>
+            <i className="danger">{c('删除', 'Delete')}</i>
           </div>
         </div>
       );
@@ -158,7 +163,7 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <div className="mini-sheet">
           <span className="mini-handle"></span>
-          <strong>Filters</strong>
+          <strong>{c('筛选器', 'Filters')}</strong>
           <span className="mini-line"></span>
           <span className="mini-line short"></span>
         </div>
@@ -167,52 +172,52 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <div className="mini-toast">
           <span className="mini-toast-dot"></span>
-          Changes saved
+          {c('更改已保存', 'Changes saved')}
         </div>
       );
     case 'tooltip':
       return (
         <div className="mini-tooltip">
-          <span className="mini-tip">Copy link</span>
-          <span className="mini-tip-target">Copy</span>
+          <span className="mini-tip">{c('复制链接', 'Copy link')}</span>
+          <span className="mini-tip-target">{c('复制', 'Copy')}</span>
         </div>
       );
     case 'action-sheet':
       return (
         <div className="mini-action-sheet">
           <div className="mini-action-card">
-            <span>Duplicate</span>
-            <span className="danger">Delete</span>
+            <span>{c('复制', 'Duplicate')}</span>
+            <span className="danger">{c('删除', 'Delete')}</span>
           </div>
-          <div className="mini-action-cancel">Cancel</div>
+          <div className="mini-action-cancel">{c('取消', 'Cancel')}</div>
         </div>
       );
     case 'alert':
       return (
         <div className="mini-alert">
-          <strong>Delete project?</strong>
-          <span>This cannot be undone.</span>
+          <strong>{c('删除项目？', 'Delete project?')}</strong>
+          <span>{c('此操作无法撤销。', 'This cannot be undone.')}</span>
           <div className="mini-dialog-actions">
-            <i>Cancel</i>
-            <i className="danger">Delete</i>
+            <i>{c('取消', 'Cancel')}</i>
+            <i className="danger">{c('删除', 'Delete')}</i>
           </div>
         </div>
       );
     case 'context-menu':
       return (
         <div className="mini-menu">
-          <span>Open project <em>↵</em></span>
-          <span>Duplicate <em>⌘D</em></span>
+          <span>{c('打开项目', 'Open project')} <em>↵</em></span>
+          <span>{c('复制', 'Duplicate')} <em>⌘D</em></span>
           <span className="sep"></span>
-          <span className="danger">Delete <em>⌫</em></span>
+          <span className="danger">{c('删除', 'Delete')} <em>⌫</em></span>
         </div>
       );
     case 'command-palette':
       return (
         <div className="mini-palette">
-          <div className="mini-palette-search">Search commands… <kbd>esc</kbd></div>
-          <div className="mini-palette-row active"><span>Go to Projects</span><em>G P</em></div>
-          <div className="mini-palette-row"><span>New project</span><em>⌘N</em></div>
+          <div className="mini-palette-search">{c('搜索命令…', 'Search commands…')} <kbd>esc</kbd></div>
+          <div className="mini-palette-row active"><span>{c('前往项目', 'Go to Projects')}</span><em>G P</em></div>
+          <div className="mini-palette-row"><span>{c('新建项目', 'New project')}</span><em>⌘N</em></div>
         </div>
       );
     case 'sidebar':
@@ -228,8 +233,8 @@ function MiniPreview({ id }: { id: string }) {
     case 'swipe-action':
       return (
         <div className="mini-swipe">
-          <div className="mini-swipe-cell">Design review</div>
-          <div className="mini-swipe-actions"><span>More</span><span className="danger">Delete</span></div>
+          <div className="mini-swipe-cell">{c('设计评审', 'Design review')}</div>
+          <div className="mini-swipe-actions"><span>{c('更多', 'More')}</span><span className="danger">{c('删除', 'Delete')}</span></div>
         </div>
       );
     case 'steps':
@@ -237,9 +242,9 @@ function MiniPreview({ id }: { id: string }) {
         <div className="mini-wide">
           <d-steps
             items={[
-              { id: 'cart', label: 'Cart' },
-              { id: 'address', label: 'Address' },
-              { id: 'pay', label: 'Payment' },
+              { id: 'cart', label: c('购物车', 'Cart') },
+              { id: 'address', label: c('地址', 'Address') },
+              { id: 'pay', label: c('支付', 'Payment') },
             ]}
             current={1}
           ></d-steps>
@@ -250,9 +255,9 @@ function MiniPreview({ id }: { id: string }) {
         <div className="mini-wide">
           <d-breadcrumbs
             items={[
-              { label: 'Projects', href: '#/components' },
-              { label: 'Storefront' },
-              { label: 'Settings' },
+              { label: c('项目', 'Projects'), href: '#/components' },
+              { label: c('商店', 'Storefront') },
+              { label: c('设置', 'Settings') },
             ]}
           ></d-breadcrumbs>
         </div>
@@ -260,19 +265,19 @@ function MiniPreview({ id }: { id: string }) {
     case 'slider':
       return (
         <div className="mini-wide mini-compact">
-          <d-slider label="Volume" value={64} unit="%" show-value></d-slider>
+          <d-slider label={c('音量', 'Volume')} value={64} unit="%" show-value></d-slider>
         </div>
       );
     case 'date-picker':
       return (
         <div className="mini-wide mini-compact">
-          <d-date-picker label="Start date" value="2026-03-14"></d-date-picker>
+          <d-date-picker label={c('开始日期', 'Start date')} value="2026-03-14"></d-date-picker>
         </div>
       );
     case 'upload':
       return (
         <div className="mini-wide mini-compact">
-          <d-upload label="Drop files here" hint="PNG, PDF · 10 MB"></d-upload>
+          <d-upload label={c('拖入文件', 'Drop files here')} hint={c('PNG、PDF · 10 MB', 'PNG, PDF · 10 MB')}></d-upload>
         </div>
       );
     case 'rating':
@@ -285,7 +290,7 @@ function MiniPreview({ id }: { id: string }) {
     case 'progress':
       return (
         <div className="mini-wide mini-compact">
-          <d-progress value={64} label="Importing records" show-value></d-progress>
+          <d-progress value={64} label={c('正在导入记录', 'Importing records')} show-value></d-progress>
           <d-progress value={38} tone="warning" show-value></d-progress>
         </div>
       );
@@ -299,23 +304,23 @@ function MiniPreview({ id }: { id: string }) {
     case 'empty':
       return (
         <div className="mini-wide mini-center">
-          <d-empty title="No results" description="Try a broader search." icon="search"></d-empty>
+          <d-empty title={c('暂无结果', 'No results')} description={c('试试更宽泛的搜索。', 'Try a broader search.')} icon="search"></d-empty>
         </div>
       );
     case 'statistic':
       return (
         <div className="mini-stat">
-          <d-statistic label="Revenue" value="$24,580" trend="up" trend-value="+12.4%"></d-statistic>
+          <d-statistic label={c('收入', 'Revenue')} value="$24,580" trend="up" trend-value="+12.4%"></d-statistic>
         </div>
       );    case 'description-list':
       return (
         <div className="mini-wide mini-compact">
           <d-description-list
             items={[
-              { label: 'Owner', value: 'Lin Chen' },
-              { label: 'Region', value: 'eu-west-1' },
-              { label: 'Runtime', value: 'Node 22' },
-              { label: 'Status', value: 'Live' },
+              { label: c('负责人', 'Owner'), value: 'Lin Chen' },
+              { label: c('区域', 'Region'), value: 'eu-west-1' },
+              { label: c('运行时', 'Runtime'), value: 'Node 22' },
+              { label: c('状态', 'Status'), value: c('运行中', 'Live') },
             ]}
           ></d-description-list>
         </div>
@@ -325,9 +330,9 @@ function MiniPreview({ id }: { id: string }) {
         <div className="mini-wide mini-compact">
           <d-timeline
             items={[
-              { id: '1', title: 'Deployed', time: '09:42', tone: 'success' },
-              { id: '2', title: 'Review requested', time: '09:18' },
-              { id: '3', title: 'Build failed', time: '08:51', tone: 'danger' },
+              { id: '1', title: c('已部署', 'Deployed'), time: '09:42', tone: 'success' },
+              { id: '2', title: c('请求审核', 'Review requested'), time: '09:18' },
+              { id: '3', title: c('构建失败', 'Build failed'), time: '08:51', tone: 'danger' },
             ]}
           ></d-timeline>
         </div>
@@ -335,17 +340,17 @@ function MiniPreview({ id }: { id: string }) {
     case 'popover':
       return (
         <div className="mini-popover">
-          <span className="mini-tip mini-popover-tip">Deploys run on every push.</span>
-          <span className="mini-tip-target">Details</span>
+          <span className="mini-tip mini-popover-tip">{c('每次推送都会触发部署。', 'Deploys run on every push.')}</span>
+          <span className="mini-tip-target">{c('详情', 'Details')}</span>
         </div>
       );
     case 'dropdown':
       return (
         <div className="mini-menu">
-          <span>Edit project <em>⌘E</em></span>
-          <span>Duplicate <em>⌘D</em></span>
+          <span>{c('编辑项目', 'Edit project')} <em>⌘E</em></span>
+          <span>{c('复制', 'Duplicate')} <em>⌘D</em></span>
           <span className="sep"></span>
-          <span className="danger">Delete <em>⌫</em></span>
+          <span className="danger">{c('删除', 'Delete')} <em>⌫</em></span>
         </div>
       );
     case 'tree':
@@ -375,63 +380,63 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <d-autocomplete
           value="Ber"
-          placeholder="Start typing a city…"
+          placeholder={c('输入城市名称…', 'Start typing a city…')}
           options={[
-            { value: 'berlin', label: 'Berlin', description: 'Germany' },
-            { value: 'bergen', label: 'Bergen', description: 'Norway' },
-            { value: 'boston', label: 'Boston', description: 'United States' },
+            { value: 'berlin', label: c('柏林', 'Berlin'), description: c('德国', 'Germany') },
+            { value: 'bergen', label: c('卑尔根', 'Bergen'), description: c('挪威', 'Norway') },
+            { value: 'boston', label: c('波士顿', 'Boston'), description: c('美国', 'United States') },
           ]}
         ></d-autocomplete>
       );
     case 'input-number':
-      return <d-input-number value={3} min={1} max={20} unit="seats" label="Seats"></d-input-number>;
+      return <d-input-number value={3} min={1} max={20} unit={c('个座位', 'seats')} label={c('座位数', 'Seats')}></d-input-number>;
     case 'cascader':
       return (
         <d-cascader
-          label="Office region"
+          label={c('办公区域', 'Office region')}
           value={['eu', 'de', 'ber']}
           options={[
             {
               value: 'eu',
-              label: 'Europe',
+              label: c('欧洲', 'Europe'),
               children: [
-                { value: 'de', label: 'Germany', children: [{ value: 'ber', label: 'Berlin' }] },
-                { value: 'no', label: 'Norway', children: [{ value: 'bgo', label: 'Bergen' }] },
+                { value: 'de', label: c('德国', 'Germany'), children: [{ value: 'ber', label: c('柏林', 'Berlin') }] },
+                { value: 'no', label: c('挪威', 'Norway'), children: [{ value: 'bgo', label: c('卑尔根', 'Bergen') }] },
               ],
             },
-            { value: 'us', label: 'North America', children: [{ value: 'nyc', label: 'New York' }] },
+            { value: 'us', label: c('北美', 'North America'), children: [{ value: 'nyc', label: c('纽约', 'New York') }] },
           ]}
         ></d-cascader>
       );
     case 'tree-select':
       return (
         <d-tree-select
-          label="Workspace"
+          label={c('工作区', 'Workspace')}
           value="design"
           options={[
             {
               id: 'acme',
-              label: 'Acme Inc.',
+              label: c('Acme 公司', 'Acme Inc.'),
               children: [
-                { id: 'design', label: 'Design' },
-                { id: 'engineering', label: 'Engineering', children: [{ id: 'platform', label: 'Platform' }] },
+                { id: 'design', label: c('设计', 'Design') },
+                { id: 'engineering', label: c('工程', 'Engineering'), children: [{ id: 'platform', label: c('平台', 'Platform') }] },
               ],
             },
-            { id: 'personal', label: 'Personal' },
+            { id: 'personal', label: c('个人', 'Personal') },
           ]}
         ></d-tree-select>
       );
     case 'color-picker':
-      return <d-color-picker label="Accent color" value="#5b4bdc"></d-color-picker>;
+      return <d-color-picker label={c('强调色', 'Accent color')} value="#5b4bdc"></d-color-picker>;
     case 'mentions':
-      return <d-mentions placeholder="Type @ to mention…" rows={2}></d-mentions>;
+      return <d-mentions placeholder={c('输入 @ 提及成员…', 'Type @ to mention…')} rows={2}></d-mentions>;
     case 'form':
       return (
         <d-form layout="horizontal" label-width={78}>
-          <d-form-item label="Name" required>
-            <d-input value="acme-design" placeholder="Workspace"></d-input>
+          <d-form-item label={c('名称', 'Name')} required>
+            <d-input value="acme-design" placeholder={c('工作区', 'Workspace')}></d-input>
           </d-form-item>
-          <d-form-item label="Seats">
+          <d-form-item label={c('座位数', 'Seats')}>
             <d-input-number value={6} min={1} max={50}></d-input-number>
           </d-form-item>
         </d-form>
@@ -440,8 +445,8 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <d-list
           items={[
-            { id: '1', title: 'Design tokens v5.1', description: 'Maya updated 42 tokens', meta: '2h' },
-            { id: '2', title: 'Analytics edge', description: 'Kenji shipped to 3 regions', meta: '4h' },
+            { id: '1', title: c('设计令牌 v5.1', 'Design tokens v5.1'), description: c('Maya 更新了 42 个令牌', 'Maya updated 42 tokens'), meta: '2h' },
+            { id: '2', title: c('分析边缘', 'Analytics edge'), description: c('Kenji 已发布到 3 个区域', 'Kenji shipped to 3 regions'), meta: '4h' },
           ]}
         ></d-list>
       );
@@ -450,8 +455,8 @@ function MiniPreview({ id }: { id: string }) {
         <d-collapse
           active-keys={['billing']}
           items={[
-            { id: 'billing', title: 'Billing & invoices', content: 'Invoices are issued monthly.' },
-            { id: 'security', title: 'Security & sign-in', content: 'Passkeys and SSO are supported.' },
+            { id: 'billing', title: c('账单与发票', 'Billing & invoices'), content: c('发票按月开具。', 'Invoices are issued monthly.') },
+            { id: 'security', title: c('安全与登录', 'Security & sign-in'), content: c('支持通行密钥与 SSO。', 'Passkeys and SSO are supported.') },
           ]}
         ></d-collapse>
       );
@@ -461,21 +466,21 @@ function MiniPreview({ id }: { id: string }) {
           <d-carousel
             index={0}
             items={[
-              { id: '1', eyebrow: 'New', title: 'Design tokens 5.1', description: 'One variable set for every theme.' },
-              { id: '2', eyebrow: 'Teams', title: 'Comments & mentions', description: 'Discuss details in place.' },
+              { id: '1', eyebrow: c('新功能', 'New'), title: c('设计令牌 5.1', 'Design tokens 5.1'), description: c('一套变量覆盖所有主题。', 'One variable set for every theme.') },
+              { id: '2', eyebrow: c('团队', 'Teams'), title: c('评论与提及', 'Comments & mentions'), description: c('就地讨论细节。', 'Discuss details in place.') },
             ]}
           ></d-carousel>
         </div>
       );
     case 'image':
-      return <d-image src={miniImage} alt="Workspace analytics cover" width="240px" height="110px" preview></d-image>;
+      return <d-image src={miniImage} alt={c('工作区分析封面', 'Workspace analytics cover')} width="240px" height="110px" preview></d-image>;
     case 'qrcode':
-      return <d-qrcode value="https://acme.design/invite/8f3k" size={96} label="Scan to join"></d-qrcode>;
+      return <d-qrcode value="https://acme.design/invite/8f3k" size={96} label={c('扫码加入', 'Scan to join')}></d-qrcode>;
     case 'watermark':
       return (
-        <d-watermark text="Acme · Confidential" gap={26} rotate={-18} opacity={0.1}>
+        <d-watermark text={c('Acme · 机密', 'Acme · Confidential')} gap={26} rotate={-18} opacity={0.1}>
           <div style={{ width: 226, height: 104, display: 'grid', placeItems: 'center', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-md)', background: 'var(--ui-color-surface)', fontSize: 12, fontWeight: 600 }}>
-            Quarterly revenue
+            {c('季度收入', 'Quarterly revenue')}
           </div>
         </d-watermark>
       );
@@ -493,10 +498,10 @@ function MiniPreview({ id }: { id: string }) {
           <d-menu
             selected-key="overview"
             items={[
-              { id: 'overview', label: 'Overview', icon: 'home' },
-              { id: 'projects', label: 'Projects', icon: 'folder', badge: '12' },
-              { id: 'team', label: 'Team', icon: 'users', children: [{ id: 'members', label: 'Members' }] },
-              { id: 'settings', label: 'Settings', icon: 'settings' },
+              { id: 'overview', label: c('概览', 'Overview'), icon: 'home' },
+              { id: 'projects', label: c('项目', 'Projects'), icon: 'folder', badge: '12' },
+              { id: 'team', label: c('团队', 'Team'), icon: 'users', children: [{ id: 'members', label: c('成员', 'Members') }] },
+              { id: 'settings', label: c('设置', 'Settings'), icon: 'settings' },
             ]}
           ></d-menu>
         </div>
@@ -506,9 +511,9 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: 170, paddingLeft: 8 }}>
           <d-anchor
             items={[
-              { id: 'intro', label: 'Introduction' },
+              { id: 'intro', label: c('介绍', 'Introduction') },
               { id: 'api', label: 'API' },
-              { id: 'a11y', label: 'Accessibility' },
+              { id: 'a11y', label: c('可访问性', 'Accessibility') },
             ]}
           ></d-anchor>
         </div>
@@ -539,7 +544,7 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: 226, border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-md)', overflow: 'hidden', background: 'var(--ui-color-surface)' }}>
           <d-affix offset-top={0}>
             <div style={{ padding: '9px 12px', background: 'var(--ui-color-surface-raised)', borderBottom: '1px solid var(--ui-color-border-subtle)', fontWeight: 600, fontSize: 12 }}>
-              Filters & sorting
+              {c('筛选与排序', 'Filters & sorting')}
             </div>
           </d-affix>
           {[0, 1, 2].map((line) => (
@@ -549,18 +554,18 @@ function MiniPreview({ id }: { id: string }) {
       );
     case 'popconfirm':
       return (
-        <d-popconfirm open title="Archive project?" description="You can restore it anytime." confirm-text="Archive" cancel-text="Cancel">
-          <d-button variant="secondary" size="sm">Archive project</d-button>
+        <d-popconfirm open title={c('归档项目？', 'Archive project?')} description={c('随时可以恢复。', 'You can restore it anytime.')} confirm-text={c('归档', 'Archive')} cancel-text={c('取消', 'Cancel')}>
+          <d-button variant="secondary" size="sm">{c('归档项目', 'Archive project')}</d-button>
         </d-popconfirm>
       );
     case 'notification':
       return (
         <div className="mini-dialog" style={{ width: 206 }}>
-          <strong>Deploy finished</strong>
-          <span>Production is on build 128.</span>
+          <strong>{c('部署完成', 'Deploy finished')}</strong>
+          <span>{c('生产环境已更新到构建 128。', 'Production is on build 128.')}</span>
           <div className="mini-dialog-actions">
-            <i>View</i>
-            <i>Dismiss</i>
+            <i>{c('查看', 'View')}</i>
+            <i>{c('忽略', 'Dismiss')}</i>
           </div>
         </div>
       );
@@ -568,7 +573,7 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <div style={{ width: 220, height: 128, overflow: 'hidden' }}>
           <div style={{ width: 360, transform: 'scale(0.58)', transformOrigin: 'top left' }}>
-            <d-result status="success" title="Payment complete" description="A receipt was sent to lin@acme.com."></d-result>
+            <d-result status="success" title={c('支付完成', 'Payment complete')} description={c('收据已发送至 lin@acme.com。', 'A receipt was sent to lin@acme.com.')}></d-result>
           </div>
         </div>
       );
@@ -577,7 +582,7 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: '100%', maxWidth: 220, height: 96, position: 'relative', border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-md)', background: 'var(--ui-color-surface)' }}>
           <span className="mini-line" style={{ width: '70%', margin: '16px 14px' }}></span>
           <span className="mini-line" style={{ width: '48%', margin: '0 14px' }}></span>
-          <d-spin spinning tip="Refreshing…"></d-spin>
+          <d-spin spinning tip={c('正在刷新…', 'Refreshing…')}></d-spin>
         </div>
       );
     case 'tour':
@@ -585,11 +590,11 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: 210, position: 'relative' }}>
           <div style={{ height: 58, borderRadius: 'var(--ui-radius-md)', border: '1px solid var(--ui-color-primary)', background: 'var(--ui-color-primary-soft)' }}></div>
           <div className="mini-dialog" style={{ width: 'auto', marginTop: 8, padding: 10, alignItems: 'flex-start' }}>
-            <strong>Start here</strong>
-            <span>Create your first project.</span>
+            <strong>{c('从这里开始', 'Start here')}</strong>
+            <span>{c('创建你的第一个项目。', 'Create your first project.')}</span>
             <div className="mini-dialog-actions" style={{ width: '100%' }}>
-              <i>Skip</i>
-              <i className="danger">Next</i>
+              <i>{c('跳过', 'Skip')}</i>
+              <i className="danger">{c('下一步', 'Next')}</i>
             </div>
           </div>
         </div>
@@ -598,18 +603,18 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <d-space size="sm" direction="vertical">
           <d-space size="sm">
-            <d-button size="sm" variant="primary">Save</d-button>
-            <d-button size="sm" variant="secondary">Cancel</d-button>
+            <d-button size="sm" variant="primary">{c('保存', 'Save')}</d-button>
+            <d-button size="sm" variant="secondary">{c('取消', 'Cancel')}</d-button>
           </d-space>
-          <span className="demo-note">Vertical rhythm: 8px</span>
+          <span className="demo-note">{c('垂直间距：8px', 'Vertical rhythm: 8px')}</span>
         </d-space>
       );
     case 'flex':
       return (
         <div style={{ width: 240 }}>
           <d-flex justify="between" align="center">
-            <strong style={{ fontSize: 12 }}>Team members</strong>
-            <d-button size="sm" variant="primary">Invite</d-button>
+            <strong style={{ fontSize: 12 }}>{c('团队成员', 'Team members')}</strong>
+            <d-button size="sm" variant="primary">{c('邀请', 'Invite')}</d-button>
           </d-flex>
           <d-divider dashed></d-divider>
           <d-flex gap="sm" wrap>
@@ -625,10 +630,10 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: '100%', maxWidth: 240 }}>
           <d-grid min-column="78px" gap={6}>
             {[
-              ['Projects', '24'],
-              ['Builds', '128'],
-              ['Members', '38'],
-              ['Storage', '68%'],
+              [c('项目', 'Projects'), '24'],
+              [c('构建', 'Builds'), '128'],
+              [c('成员', 'Members'), '38'],
+              [c('存储', 'Storage'), '68%'],
             ].map(([label, value]) => (
               <div key={label} style={{ padding: 8, border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-sm)', background: 'var(--ui-color-surface)' }}>
                 <span style={{ fontSize: 10, color: 'var(--ui-color-label-2)' }}>{label}</span>
@@ -641,8 +646,8 @@ function MiniPreview({ id }: { id: string }) {
     case 'divider':
       return (
         <div style={{ width: 230 }}>
-          <d-divider>Advanced settings</d-divider>
-          <d-divider dashed align="start">Admins only</d-divider>
+          <d-divider>{c('高级设置', 'Advanced settings')}</d-divider>
+          <d-divider dashed align="start">{c('仅管理员', 'Admins only')}</d-divider>
           <d-divider></d-divider>
         </div>
       );
@@ -652,9 +657,9 @@ function MiniPreview({ id }: { id: string }) {
           <div style={{ width: 360, transform: 'scale(0.64)', transformOrigin: 'top left' }}>
             <d-transfer
               items={[
-                { key: 'read', label: 'Read projects', description: 'View data' },
-                { key: 'write', label: 'Write projects', description: 'Create and edit' },
-                { key: 'deploy', label: 'Deploy', description: 'Publish to production' },
+                { key: 'read', label: c('读取项目', 'Read projects'), description: c('查看数据', 'View data') },
+                { key: 'write', label: c('写入项目', 'Write projects'), description: c('创建和编辑', 'Create and edit') },
+                { key: 'deploy', label: c('部署', 'Deploy'), description: c('发布到生产环境', 'Publish to production') },
               ]}
               value={['read']}
             ></d-transfer>
@@ -666,7 +671,7 @@ function MiniPreview({ id }: { id: string }) {
         <div style={{ width: 240, height: 112, border: '1px solid var(--ui-color-border-subtle)', borderRadius: 'var(--ui-radius-md)', overflow: 'hidden', background: 'var(--ui-color-surface)' }}>
           <d-splitter value={38} min={20} max={72}>
             <div slot="start" style={{ padding: 8, height: '100%', borderRight: '1px solid var(--ui-color-separator)' }}>
-              <span className="demo-note">Files</span>
+              <span className="demo-note">{c('文件', 'Files')}</span>
               {['tokens.json', 'theme.css', 'index.ts'].map((name) => (
                 <p key={name} className="demo-note" style={{ padding: '3px 0', fontSize: 10 }}>{name}</p>
               ))}
@@ -686,10 +691,10 @@ function MiniPreview({ id }: { id: string }) {
                 {
                   id: 'c1',
                   author: 'Maya Ortiz',
-                  time: '2h ago',
-                  content: 'The new focus ring reads clearly on both themes.',
+                  time: c('2 小时前', '2h ago'),
+                  content: c('新的焦点环在两种主题下都清晰可读。', 'The new focus ring reads clearly on both themes.'),
                   likes: 4,
-                  replies: [{ id: 'c2', author: 'Lin Chen', time: '1h ago', content: 'Agreed — ship it.', likes: 2 }],
+                  replies: [{ id: 'c2', author: 'Lin Chen', time: c('1 小时前', '1h ago'), content: c('同意，发布吧。', 'Agreed — ship it.'), likes: 2 }],
                 },
               ]}
             ></d-comment>
@@ -699,11 +704,11 @@ function MiniPreview({ id }: { id: string }) {
     case 'tag':
       return (
         <div className="mini-row">
-          <d-tag tone="primary">Design</d-tag>
-          <d-tag tone="success" dot>Live</d-tag>
-          <d-tag tone="warning">In review</d-tag>
-          <d-tag tone="danger">Blocked</d-tag>
-          <d-tag closable round>Beta</d-tag>
+          <d-tag tone="primary">{c('设计', 'Design')}</d-tag>
+          <d-tag tone="success" dot>{c('运行中', 'Live')}</d-tag>
+          <d-tag tone="warning">{c('审核中', 'In review')}</d-tag>
+          <d-tag tone="danger">{c('已阻止', 'Blocked')}</d-tag>
+          <d-tag closable round>{c('测试版', 'Beta')}</d-tag>
         </div>
       );
     case 'avatar-group':
@@ -719,28 +724,28 @@ function MiniPreview({ id }: { id: string }) {
       return (
         <div className="mini-sheet" style={{ left: 14, right: 14, bottom: 10 }}>
           <span className="mini-handle"></span>
-          <strong>Choose a city</strong>
-          <span style={{ textAlign: 'center', fontSize: 12, color: 'var(--ui-color-label-2)' }}>Berlin · Bergen · Boston</span>
+          <strong>{c('选择城市', 'Choose a city')}</strong>
+          <span style={{ textAlign: 'center', fontSize: 12, color: 'var(--ui-color-label-2)' }}>{c('柏林 · 卑尔根 · 波士顿', 'Berlin · Bergen · Boston')}</span>
           <div className="mini-dialog-actions">
-            <i>Cancel</i>
-            <i className="danger">Done</i>
+            <i>{c('取消', 'Cancel')}</i>
+            <i className="danger">{c('完成', 'Done')}</i>
           </div>
         </div>
       );
     case 'pull-refresh':
       return (
         <div className="mini-phone" style={{ height: 128, overflow: 'hidden' }}>
-          <div style={{ height: 22, display: 'grid', placeItems: 'center', fontSize: 9, color: 'var(--ui-color-label-3)' }}>↓ Pull to refresh</div>
-          <m-list-cell title="Message 1" subtitle="Pull down to refresh" chevron></m-list-cell>
-          <m-list-cell title="Message 2" subtitle="Pull down to refresh" chevron></m-list-cell>
+          <div style={{ height: 22, display: 'grid', placeItems: 'center', fontSize: 9, color: 'var(--ui-color-label-3)' }}>↓ {c('下拉刷新', 'Pull to refresh')}</div>
+          <m-list-cell title={c('消息 1', 'Message 1')} subtitle={c('下拉刷新', 'Pull down to refresh')} chevron></m-list-cell>
+          <m-list-cell title={c('消息 2', 'Message 2')} subtitle={c('下拉刷新', 'Pull down to refresh')} chevron></m-list-cell>
         </div>
       );
     case 'notice-bar':
       return (
         <div style={{ width: '100%', maxWidth: 232 }}>
-          <m-notice-bar text="Scheduled maintenance tonight at 23:00." tone="warning" action-text="Details" closable></m-notice-bar>
+          <m-notice-bar text={c('今晚 23:00 计划维护。', 'Scheduled maintenance tonight at 23:00.')} tone="warning" action-text={c('详情', 'Details')} closable></m-notice-bar>
           <div style={{ height: 6 }}></div>
-          <m-notice-bar text="Sync complete. All devices are up to date." tone="success"></m-notice-bar>
+          <m-notice-bar text={c('同步完成，所有设备均为最新。', 'Sync complete. All devices are up to date.')} tone="success"></m-notice-bar>
         </div>
       );
     case 'index-bar':
@@ -748,9 +753,9 @@ function MiniPreview({ id }: { id: string }) {
         <div className="mini-phone" style={{ height: 132, overflow: 'hidden' }}>
           <m-index-bar
             groups={[
-              { letter: 'A', items: [{ label: 'Ana Silva', description: 'Product designer' }, { label: 'Ava Chen', description: 'Engineering' }] },
-              { letter: 'L', items: [{ label: 'Lin Chen', description: 'Design lead' }] },
-              { letter: 'M', items: [{ label: 'Maya Ortiz', description: 'Product' }] },
+              { letter: 'A', items: [{ label: 'Ana Silva', description: c('产品设计师', 'Product designer') }, { label: 'Ava Chen', description: c('工程', 'Engineering') }] },
+              { letter: 'L', items: [{ label: 'Lin Chen', description: c('设计负责人', 'Design lead') }] },
+              { letter: 'M', items: [{ label: 'Maya Ortiz', description: c('产品', 'Product') }] },
             ]}
           ></m-index-bar>
         </div>
@@ -758,15 +763,15 @@ function MiniPreview({ id }: { id: string }) {
     case 'stepper':
       return (
         <div className="mini-col">
-          <span style={{ fontSize: 12, fontWeight: 500 }}>Tickets</span>
-          <m-stepper value={2} min={1} max={9} label="Ticket count"></m-stepper>
+          <span style={{ fontSize: 12, fontWeight: 500 }}>{c('票数', 'Tickets')}</span>
+          <m-stepper value={2} min={1} max={9} label={c('票数', 'Ticket count')}></m-stepper>
         </div>
       );
     case 'mobile-grid':
       return (
         <div style={{ width: '100%', maxWidth: 220 }}>
           <m-grid columns={4} border>
-            {['Files', 'Photos', 'Music', 'Wallet'].map((label) => (
+            {[c('文件', 'Files'), c('照片', 'Photos'), c('音乐', 'Music'), c('钱包', 'Wallet')].map((label) => (
               <m-grid-item key={label} label={label} badge={label === 'Files' ? '3' : ''}>
                 <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                   <rect x="4" y="4" width="16" height="16" rx="3"></rect>
@@ -822,7 +827,10 @@ export function ComponentsPage() {
             <section id={`category-${category}`} className="doc-section category-section" key={category} data-category={category}>
               <div className="category-head">
                 <div>
-                  <h2>{locale === 'zh' ? meta.zh : meta.en}</h2>
+                  <h2>
+                    <span>{locale === 'zh' ? meta.zh : meta.en}</span>
+                    {locale === 'zh' ? <em className="category-en">{meta.en}</em> : null}
+                  </h2>
                   <p>{locale === 'zh' ? meta.blurbZh : meta.blurbEn}</p>
                 </div>
                 <span>{entries.length}</span>
@@ -838,15 +846,18 @@ export function ComponentsPage() {
                     <div className="mini-preview">
                       {entry.status ? (
                         <span className={`status-badge ${entry.status}`}>
-                          {entry.status === 'new' ? t('New', 'New') : 'Beta'}
+                          {entry.status === 'new' ? t('新增', 'New') : t('测试版', 'Beta')}
                         </span>
                       ) : null}
-                      <MiniPreview id={entry.id} />
+                      <MiniPreview id={entry.id} locale={locale} />
                     </div>
                     <div className="component-card-body">
                       <div className="component-card-head">
-                        <h3>{entry.name}</h3>
-                        <span className={`component-platform ${entry.platform}`}>{platformLabel(entry.platform)}</span>
+                        <h3>
+                          <span>{locale === 'zh' ? componentNamesZh[entry.id] ?? entry.name : entry.name}</span>
+                          {locale === 'zh' ? <em className="card-title-en">{entry.name}</em> : null}
+                        </h3>
+                        <span className={`component-platform ${entry.platform}`}>{platformLabel(entry.platform, locale)}</span>
                       </div>
                       <p>{locale === 'zh' ? entry.zh : entry.en}</p>
                     </div>

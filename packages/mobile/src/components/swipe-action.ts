@@ -65,6 +65,24 @@ export class MSwipeAction extends MobileElement {
   #startX = 0;
   #startY = 0;
   #width = 0;
+  #suppressClick = false;
+
+  private readonly onClickCapture = (event: MouseEvent): void => {
+    if (!this.#suppressClick) return;
+    this.#suppressClick = false;
+    event.stopPropagation();
+    event.preventDefault();
+  };
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener('click', this.onClickCapture, true);
+  }
+
+  override disconnectedCallback(): void {
+    this.removeEventListener('click', this.onClickCapture, true);
+    super.disconnectedCallback();
+  }
 
   private get max(): number {
     return this.actions.length * 72;
@@ -75,6 +93,7 @@ export class MSwipeAction extends MobileElement {
     this.#startX = event.clientX;
     this.#startY = event.clientY;
     this.#width = this.max;
+    this.#suppressClick = false;
     this.dragging = true;
   }
 
@@ -84,8 +103,11 @@ export class MSwipeAction extends MobileElement {
     const dy = event.clientY - this.#startY;
     if (Math.abs(dy) > Math.abs(dx) && this.offset === 0) return;
     const base = this.opened ? -this.#width : 0;
+    if (Math.abs(dx) > 6) {
+      this.#suppressClick = true;
+      event.preventDefault();
+    }
     this.offset = Math.min(0, Math.max(-this.#width, base + dx));
-    if (Math.abs(dx) > 6) event.preventDefault();
   }
 
   private end() {
@@ -94,6 +116,7 @@ export class MSwipeAction extends MobileElement {
     const threshold = this.#width * 0.3;
     this.opened = this.offset < -threshold;
     this.offset = this.opened ? -this.#width : 0;
+    if (this.#suppressClick) window.setTimeout(() => (this.#suppressClick = false), 350);
   }
 
   private act(item: SwipeActionItem) {

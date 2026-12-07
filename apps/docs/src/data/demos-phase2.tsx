@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { DemoProps } from './demos';
+import { showToast } from '../lib/feedback';
 
 const c = (locale: string, zh: string, en: string): string => (locale === 'zh' ? zh : en);
 
-type DetailHandler = (detail: Record<string, unknown>) => void;
+type DetailHandler = (detail: Record<string, unknown>, event: Event) => void;
 
 function useDetails<T extends HTMLElement>(handlers: Record<string, DetailHandler>) {
   const ref = useRef<T>(null);
@@ -15,7 +16,7 @@ function useDetails<T extends HTMLElement>(handlers: Record<string, DetailHandle
     const element = ref.current;
     if (!element) return;
     const listeners = Object.entries(saved.current).map(([name, handler]) => {
-      const listener = (event: Event) => handler((event as CustomEvent).detail as Record<string, unknown>);
+      const listener = (event: Event) => handler((event as CustomEvent).detail as Record<string, unknown>, event);
       element.addEventListener(name, listener);
       return [name, listener] as const;
     });
@@ -49,45 +50,45 @@ const demoImage = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5cff"/><stop offset="1" stop-color="#22c3a6"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="150" cy="120" r="86" fill="#ffffff" opacity=".16"/><circle cx="520" cy="300" r="120" fill="#ffffff" opacity=".12"/><path d="M0 300 160 210 320 250 480 160 640 210V360H0Z" fill="#ffffff" opacity=".18"/><text x="36" y="62" fill="#fff" font-family="Inter, sans-serif" font-size="26" font-weight="600">Workspace analytics</text><text x="36" y="92" fill="#fff" opacity=".8" font-family="Inter, sans-serif" font-size="14">Last 30 days · live preview</text></svg>',
 )}`;
 
-const cityOptions = [
-  { value: 'berlin', label: 'Berlin', description: 'Germany' },
-  { value: 'bergen', label: 'Bergen', description: 'Norway' },
-  { value: 'boston', label: 'Boston', description: 'United States' },
-  { value: 'bristol', label: 'Bristol', description: 'United Kingdom' },
+const cityOptionsFor = (locale: string) => [
+  { value: 'berlin', label: c(locale, '柏林', 'Berlin'), description: c(locale, '德国', 'Germany') },
+  { value: 'bergen', label: c(locale, '卑尔根', 'Bergen'), description: c(locale, '挪威', 'Norway') },
+  { value: 'boston', label: c(locale, '波士顿', 'Boston'), description: c(locale, '美国', 'United States') },
+  { value: 'bristol', label: c(locale, '布里斯托', 'Bristol'), description: c(locale, '英国', 'United Kingdom') },
 ];
 
-const regionOptions = [
+const regionOptionsFor = (locale: string) => [
   {
     value: 'eu',
-    label: 'Europe',
+    label: c(locale, '欧洲', 'Europe'),
     children: [
-      { value: 'de', label: 'Germany', children: [{ value: 'ber', label: 'Berlin' }] },
-      { value: 'no', label: 'Norway', children: [{ value: 'bgo', label: 'Bergen' }] },
+      { value: 'de', label: c(locale, '德国', 'Germany'), children: [{ value: 'ber', label: c(locale, '柏林', 'Berlin') }] },
+      { value: 'no', label: c(locale, '挪威', 'Norway'), children: [{ value: 'bgo', label: c(locale, '卑尔根', 'Bergen') }] },
     ],
   },
   {
     value: 'us',
-    label: 'North America',
-    children: [{ value: 'us-east', label: 'US East', children: [{ value: 'nyc', label: 'New York' }] }],
+    label: c(locale, '北美', 'North America'),
+    children: [{ value: 'us-east', label: c(locale, '美国东部', 'US East'), children: [{ value: 'nyc', label: c(locale, '纽约', 'New York') }] }],
   },
 ];
 
-const workspaceOptions = [
+const workspaceOptionsFor = (locale: string) => [
   {
     id: 'acme',
-    label: 'Acme Inc.',
+    label: c(locale, 'Acme 公司', 'Acme Inc.'),
     children: [
-      { id: 'design', label: 'Design' },
-      { id: 'engineering', label: 'Engineering', children: [{ id: 'platform', label: 'Platform' }] },
+      { id: 'design', label: c(locale, '设计', 'Design') },
+      { id: 'engineering', label: c(locale, '工程', 'Engineering'), children: [{ id: 'platform', label: c(locale, '平台', 'Platform') }] },
     ],
   },
-  { id: 'personal', label: 'Personal', children: [{ id: 'side-project', label: 'Side project' }] },
+  { id: 'personal', label: c(locale, '个人空间', 'Personal'), children: [{ id: 'side-project', label: c(locale, '副业项目', 'Side project') }] },
 ];
 
-const mentionOptions = [
-  { id: 'lin', label: 'Lin Chen', description: 'Design lead' },
-  { id: 'maya', label: 'Maya Ortiz', description: 'Product' },
-  { id: 'kenji', label: 'Kenji Sato', description: 'Engineering' },
+const mentionOptionsFor = (locale: string) => [
+  { id: 'lin', label: 'Lin Chen', description: c(locale, '设计负责人', 'Design lead') },
+  { id: 'maya', label: 'Maya Ortiz', description: c(locale, '产品', 'Product') },
+  { id: 'kenji', label: 'Kenji Sato', description: c(locale, '工程', 'Engineering') },
 ];
 
 const people = [
@@ -115,7 +116,7 @@ const DesktopAutoCompleteDemo: ComponentType<DemoProps> = ({ locale }) => {
         label={c(locale, '城市', 'City')}
         placeholder={c(locale, '输入城市名…', 'Start typing a city…')}
         hint={c(locale, '输入 Ber 试试柏林、卑尔根或波士顿。', 'Type “B” to try Berlin, Bergen or Boston.')}
-        options={cityOptions}
+        options={cityOptionsFor(locale)}
         value={value}
       ></d-autocomplete>
       <p className="demo-note">{c(locale, `当前值：${value}`, `Current value: ${value}`)}</p>
@@ -160,7 +161,7 @@ const DesktopCascaderDemo: ComponentType<DemoProps> = ({ locale }) => {
       <d-cascader
         ref={ref}
         label={c(locale, '办公地点', 'Office region')}
-        options={regionOptions}
+        options={regionOptionsFor(locale)}
         value={value}
       ></d-cascader>
       <p className="demo-note">
@@ -178,7 +179,7 @@ const DesktopTreeSelectDemo: ComponentType<DemoProps> = ({ locale }) => {
       <d-tree-select
         ref={ref}
         label={c(locale, '归属工作区', 'Workspace')}
-        options={workspaceOptions}
+        options={workspaceOptionsFor(locale)}
         value={value}
       ></d-tree-select>
       <p className="demo-note">{c(locale, `选中节点：${value}`, `Selected node: ${value}`)}</p>
@@ -209,7 +210,7 @@ const DesktopMentionsDemo: ComponentType<DemoProps> = ({ locale }) => {
         ref={ref}
         label={c(locale, '评论', 'Comment')}
         placeholder={c(locale, '输入 @ 提及成员…', 'Type @ to mention someone…')}
-        options={mentionOptions}
+        options={mentionOptionsFor(locale)}
         value={value}
       ></d-mentions>
       <p className="demo-note">
@@ -231,21 +232,25 @@ const DesktopFormDemo: ComponentType<DemoProps> = ({ locale }) => (
       <d-input value="billing@acme.com" invalid></d-input>
     </d-form-item>
     <d-form-item label=" ">
-      <d-button variant="primary">{c(locale, '保存设置', 'Save settings')}</d-button>
+      <d-button variant="primary" onClick={() => showToast(c(locale, '设置已保存', 'Settings saved'), 'success')}>{c(locale, '保存设置', 'Save settings')}</d-button>
     </d-form-item>
   </d-form>
 );
 
-const initialListItems = [
-  { id: '1', title: 'Design tokens v5.1', description: 'Maya updated 42 tokens', meta: '2h ago', avatar: 'Maya Ortiz', actions: [{ id: 'open', label: 'Open' }] },
-  { id: '2', title: 'Analytics edge rollout', description: 'Kenji shipped to 3 regions', meta: '4h ago', avatar: 'Kenji Sato', actions: [{ id: 'open', label: 'Open' }, { id: 'mute', label: 'Mute' }] },
-  { id: '3', title: 'Billing portal review', description: 'Ana requested changes', meta: '1d ago', avatar: 'Ana Silva', actions: [{ id: 'open', label: 'Open' }] },
+const initialListItemsFor = (locale: string) => [
+  { id: '1', title: c(locale, '设计令牌 v5.1', 'Design tokens v5.1'), description: c(locale, 'Maya 更新了 42 个令牌', 'Maya updated 42 tokens'), meta: c(locale, '2 小时前', '2h ago'), avatar: 'Maya Ortiz', actions: [{ id: 'open', label: c(locale, '打开', 'Open') }] },
+  { id: '2', title: c(locale, '分析边缘推广', 'Analytics edge rollout'), description: c(locale, 'Kenji 已发布到 3 个区域', 'Kenji shipped to 3 regions'), meta: c(locale, '4 小时前', '4h ago'), avatar: 'Kenji Sato', actions: [{ id: 'open', label: c(locale, '打开', 'Open') }, { id: 'mute', label: c(locale, '静音', 'Mute') }] },
+  { id: '3', title: c(locale, '账单门户评审', 'Billing portal review'), description: c(locale, 'Ana 请求修改', 'Ana requested changes'), meta: c(locale, '1 天前', '1d ago'), avatar: 'Ana Silva', actions: [{ id: 'open', label: c(locale, '打开', 'Open') }] },
 ];
 
 const DesktopListDemo: ComponentType<DemoProps> = ({ locale }) => {
-  const [items, setItems] = useState(initialListItems);
+  const [items, setItems] = useState(() => initialListItemsFor(locale));
   const [loadingMore, setLoadingMore] = useState(false);
   const ref = useDetails<HTMLElement>({
+    'd-action': (detail) => {
+      const action = detail.action as { id?: string; label?: string } | undefined;
+      showToast(c(locale, `已执行：${action?.label ?? ''}`, `Ran: ${action?.label ?? ''}`), action?.id === 'mute' ? 'danger' : 'neutral');
+    },
     'd-load-more': () => {
       if (loadingMore) return;
       setLoadingMore(true);
@@ -339,14 +344,20 @@ const DesktopWatermarkDemo: ComponentType<DemoProps> = ({ locale }) => (
 
 const DesktopCalendarDemo: ComponentType<DemoProps> = ({ locale }) => {
   const [value, setValue] = useState('2026-03-14');
+  const [view, setView] = useState<'month' | 'week'>('month');
   const ref = useDetails<HTMLElement>({
     'd-change': (detail) => setValue(String(detail.date ?? detail.value ?? value)),
+    'd-view': (detail) => setView(detail.view === 'week' ? 'week' : 'month'),
   });
   return (
     <Wide>
       <d-calendar
         ref={ref}
         value={value}
+        view={view}
+        month-label={c(locale, '月', 'Month')}
+        week-label={c(locale, '周', 'Week')}
+        today-label={c(locale, '今天', 'Today')}
         locale={locale === 'zh' ? 'zh-CN' : 'en-US'}
         events={[
           { id: 'e1', date: '2026-03-10', title: c(locale, '设计评审', 'Design review'), tone: 'accent' },
@@ -430,16 +441,16 @@ const DesktopBackTopDemo: ComponentType<DemoProps> = ({ locale }) => (
           </p>
         ))}
       </div>
-      <d-back-top target="#demo-backtop-scroll" threshold={0} contained right={12} bottom={12}></d-back-top>
+      <d-back-top target="#demo-backtop-scroll" threshold={0} contained right={12} bottom={12} label={c(locale, '回到顶部', 'Back to top')}></d-back-top>
     </div>
   </Wide>
 );
 
 const DesktopFloatButtonDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Row>
-    <d-float-button icon="plus" description={c(locale, '新建项目', 'Create project')} tone="primary" badge={2}></d-float-button>
-    <d-float-button icon="message" description={c(locale, '联系支持', 'Contact support')} shape="square"></d-float-button>
-    <d-float-button icon="help" description={c(locale, '帮助中心', 'Help center')}></d-float-button>
+    <d-float-button icon="plus" description={c(locale, '新建项目', 'Create project')} tone="primary" badge={2} onClick={() => showToast(c(locale, '已创建新项目', 'New project created'), 'success')}></d-float-button>
+    <d-float-button icon="message" description={c(locale, '联系支持', 'Contact support')} shape="square" onClick={() => showToast(c(locale, '已打开支持会话', 'Support chat opened'))}></d-float-button>
+    <d-float-button icon="help" description={c(locale, '帮助中心', 'Help center')} onClick={() => showToast(c(locale, '已打开帮助中心', 'Help center opened'))}></d-float-button>
   </Row>
 );
 
@@ -509,8 +520,8 @@ const DesktopNotificationDemo: ComponentType<DemoProps> = ({ locale }) => {
 const DesktopResultDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Wide>
     <d-result status="success" title={c(locale, '付款完成', 'Payment complete')} description={c(locale, '收据已发送到 lin@acme.com。', 'A receipt was sent to lin@acme.com.')}>
-      <d-button slot="extra" variant="primary">{c(locale, '查看收据', 'View receipt')}</d-button>
-      <d-button slot="extra" variant="secondary">{c(locale, '返回项目', 'Back to projects')}</d-button>
+      <d-button variant="primary" onClick={() => showToast(c(locale, '已打开收据', 'Receipt opened'))}>{c(locale, '查看收据', 'View receipt')}</d-button>
+      <d-button variant="secondary" onClick={() => showToast(c(locale, '已返回项目列表', 'Back to projects'))}>{c(locale, '返回项目', 'Back to projects')}</d-button>
     </d-result>
   </Wide>
 );
@@ -553,6 +564,10 @@ const DesktopTourDemo: ComponentType<DemoProps> = ({ locale }) => {
       <d-tour
         ref={ref}
         open={open}
+        skip-label={c(locale, '跳过', 'Skip')}
+        back-label={c(locale, '上一步', 'Back')}
+        next-label={c(locale, '下一步', 'Next')}
+        done-label={c(locale, '完成', 'Done')}
         steps={[
           { target: '#tour-create', title: c(locale, '从这里开始', 'Start here'), description: c(locale, '创建第一个项目，模板会自动应用设计令牌。', 'Create your first project and the template applies design tokens.') },
           { target: '#tour-invite', title: c(locale, '一起协作', 'Bring the team'), description: c(locale, '邀请成员后可以分配角色与权限。', 'Invite teammates, then assign roles and permissions.') },
@@ -565,9 +580,9 @@ const DesktopTourDemo: ComponentType<DemoProps> = ({ locale }) => {
 const DesktopSpaceDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Stack>
     <d-space size="lg">
-      <d-button size="sm" variant="primary">{c(locale, '保存', 'Save')}</d-button>
-      <d-button size="sm" variant="secondary">{c(locale, '取消', 'Cancel')}</d-button>
-      <d-button size="sm" variant="tertiary">{c(locale, '预览', 'Preview')}</d-button>
+      <d-button size="sm" variant="primary" onClick={() => showToast(c(locale, '已保存', 'Saved'), 'success')}>{c(locale, '保存', 'Save')}</d-button>
+      <d-button size="sm" variant="secondary" onClick={() => showToast(c(locale, '已取消', 'Cancelled'))}>{c(locale, '取消', 'Cancel')}</d-button>
+      <d-button size="sm" variant="tertiary" onClick={() => showToast(c(locale, '已打开预览', 'Preview opened'))}>{c(locale, '预览', 'Preview')}</d-button>
     </d-space>
     <d-space size="sm" direction="vertical">
       <span className="demo-note">{c(locale, '纵向间距 sm（8px）', 'Vertical gap sm (8px)')}</span>
@@ -584,7 +599,7 @@ const DesktopFlexDemo: ComponentType<DemoProps> = ({ locale }) => (
           <strong style={{ fontSize: 13 }}>{c(locale, '团队成员', 'Team members')}</strong>
           <p className="demo-note">{c(locale, '12 人 · 3 个待处理邀请', '12 people · 3 pending invites')}</p>
         </div>
-        <d-button size="sm" variant="primary">{c(locale, '邀请', 'Invite')}</d-button>
+        <d-button size="sm" variant="primary" onClick={() => showToast(c(locale, '邀请链接已复制', 'Invite link copied'), 'success')}>{c(locale, '邀请', 'Invite')}</d-button>
       </d-flex>
       <d-divider dashed></d-divider>
       <d-flex gap="sm" wrap>
@@ -630,12 +645,12 @@ const DesktopDividerDemo: ComponentType<DemoProps> = ({ locale }) => (
   </Stack>
 );
 
-const transferItems = [
-  { key: 'read', label: 'Read projects', description: 'View all project data' },
-  { key: 'write', label: 'Write projects', description: 'Create and edit projects' },
-  { key: 'deploy', label: 'Deploy', description: 'Publish to production' },
-  { key: 'billing', label: 'Manage billing', description: 'Update plan and invoices' },
-  { key: 'audit', label: 'View audit log', description: 'Read security events' },
+const transferItemsFor = (locale: string) => [
+  { key: 'read', label: c(locale, '读取项目', 'Read projects'), description: c(locale, '查看所有项目数据', 'View all project data') },
+  { key: 'write', label: c(locale, '写入项目', 'Write projects'), description: c(locale, '创建和编辑项目', 'Create and edit projects') },
+  { key: 'deploy', label: c(locale, '部署', 'Deploy'), description: c(locale, '发布到生产环境', 'Publish to production') },
+  { key: 'billing', label: c(locale, '管理账单', 'Manage billing'), description: c(locale, '更新套餐与发票', 'Update plan and invoices') },
+  { key: 'audit', label: c(locale, '查看审计日志', 'View audit log'), description: c(locale, '读取安全事件', 'Read security events') },
 ];
 
 const DesktopTransferDemo: ComponentType<DemoProps> = ({ locale }) => {
@@ -645,10 +660,12 @@ const DesktopTransferDemo: ComponentType<DemoProps> = ({ locale }) => {
     <Wide>
       <d-transfer
         ref={ref}
-        items={transferItems}
+        items={transferItemsFor(locale)}
         value={value}
         left-title={c(locale, '可用权限', 'Available')}
         right-title={c(locale, '已授予', 'Granted')}
+        search-placeholder={c(locale, '搜索权限', 'Search permissions')}
+        empty-text={c(locale, '没有匹配项', 'No items')}
       ></d-transfer>
       <p className="demo-note">{c(locale, `已选 ${value.length} 项`, `${value.length} permissions granted`)}</p>
     </Wide>
@@ -672,47 +689,81 @@ const DesktopSplitterDemo: ComponentType<DemoProps> = ({ locale }) => (
   </Wide>
 );
 
-const commentItems = [
+const commentItemsFor = (locale: string) => [
   {
     id: 'c1',
     author: 'Maya Ortiz',
-    time: '2h ago',
-    content: 'The new focus ring reads clearly on both themes. Ship it.',
+    time: c(locale, '2 小时前', '2h ago'),
+    content: c(locale, '新的焦点环在明暗两套主题下都清晰可辨，可以发布。', 'The new focus ring reads clearly on both themes. Ship it.'),
     likes: 4,
-    replies: [{ id: 'c2', author: 'Lin Chen', time: '1h ago', content: 'Agreed — the 2px outline plus soft ring is exactly right.', likes: 2 }],
+    replies: [{ id: 'c2', author: 'Lin Chen', time: c(locale, '1 小时前', '1h ago'), content: c(locale, '同意 —— 2px 描边加柔和光晕正合适。', 'Agreed — the 2px outline plus soft ring is exactly right.'), likes: 2 }],
   },
   {
     id: 'c3',
     author: 'Kenji Sato',
-    time: '40m ago',
-    content: 'One request: keep the press rebound under 120ms so it stays snappy.',
+    time: c(locale, '40 分钟前', '40m ago'),
+    content: c(locale, '一个要求：把按压回弹控制在 120ms 以内，保持利落。', 'One request: keep the press rebound under 120ms so it stays snappy.'),
     likes: 1,
   },
 ];
 
-const DesktopCommentDemo: ComponentType<DemoProps> = () => (
-  <Wide>
-    <d-comment comments={commentItems}></d-comment>
-  </Wide>
-);
+const DesktopCommentDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [comments, setComments] = useState(() => commentItemsFor(locale));
+  const ref = useDetails<HTMLElement>({
+    'd-like': (detail) => {
+      const id = String(detail.id ?? '');
+      setComments((list) =>
+        list.map((item) =>
+          item.id === id
+            ? { ...item, likes: (item.likes ?? 0) + 1 }
+            : { ...item, replies: item.replies?.map((reply) => (reply.id === id ? { ...reply, likes: (reply.likes ?? 0) + 1 } : reply)) },
+        ),
+      );
+    },
+    'd-reply': (detail) => showToast(c(locale, `回复 ${String(detail.author ?? '')}`, `Replying to ${String(detail.author ?? '')}`)),
+  });
+  return (
+    <Wide>
+      <d-comment
+        ref={ref}
+        comments={comments}
+        reply-label={c(locale, '回复', 'Reply')}
+        like-label={c(locale, '点赞', 'Like')}
+      ></d-comment>
+    </Wide>
+  );
+};
 
-const DesktopTagDemo: ComponentType<DemoProps> = ({ locale }) => (
-  <Stack>
-    <Row>
-      <d-tag tone="primary">{c(locale, '设计', 'Design')}</d-tag>
-      <d-tag tone="success" dot>{c(locale, '已上线', 'Live')}</d-tag>
-      <d-tag tone="warning">{c(locale, '审核中', 'In review')}</d-tag>
-      <d-tag tone="danger">{c(locale, '已阻塞', 'Blocked')}</d-tag>
-      <d-tag tone="info">{c(locale, '新', 'New')}</d-tag>
-    </Row>
-    <Row>
-      <d-tag closable>{c(locale, '可关闭', 'Removable')}</d-tag>
-      <d-tag closable tone="primary" round>{c(locale, '圆角', 'Rounded')}</d-tag>
-      <d-tag tone="success" bordered>{c(locale, '描边', 'Bordered')}</d-tag>
-      <d-tag disabled>{c(locale, '禁用', 'Disabled')}</d-tag>
-    </Row>
-  </Stack>
-);
+const DesktopTagDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [tags, setTags] = useState([
+    { id: 'tag-1', label: c(locale, '可关闭', 'Removable'), tone: 'default', round: false },
+    { id: 'tag-2', label: c(locale, '圆角', 'Rounded'), tone: 'primary', round: true },
+  ]);
+  const ref = useDetails<HTMLElement>({
+    'd-close': (detail, event) => {
+      event.preventDefault();
+      setTags((list) => list.filter((tag) => tag.id !== String(detail.id ?? '')));
+    },
+  });
+  return (
+    <Stack>
+      <Row>
+        <d-tag tone="primary">{c(locale, '设计', 'Design')}</d-tag>
+        <d-tag tone="success" dot>{c(locale, '已上线', 'Live')}</d-tag>
+        <d-tag tone="warning">{c(locale, '审核中', 'In review')}</d-tag>
+        <d-tag tone="danger">{c(locale, '已阻塞', 'Blocked')}</d-tag>
+        <d-tag tone="info">{c(locale, '新', 'New')}</d-tag>
+      </Row>
+      <div className="demo-row" ref={ref as React.RefObject<HTMLDivElement>}>
+        {tags.map((tag) => (
+          <d-tag key={tag.id} id={tag.id} tone={tag.tone} round={tag.round} closable>{tag.label}</d-tag>
+        ))}
+        <d-tag tone="success" bordered>{c(locale, '描边', 'Bordered')}</d-tag>
+        <d-tag disabled>{c(locale, '禁用', 'Disabled')}</d-tag>
+      </div>
+    </Stack>
+  );
+};
 
 const DesktopAvatarGroupDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Stack>
@@ -734,7 +785,7 @@ const MobilePickerDemo: ComponentType<DemoProps> = ({ locale }) => {
       <div className="m-stack">
         <button type="button" onClick={() => setOpen(true)} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', minHeight: 48, padding: '0 14px', borderRadius: 12, background: 'var(--ui-color-grouped-surface)', color: 'var(--ui-color-label)' }}>
           <span>{c(locale, '出发城市', 'Departure')}</span>
-          <span style={{ color: 'var(--ui-color-label-3)' }}>{value[0] === 'ber' ? 'Berlin' : value[0] === 'bgo' ? 'Bergen' : 'Boston'}</span>
+          <span style={{ color: 'var(--ui-color-label-3)' }}>{value[0] === 'ber' ? c(locale, '柏林', 'Berlin') : value[0] === 'bgo' ? c(locale, '卑尔根', 'Bergen') : c(locale, '波士顿', 'Boston')}</span>
         </button>
         <p className="demo-note">{c(locale, '轻点选择器，底部滚轮会升起。', 'Tap the row to raise the bottom picker.')}</p>
         <m-picker
@@ -743,7 +794,7 @@ const MobilePickerDemo: ComponentType<DemoProps> = ({ locale }) => {
           title={c(locale, '选择城市', 'Choose a city')}
           confirm-text={c(locale, '完成', 'Done')}
           cancel-text={c(locale, '取消', 'Cancel')}
-          columns={[{ label: c(locale, '城市', 'City'), options: [{ label: 'Berlin', value: 'ber' }, { label: 'Bergen', value: 'bgo' }, { label: 'Boston', value: 'bos' }] }]}
+          columns={[{ label: c(locale, '城市', 'City'), options: [{ label: c(locale, '柏林', 'Berlin'), value: 'ber' }, { label: c(locale, '卑尔根', 'Bergen'), value: 'bgo' }, { label: c(locale, '波士顿', 'Boston'), value: 'bos' }] }]}
           value={value}
         ></m-picker>
       </div>
@@ -768,7 +819,12 @@ const MobilePullRefreshDemo: ComponentType<DemoProps> = ({ locale }) => {
   }, []);
   return (
     <MobilePage>
-      <m-pull-refresh ref={ref as React.RefObject<HTMLElement>} style={{ height: 420, overflow: 'hidden' }}>
+      <m-pull-refresh
+        ref={ref as React.RefObject<HTMLElement>}
+        style={{ height: 420, overflow: 'hidden' }}
+        pull-text={c(locale, '下拉刷新', 'Pull to refresh')}
+        release-text={c(locale, '松开刷新', 'Release to refresh')}
+      >
         <div className="m-stack">
           {Array.from({ length: count + 3 }).map((_, index) => (
             <m-list-cell key={index} title={c(locale, `消息 ${index + 1}`, `Message ${index + 1}`)} subtitle={c(locale, '下拉可刷新列表', 'Pull down to refresh')} chevron></m-list-cell>
@@ -779,29 +835,41 @@ const MobilePullRefreshDemo: ComponentType<DemoProps> = ({ locale }) => {
   );
 };
 
-const MobileNoticeBarDemo: ComponentType<DemoProps> = ({ locale }) => (
-  <MobilePage>
-    <div className="m-stack">
-      <m-notice-bar text={c(locale, '今晚 23:00 进行计划维护，预计 15 分钟。', 'Scheduled maintenance tonight at 23:00, about 15 minutes.')} tone="warning" action-text={c(locale, '详情', 'Details')} closable></m-notice-bar>
-      <m-notice-bar text={c(locale, '同步完成，所有设备已更新。', 'Sync complete. All devices are up to date.')} tone="success"></m-notice-bar>
-      <m-notice-bar text={c(locale, '这是一条较长的公告，开启滚动后会持续横向移动以展示完整内容。', 'This is a longer announcement that scrolls horizontally to reveal the full message.')} marquee></m-notice-bar>
-    </div>
-  </MobilePage>
-);
+const MobileNoticeBarDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const ref = useDetails<HTMLElement>({
+    'd-click': () => showToast(c(locale, '已打开维护公告详情', 'Maintenance details opened')),
+  });
+  return (
+    <MobilePage>
+      <div className="m-stack" ref={ref as React.RefObject<HTMLDivElement>}>
+        <m-notice-bar text={c(locale, '今晚 23:00 进行计划维护，预计 15 分钟。', 'Scheduled maintenance tonight at 23:00, about 15 minutes.')} tone="warning" action-text={c(locale, '详情', 'Details')} closable></m-notice-bar>
+        <m-notice-bar text={c(locale, '同步完成，所有设备已更新。', 'Sync complete. All devices are up to date.')} tone="success"></m-notice-bar>
+        <m-notice-bar text={c(locale, '这是一条较长的公告，开启滚动后会持续横向移动以展示完整内容。', 'This is a longer announcement that scrolls horizontally to reveal the full message.')} marquee></m-notice-bar>
+      </div>
+    </MobilePage>
+  );
+};
 
-const indexGroups = [
-  { letter: 'A', items: [{ label: 'Ana Silva', description: 'Product designer' }, { label: 'Ava Chen', description: 'Engineering' }] },
-  { letter: 'B', items: [{ label: 'Ben Park', description: 'Platform' }, { label: 'Bella Rossi', description: 'Marketing' }] },
-  { letter: 'C', items: [{ label: 'Carlos Mendes', description: 'Support' }] },
-  { letter: 'L', items: [{ label: 'Lin Chen', description: 'Design lead' }, { label: 'Leo Fischer', description: 'Engineering' }] },
-  { letter: 'M', items: [{ label: 'Maya Ortiz', description: 'Product' }, { label: 'Mina Kaur', description: 'Research' }] },
+const indexGroupsFor = (locale: string) => [
+  { letter: 'A', items: [{ label: 'Ana Silva', description: c(locale, '产品设计师', 'Product designer') }, { label: 'Ava Chen', description: c(locale, '工程', 'Engineering') }] },
+  { letter: 'B', items: [{ label: 'Ben Park', description: c(locale, '平台', 'Platform') }, { label: 'Bella Rossi', description: c(locale, '市场', 'Marketing') }] },
+  { letter: 'C', items: [{ label: 'Carlos Mendes', description: c(locale, '支持', 'Support') }] },
+  { letter: 'L', items: [{ label: 'Lin Chen', description: c(locale, '设计负责人', 'Design lead') }, { label: 'Leo Fischer', description: c(locale, '工程', 'Engineering') }] },
+  { letter: 'M', items: [{ label: 'Maya Ortiz', description: c(locale, '产品', 'Product') }, { label: 'Mina Kaur', description: c(locale, '研究', 'Research') }] },
 ];
 
-const MobileIndexBarDemo: ComponentType<DemoProps> = () => (
-  <MobilePage>
-    <m-index-bar groups={indexGroups}></m-index-bar>
-  </MobilePage>
-);
+const MobileIndexBarDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [active, setActive] = useState('A');
+  const ref = useDetails<HTMLElement>({
+    'd-select': (detail) => setActive(String(detail.letter ?? 'A')),
+  });
+  return (
+    <MobilePage>
+      <m-index-bar ref={ref} groups={indexGroupsFor(locale)}></m-index-bar>
+      <p className="demo-note">{c(locale, `当前分组：${active}`, `Active group: ${active}`)}</p>
+    </MobilePage>
+  );
+};
 
 const MobileStepperDemo: ComponentType<DemoProps> = ({ locale }) => {
   const [tickets, setTickets] = useState(2);
@@ -830,22 +898,22 @@ const MobileStepperDemo: ComponentType<DemoProps> = ({ locale }) => {
   );
 };
 
-const gridIcons = [
-  { label: 'Files', badge: '3', path: 'M6 3.5h7l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z' },
-  { label: 'Photos', badge: '', path: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 16l5-5 4 4 3-3 4 4' },
-  { label: 'Music', badge: '', path: 'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3' },
-  { label: 'Wallet', badge: '1', path: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M16 14h2' },
-  { label: 'Search', badge: '', path: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' },
-  { label: 'Settings', badge: '', path: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3' },
-  { label: 'Cloud', badge: '', path: 'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 18 18z' },
-  { label: 'More', badge: '', path: 'M5 12h.01M12 12h.01M19 12h.01' },
+const gridIconsFor = (locale: string) => [
+  { label: c(locale, '文件', 'Files'), badge: '3', path: 'M6 3.5h7l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z' },
+  { label: c(locale, '照片', 'Photos'), badge: '', path: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 16l5-5 4 4 3-3 4 4' },
+  { label: c(locale, '音乐', 'Music'), badge: '', path: 'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3' },
+  { label: c(locale, '钱包', 'Wallet'), badge: '1', path: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M16 14h2' },
+  { label: c(locale, '搜索', 'Search'), badge: '', path: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' },
+  { label: c(locale, '设置', 'Settings'), badge: '', path: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3' },
+  { label: c(locale, '云盘', 'Cloud'), badge: '', path: 'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 18 18z' },
+  { label: c(locale, '更多', 'More'), badge: '', path: 'M5 12h.01M12 12h.01M19 12h.01' },
 ];
 
 const MobileGridDemo: ComponentType<DemoProps> = ({ locale }) => (
   <MobilePage>
     <m-grid columns={4} border square>
-      {gridIcons.map((item) => (
-        <m-grid-item key={item.label} label={c(locale, item.label, item.label)} badge={item.badge}>
+      {gridIconsFor(locale).map((item) => (
+        <m-grid-item key={item.label} label={item.label} badge={item.badge} onClick={() => showToast(c(locale, `已打开${item.label}`, `Opening ${item.label}`))}>
           <svg slot="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d={item.path}></path>
           </svg>
@@ -856,27 +924,46 @@ const MobileGridDemo: ComponentType<DemoProps> = ({ locale }) => (
   </MobilePage>
 );
 
-const advancedColumns = [
-  { key: 'name', label: 'Project', width: 200, sortable: true },
-  { key: 'owner', label: 'Owner', width: 130 },
-  { key: 'status', label: 'Status', width: 120, filter: [{ label: 'Live', value: 'Live' }, { label: 'Draft', value: 'Draft' }, { label: 'Review', value: 'Review' }] },
-  { key: 'updated', label: 'Updated', width: 100, align: 'right' as const, mono: true, sortable: true },
+const advancedColumnsFor = (locale: string) => [
+  { key: 'name', label: c(locale, '项目', 'Project'), width: 200, sortable: true },
+  { key: 'owner', label: c(locale, '负责人', 'Owner'), width: 130 },
+  {
+    key: 'status',
+    label: c(locale, '状态', 'Status'),
+    width: 120,
+    filter: [
+      { label: c(locale, '运行中', 'Live'), value: c(locale, '运行中', 'Live') },
+      { label: c(locale, '草稿', 'Draft'), value: c(locale, '草稿', 'Draft') },
+      { label: c(locale, '审核中', 'Review'), value: c(locale, '审核中', 'Review') },
+    ],
+  },
+  { key: 'updated', label: c(locale, '更新时间', 'Updated'), width: 100, align: 'right' as const, mono: true, sortable: true },
 ];
 
-const advancedRows = [
-  { id: 'p1', name: 'Acme Storefront', owner: 'Lin Chen', status: 'Live', updated: 2 },
-  { id: 'p2', name: 'Design tokens', owner: 'Maya Ortiz', status: 'Draft', updated: 14 },
-  { id: 'p3', name: 'Analytics edge', owner: 'Kenji Sato', status: 'Live', updated: 60 },
-  { id: 'p4', name: 'Docs migration', owner: 'Ana Silva', status: 'Review', updated: 180 },
-  { id: 'p5', name: 'Billing portal', owner: 'Lin Chen', status: 'Live', updated: 1440 },
-  { id: 'p6', name: 'Mobile shell', owner: 'Ben Park', status: 'Draft', updated: 2880 },
-  { id: 'p7', name: 'Search index', owner: 'Maya Ortiz', status: 'Live', updated: 4320 },
-  { id: 'p8', name: 'Audit trail', owner: 'Sofia Alvarez', status: 'Review', updated: 5760 },
+const advancedRowsFor = (locale: string) => [
+  { id: 'p1', name: 'Acme Storefront', owner: 'Lin Chen', status: c(locale, '运行中', 'Live'), updated: 2 },
+  { id: 'p2', name: c(locale, '设计令牌', 'Design tokens'), owner: 'Maya Ortiz', status: c(locale, '草稿', 'Draft'), updated: 14 },
+  { id: 'p3', name: c(locale, '分析边缘', 'Analytics edge'), owner: 'Kenji Sato', status: c(locale, '运行中', 'Live'), updated: 60 },
+  { id: 'p4', name: c(locale, '文档迁移', 'Docs migration'), owner: 'Ana Silva', status: c(locale, '审核中', 'Review'), updated: 180 },
+  { id: 'p5', name: c(locale, '账单门户', 'Billing portal'), owner: 'Lin Chen', status: c(locale, '运行中', 'Live'), updated: 1440 },
+  { id: 'p6', name: c(locale, '移动端外壳', 'Mobile shell'), owner: 'Ben Park', status: c(locale, '草稿', 'Draft'), updated: 2880 },
+  { id: 'p7', name: c(locale, '搜索索引', 'Search index'), owner: 'Maya Ortiz', status: c(locale, '运行中', 'Live'), updated: 4320 },
+  { id: 'p8', name: c(locale, '审计日志', 'Audit trail'), owner: 'Sofia Alvarez', status: c(locale, '审核中', 'Review'), updated: 5760 },
 ];
 
 const DesktopTableAdvancedDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Wide>
-    <d-table columns={advancedColumns} rows={advancedRows} selectable paginated page-size={5}></d-table>
+    <d-table
+      columns={advancedColumnsFor(locale)}
+      rows={advancedRowsFor(locale)}
+      selectable
+      paginated
+      page-size={5}
+      clear-label={c(locale, '清除', 'Clear')}
+      count-suffix={c(locale, '项已选', 'selected')}
+      empty-title={c(locale, '没有匹配的项目', 'No results')}
+      empty-hint={c(locale, '试试调整搜索或筛选条件。', 'Try adjusting your search or filters.')}
+    ></d-table>
     <p className="demo-note" style={{ marginTop: 10 }}>
       {c(locale, '点击列头排序，漏斗筛选状态，底部分页与每页条数。', 'Click headers to sort, funnel icons to filter, and the footer to page.')}
     </p>

@@ -191,13 +191,13 @@ function ListScene() {
           ></m-segmented>
         </div>
         <m-list-section header={zh ? '最近更新' : 'Recently updated'}>
-          <m-list-cell title="The Quiet Interface" subtitle={zh ? 'Noah Williams' : 'Noah Williams'} value="2d" chevron interactive icon-tone="violet">
+          <m-list-cell title={zh ? '安静的界面' : 'The Quiet Interface'} subtitle="Noah Williams" value={zh ? '2 天' : '2d'} chevron interactive icon-tone="violet">
             <Icon name="book" />
           </m-list-cell>
-          <m-list-cell title="Systems, Not Screens" subtitle="Maya Ortiz" value="3d" chevron interactive icon-tone="sky">
+          <m-list-cell title={zh ? '系统而非屏幕' : 'Systems, Not Screens'} subtitle="Maya Ortiz" value={zh ? '3 天' : '3d'} chevron interactive icon-tone="sky">
             <Icon name="book" />
           </m-list-cell>
-          <m-list-cell title="Grids and Rhythm" subtitle="Kenji Sato" value="5d" chevron interactive icon-tone="mint">
+          <m-list-cell title={zh ? '网格与节奏' : 'Grids and Rhythm'} subtitle="Kenji Sato" value={zh ? '5 天' : '5d'} chevron interactive icon-tone="mint">
             <Icon name="book" />
           </m-list-cell>
         </m-list-section>
@@ -205,9 +205,9 @@ function ListScene() {
           header={zh ? '已保存' : 'Saved'}
           footer={zh ? '长按列表行可以快速移动或删除。' : 'Touch and hold a row to move or delete it.'}
         >
-          <m-list-cell title="Editing in Context" subtitle="Ana Silva" value="1w" chevron interactive></m-list-cell>
-          <m-list-cell title="A Case for Restraint" subtitle="Lin Chen" value="1w" chevron interactive></m-list-cell>
-          <m-list-cell title="Motion as Meaning" subtitle="Maya Ortiz" value="2w" chevron interactive></m-list-cell>
+          <m-list-cell title={zh ? '情境中的编辑' : 'Editing in Context'} subtitle="Ana Silva" value={zh ? '1 周' : '1w'} chevron interactive></m-list-cell>
+          <m-list-cell title={zh ? '克制的理由' : 'A Case for Restraint'} subtitle="Lin Chen" value={zh ? '1 周' : '1w'} chevron interactive></m-list-cell>
+          <m-list-cell title={zh ? '动效即含义' : 'Motion as Meaning'} subtitle="Maya Ortiz" value={zh ? '2 周' : '2w'} chevron interactive></m-list-cell>
         </m-list-section>
       </div>
       <m-tab-bar

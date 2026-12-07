@@ -3,9 +3,9 @@ import { hrefFor } from '../lib/router';
 import { GithubIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from './icons';
 
 const links = [
-  { path: '/docs', label: 'Docs', test: 'nav-docs' },
-  { path: '/components', label: 'Components', test: 'nav-components' },
-  { path: '/design', label: 'Design', test: 'nav-design' },
+  { path: '/docs', zh: '文档', en: 'Docs', test: 'nav-docs' },
+  { path: '/components', zh: '组件', en: 'Components', test: 'nav-components' },
+  { path: '/design', zh: '设计', en: 'Design', test: 'nav-design' },
 ];
 
 function isActive(path: string, target: string): boolean {
@@ -27,7 +27,7 @@ export function TopNav({
   return (
     <header className="topnav">
       <div className="topnav-inner">
-        <a className="brand" href={hrefFor('/')} aria-label="Acme UI home">
+        <a className="brand" href={hrefFor('/')} aria-label={t('Acme UI 首页', 'Acme UI home')}>
           <span className="brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 2.8 3.4 7.8v8.4L12 21.2l8.6-5V7.8z"></path>
@@ -35,10 +35,10 @@ export function TopNav({
             </svg>
           </span>
           <span className="brand-name">Acme UI</span>
-          <span className="brand-version">v5.0</span>
+          <span className="brand-version">v5.1</span>
         </a>
 
-        <nav className="topnav-links" aria-label="Primary">
+        <nav className="topnav-links" aria-label={t('主导航', 'Primary')}>
           {links.map((link) => (
             <a
               key={link.path}
@@ -46,7 +46,7 @@ export function TopNav({
               className={isActive(path, link.path) ? 'active' : ''}
               data-testid={link.test}
             >
-              {link.label}
+              {locale === 'zh' ? link.zh : link.en}
             </a>
           ))}
         </nav>

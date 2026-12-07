@@ -40,26 +40,27 @@ const features = [
   },
 ];
 
-const wallRows = [
-  { name: 'Acme Storefront', owner: 'Lin Chen', status: 'Live' },
-  { name: 'Design tokens', owner: 'Maya Ortiz', status: 'Draft' },
-  { name: 'Analytics edge', owner: 'Kenji Sato', status: 'Live' },
+const wallRowsFor = (locale: string) => [
+  { name: 'Acme Storefront', owner: 'Lin Chen', status: locale === 'zh' ? '运行中' : 'Live' },
+  { name: locale === 'zh' ? '设计令牌' : 'Design tokens', owner: 'Maya Ortiz', status: locale === 'zh' ? '草稿' : 'Draft' },
+  { name: locale === 'zh' ? '分析边缘' : 'Analytics edge', owner: 'Kenji Sato', status: locale === 'zh' ? '运行中' : 'Live' },
 ];
 
 const wallColumns = [
-  { key: 'name', label: 'Project', width: 200 },
-  { key: 'owner', label: 'Owner', width: 130 },
-  { key: 'status', label: 'Status', width: 90 },
+  { key: 'name', label: '项目', width: 200 },
+  { key: 'owner', label: '负责人', width: 130 },
+  { key: 'status', label: '状态', width: 90 },
 ];
 
 export function HomePage() {
   const { locale, t } = useApp();
+  const c = (zh: string, en: string) => (locale === 'zh' ? zh : en);
 
   return (
     <div className="home">
       <section className="hero" data-testid="home-hero">
         <div className="hero-halo" aria-hidden="true"></div>
-        <span className="hero-eyebrow">Acme UI · v5.0</span>
+        <span className="hero-eyebrow">Acme UI · v5.1</span>
         <h1>{t('两套原生设计语言，一条质量底线。', 'Two native design languages. One quality bar.')}</h1>
         <p className="hero-lead">
           {t(
@@ -110,19 +111,19 @@ export function HomePage() {
                   selected="projects"
                   sections={[
                     {
-                      title: 'Workspace',
+                      title: c('工作区', 'Workspace'),
                       items: [
-                        { id: 'overview', label: 'Overview', icon: 'home' },
-                        { id: 'projects', label: 'Projects', icon: 'grid' },
-                        { id: 'datasets', label: 'Datasets', icon: 'table' },
-                        { id: 'pipelines', label: 'Pipelines', icon: 'layers' },
+                        { id: 'overview', label: c('概览', 'Overview'), icon: 'home' },
+                        { id: 'projects', label: c('项目', 'Projects'), icon: 'grid' },
+                        { id: 'datasets', label: c('数据集', 'Datasets'), icon: 'table' },
+                        { id: 'pipelines', label: c('流水线', 'Pipelines'), icon: 'layers' },
                       ],
                     },
                     {
-                      title: 'Insights',
+                      title: c('洞察', 'Insights'),
                       items: [
-                        { id: 'activity', label: 'Activity', icon: 'chart' },
-                        { id: 'team', label: 'Team', icon: 'users' },
+                        { id: 'activity', label: c('动态', 'Activity'), icon: 'chart' },
+                        { id: 'team', label: c('团队', 'Team'), icon: 'users' },
                       ],
                     },
                   ]}
@@ -133,15 +134,15 @@ export function HomePage() {
                   </svg>
                 </d-sidebar>
                 <div className="wall-app-main">
-                  <d-toolbar title="Projects" subtitle="24 active projects">
-                    <d-search-field slot="search" placeholder="Search projects" shortcut="⌘K"></d-search-field>
+                  <d-toolbar title={c('项目', 'Projects')} subtitle={c('24 个活跃项目', '24 active projects')}>
+                    <d-search-field slot="search" placeholder={c('搜索项目', 'Search projects')} shortcut="⌘K"></d-search-field>
                     <d-button slot="actions" variant="primary" size="sm">
-                      New
+                      {c('新建', 'New')}
                     </d-button>
                     <d-avatar slot="avatar" name="Lin Chen" size={28} status="online"></d-avatar>
                   </d-toolbar>
                   <div className="wall-app-body">
-                    <d-table columns={wallColumns} rows={wallRows}></d-table>
+                    <d-table columns={wallColumns} rows={wallRowsFor(locale)}></d-table>
                   </div>
                 </div>
               </div>
@@ -155,20 +156,20 @@ export function HomePage() {
           <article className="wall-card wall-mobile">
             <div className="wall-preview">
               <div className="wall-phone">
-                <m-nav-bar title="Library"></m-nav-bar>
+                <m-nav-bar title={c('资料库', 'Library')}></m-nav-bar>
                 <div className="wall-phone-body">
-                  <m-list-cell title="Interface Motion" subtitle="Sofia Alvarez" chevron interactive></m-list-cell>
-                  <m-list-cell title="Designing With Tokens" subtitle="Lin Chen" chevron interactive></m-list-cell>
-                  <m-list-cell title="The Quiet Interface" subtitle="Noah Williams" chevron interactive></m-list-cell>
-                  <m-list-cell title="Systems, Not Screens" subtitle="Maya Ortiz" chevron interactive></m-list-cell>
+                  <m-list-cell title={c('界面动效', 'Interface Motion')} subtitle="Sofia Alvarez" chevron interactive></m-list-cell>
+                  <m-list-cell title={c('用令牌做设计', 'Designing With Tokens')} subtitle="Lin Chen" chevron interactive></m-list-cell>
+                  <m-list-cell title={c('安静界面', 'The Quiet Interface')} subtitle="Noah Williams" chevron interactive></m-list-cell>
+                  <m-list-cell title={c('系统而非屏幕', 'Systems, Not Screens')} subtitle="Maya Ortiz" chevron interactive></m-list-cell>
                 </div>
                 <m-tab-bar
                   value="library"
                   items={[
-                    { id: 'home', label: 'Home', icon: 'home' },
-                    { id: 'search', label: 'Search', icon: 'search' },
-                    { id: 'library', label: 'Library', icon: 'library' },
-                    { id: 'profile', label: 'Profile', icon: 'user' },
+                    { id: 'home', label: c('首页', 'Home'), icon: 'home' },
+                    { id: 'search', label: c('搜索', 'Search'), icon: 'search' },
+                    { id: 'library', label: c('资料库', 'Library'), icon: 'library' },
+                    { id: 'profile', label: c('我的', 'Profile'), icon: 'user' },
                   ]}
                 ></m-tab-bar>
               </div>
@@ -183,20 +184,20 @@ export function HomePage() {
             <div className="wall-preview">
               <div className="wall-controls-inner">
                 <div className="demo-row">
-                  <d-button variant="primary" size="sm">Save</d-button>
-                  <d-button variant="secondary" size="sm">Cancel</d-button>
+                  <d-button variant="primary" size="sm">{c('保存', 'Save')}</d-button>
+                  <d-button variant="secondary" size="sm">{c('取消', 'Cancel')}</d-button>
                 </div>
-                <d-input label="Email" value="lin@acme.com" clearable></d-input>
+                <d-input label={c('邮箱', 'Email')} value="lin@acme.com" clearable></d-input>
                 <div className="demo-row">
-                  <d-switch checked label="Alerts"></d-switch>
-                  <d-badge tone="success" dot>Live</d-badge>
+                  <d-switch checked label={c('通知', 'Alerts')}></d-switch>
+                  <d-badge tone="success" dot>{c('运行中', 'Live')}</d-badge>
                 </div>
                 <d-segmented
                   value="week"
                   options={[
-                    { value: 'day', label: 'Day' },
-                    { value: 'week', label: 'Week' },
-                    { value: 'month', label: 'Month' },
+                    { value: 'day', label: c('日', 'Day') },
+                    { value: 'week', label: c('周', 'Week') },
+                    { value: 'month', label: c('月', 'Month') },
                   ]}
                 ></d-segmented>
               </div>
@@ -210,7 +211,7 @@ export function HomePage() {
           <article className="wall-card wall-search">
             <div className="wall-preview">
               <div className="wall-search-inner">
-                <d-search-field placeholder="Search components, commands…" shortcut="⌘K"></d-search-field>
+                <d-search-field placeholder={c('搜索组件、命令…', 'Search components, commands…')} shortcut="⌘K"></d-search-field>
                 <div className="wall-result">
                   <span className="wall-result-icon">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -218,8 +219,8 @@ export function HomePage() {
                     </svg>
                   </span>
                   <span>
-                    <strong>Command palette</strong>
-                    <em>⌘K · Navigate anywhere</em>
+                    <strong>{c('命令面板', 'Command palette')}</strong>
+                    <em>{c('⌘K · 随处导航', '⌘K · Navigate anywhere')}</em>
                   </span>
                   <kbd>↵</kbd>
                 </div>
@@ -231,8 +232,8 @@ export function HomePage() {
                     </svg>
                   </span>
                   <span>
-                    <strong>Search field</strong>
-                    <em>Toolbar entry with shortcut</em>
+                    <strong>{c('搜索框', 'Search field')}</strong>
+                    <em>{c('带快捷键的工具栏入口', 'Toolbar entry with shortcut')}</em>
                   </span>
                 </div>
               </div>

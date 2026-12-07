@@ -117,6 +117,8 @@ export class DComment extends DesktopElement {
   ];
 
   @property({ attribute: false }) comments: CommentItem[] = [];
+  @property({ attribute: 'reply-label' }) replyLabel = 'Reply';
+  @property({ attribute: 'like-label' }) likeLabel = 'Like';
 
   private initials(name: string): string {
     return name
@@ -148,7 +150,7 @@ export class DComment extends DesktopElement {
               @click=${() => this.emit('d-reply', { id: item.id, author: item.author })}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17 4 12l5-5"/><path d="M4 12h9a7 7 0 0 1 7 7v1"/></svg>
-              Reply
+              ${this.replyLabel}
             </button>
             <button
               type="button"
@@ -157,7 +159,7 @@ export class DComment extends DesktopElement {
               @click=${() => this.emit('d-like', { id: item.id, likes: item.likes ?? 0 })}
             >
               <svg viewBox="0 0 24 24" fill=${item.likes ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1Z"/></svg>
-              ${item.likes ? item.likes : 'Like'}
+              ${item.likes ? item.likes : this.likeLabel}
             </button>
           </div>
           ${!nested && item.replies?.length

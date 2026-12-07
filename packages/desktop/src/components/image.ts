@@ -56,7 +56,7 @@ export class DImage extends DesktopElement {
         background: color-mix(in srgb, var(--ui-color-text) 62%, transparent);
         color: var(--ui-color-bg);
         font-size: 10px;
-        opacity: 0;
+        opacity: 0.55;
         transition: opacity var(--ui-duration-fast) var(--ui-ease-standard);
         backdrop-filter: blur(4px);
       }

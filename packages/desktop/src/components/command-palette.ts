@@ -152,6 +152,7 @@ export class DCommandPalette extends DesktopElement {
         flex: 1;
       }
       .label {
+        display: block;
         font-size: 13px;
         font-weight: 500;
         line-height: 18px;
@@ -166,6 +167,7 @@ export class DCommandPalette extends DesktopElement {
         padding: 0 1px;
       }
       .description {
+        display: block;
         font-size: 12px;
         line-height: 16px;
         color: var(--ui-color-text-subtle);
@@ -226,6 +228,8 @@ export class DCommandPalette extends DesktopElement {
   ];
 
   @property({ attribute: false }) items: CommandItem[] = [];
+  @property({ attribute: 'empty-text' }) emptyText = 'No matching commands';
+  @property({ attribute: 'recent-label' }) recentLabel = 'Recent';
   @property({ type: Boolean, reflect: true }) open = false;
   @property() placeholder = 'Search components, commands, and settings';
 
@@ -377,9 +381,9 @@ export class DCommandPalette extends DesktopElement {
           </div>
           <div class="results" id="command-results" role="listbox">
             ${results.length === 0
-              ? html`<div class="empty">No matching commands</div>`
+              ? html`<div class="empty">${this.emptyText}</div>`
               : results.map((item, index) => {
-                  const groupTitle = index < recentCount ? 'Recent' : item.group;
+                  const groupTitle = index < recentCount ? this.recentLabel : item.group;
                   const showGroup = groupTitle && groupTitle !== lastName;
                   lastName = groupTitle;
                   return html`${showGroup ? html`<div class="group-title">${groupTitle}</div>` : nothing}

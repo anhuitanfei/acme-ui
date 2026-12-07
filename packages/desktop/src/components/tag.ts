@@ -136,7 +136,7 @@ export class DTag extends DesktopElement {
   private close(): void {
     if (this.disabled) return;
     const event = new CustomEvent('d-close', {
-      detail: { tone: this.tone },
+      detail: { id: this.id, tone: this.tone },
       bubbles: true,
       composed: true,
       cancelable: true,

@@ -127,7 +127,7 @@ export class MNavBar extends MobileElement {
   ];
 
   @property() title = '';
-  @property() backLabel = '';
+  @property({ attribute: 'back-label' }) backLabel = '';
   @property({ type: Boolean, reflect: true, attribute: 'large-title' }) largeTitle = false;
   @state() private collapsed = false;
   @state() private hasLargeSlot = false;

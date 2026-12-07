@@ -179,6 +179,8 @@ export class DTransfer extends DesktopElement {
   @property({ attribute: false }) value: string[] = [];
   @property({ type: String }) leftTitle = 'Available';
   @property({ type: String }) rightTitle = 'Selected';
+  @property({ attribute: 'search-placeholder' }) searchPlaceholder = 'Search';
+  @property({ attribute: 'empty-text' }) emptyText = 'No items';
   @property({ type: Boolean }) searchable = true;
   @property({ type: Boolean, attribute: 'show-count' }) showCount = true;
   @property({ type: Boolean, reflect: true }) disabled = false;
@@ -246,7 +248,7 @@ export class DTransfer extends DesktopElement {
               <div class="search">
                 <input
                   type="search"
-                  placeholder="Search"
+                  placeholder=${this.searchPlaceholder}
                   .value=${query}
                   ?disabled=${this.disabled}
                   @input=${(event: Event) => {
@@ -259,7 +261,7 @@ export class DTransfer extends DesktopElement {
             `
           : nothing}
         ${visible.length === 0
-          ? html`<div class="empty">No items</div>`
+          ? html`<div class="empty">${this.emptyText}</div>`
           : html`
               <div class="list" role="group" aria-label=${title}>
                 ${visible.map(

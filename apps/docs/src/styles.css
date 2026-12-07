@@ -4011,3 +4011,133 @@ body {
     transition: transform var(--ui-duration-base) var(--ui-ease-standard);
   }
 }
+
+/* ---------------------------------------------------- Chinese-first docs chrome */
+
+.nav-group-title {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.nav-group-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nav-group-zh {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.nav-group-en {
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ui-color-label-2) 62%, transparent);
+}
+
+.docs-nav a {
+  min-height: 32px;
+  padding: 5px 8px 5px 12px;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.nav-item-en {
+  flex: none;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--ui-color-label-2) 70%, transparent);
+}
+
+.component-title-row h1 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.title-en {
+  font-size: 15px;
+  line-height: 1;
+  font-weight: var(--ui-font-weight-medium);
+  letter-spacing: 0;
+  color: var(--ui-color-label-2);
+}
+
+.category-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.category-en {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ui-color-label-2) 66%, transparent);
+}
+
+.component-card-head h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.card-title-en {
+  flex: none;
+  font-style: normal;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: color-mix(in srgb, var(--ui-color-label-2) 70%, transparent);
+}
+
+.pager-link strong em {
+  margin-left: 6px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ui-color-label-2);
+}
+
+.component-grid {
+  gap: 12px;
+}
+
+.mini-preview {
+  height: 146px;
+}
+
+.component-card-body {
+  padding: 11px 14px 13px;
+}
+
+.component-card-body p {
+  line-height: 16px;
+}
+
+.display-note {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-color-border-subtle);
+  background: var(--ui-color-surface-muted);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ui-color-label-2);
+}

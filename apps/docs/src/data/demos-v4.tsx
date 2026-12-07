@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { DemoProps } from './demos';
+import { showToast } from '../lib/feedback';
 
 const c = (locale: string, zh: string, en: string): string => (locale === 'zh' ? zh : en);
 
@@ -37,11 +38,11 @@ function MobilePage({ children }: { children: ReactNode }) {
   return <div className="m-page">{children}</div>;
 }
 
-const stepItems = [
-  { id: 'cart', label: 'Cart', description: '3 items' },
-  { id: 'address', label: 'Address', description: 'Berlin' },
-  { id: 'payment', label: 'Payment', description: 'Card' },
-  { id: 'review', label: 'Review', description: 'Confirm' },
+const stepItemsFor = (locale: string) => [
+  { id: 'cart', label: c(locale, '购物车', 'Cart'), description: c(locale, '3 件商品', '3 items') },
+  { id: 'address', label: c(locale, '地址', 'Address'), description: c(locale, '柏林', 'Berlin') },
+  { id: 'payment', label: c(locale, '支付', 'Payment'), description: c(locale, '银行卡', 'Card') },
+  { id: 'review', label: c(locale, '确认', 'Review'), description: c(locale, '核对订单', 'Confirm') },
 ];
 
 const DesktopStepsDemo: ComponentType<DemoProps> = ({ locale }) => {
@@ -53,11 +54,7 @@ const DesktopStepsDemo: ComponentType<DemoProps> = ({ locale }) => {
     <Stack>
       <d-steps
         ref={ref}
-        items={stepItems.map((item) => ({
-          ...item,
-          label: c(locale, item.label, item.label),
-          description: c(locale, item.description, item.description),
-        }))}
+        items={stepItemsFor(locale)}
         current={current}
         clickable
       ></d-steps>
@@ -65,7 +62,7 @@ const DesktopStepsDemo: ComponentType<DemoProps> = ({ locale }) => {
         <d-button size="sm" variant="secondary" disabled={current === 0} onClick={() => setCurrent((value) => Math.max(0, value - 1))}>
           {c(locale, '上一步', 'Back')}
         </d-button>
-        <d-button size="sm" variant="primary" disabled={current === stepItems.length - 1} onClick={() => setCurrent((value) => Math.min(stepItems.length - 1, value + 1))}>
+        <d-button size="sm" variant="primary" disabled={current === 3} onClick={() => setCurrent((value) => Math.min(3, value + 1))}>
           {c(locale, '下一步', 'Continue')}
         </d-button>
         <span className="demo-note">{c(locale, `第 ${current + 1} 步，共 4 步`, `Step ${current + 1} of 4`)}</span>
@@ -239,7 +236,7 @@ const DesktopSkeletonCardDemo: ComponentType<DemoProps> = () => (
 const DesktopEmptyDemo: ComponentType<DemoProps> = ({ locale }) => (
   <Stack>
     <d-empty title={c(locale, '没有匹配结果', 'No results')} description={c(locale, '试试更宽泛的关键词。', 'Try a broader search term.')} icon="search">
-      <d-button size="sm" variant="secondary">{c(locale, '清除筛选', 'Clear filters')}</d-button>
+      <d-button size="sm" variant="secondary" onClick={() => showToast(c(locale, '已清除筛选条件', 'Filters cleared'))}>{c(locale, '清除筛选', 'Clear filters')}</d-button>
     </d-empty>
   </Stack>
 );
@@ -253,11 +250,11 @@ const DesktopStatisticDemo: ComponentType<DemoProps> = ({ locale }) => (
 );
 
 const DescriptionItems = [
-  { label: 'Owner', value: 'Lin Chen' },
-  { label: 'Region', value: 'eu-west-1' },
-  { label: 'Runtime', value: 'Node 22' },
-  { label: 'Last deploy', value: '2 minutes ago' },
-  { label: 'Commit', value: 'a41f9c2', span: 2 },
+  { label: '负责人', value: 'Lin Chen' },
+  { label: '区域', value: 'eu-west-1' },
+  { label: '运行时', value: 'Node 22' },
+  { label: '上次部署', value: '2 分钟前' },
+  { label: '提交', value: 'a41f9c2', span: 2 },
 ];
 
 const DesktopDescriptionListDemo: ComponentType<DemoProps> = ({ locale }) => (
@@ -274,10 +271,10 @@ const DesktopDescriptionListDemo: ComponentType<DemoProps> = ({ locale }) => (
 );
 
 const TimelineItems = [
-  { id: '1', title: 'Deployed to production', description: 'by Lin Chen', time: '09:42', tone: 'success' },
-  { id: '2', title: 'Review requested', description: '2 files changed', time: '09:18' },
-  { id: '3', title: 'Build failed', description: 'Type error in chart.ts', time: '08:51', tone: 'danger' },
-  { id: '4', title: 'Branch created', description: 'feat/charts', time: '08:30', tone: 'info' },
+  { id: '1', title: '已部署到生产环境', description: '由 Lin Chen 完成', time: '09:42', tone: 'success' },
+  { id: '2', title: '请求评审', description: '2 个文件变更', time: '09:18' },
+  { id: '3', title: '构建失败', description: 'chart.ts 存在类型错误', time: '08:51', tone: 'danger' },
+  { id: '4', title: '创建分支', description: 'feat/charts', time: '08:30', tone: 'info' },
 ];
 
 const DesktopTimelineDemo: ComponentType<DemoProps> = ({ locale }) => (
@@ -313,11 +310,11 @@ const DesktopPopoverDemo: ComponentType<DemoProps> = ({ locale }) => {
   );
 };
 
-const DropdownItems = [
-  { id: 'edit', label: 'Edit project', shortcut: '⌘E' },
-  { id: 'duplicate', label: 'Duplicate', shortcut: '⌘D' },
-  { id: 'archive', label: 'Archive', disabled: true },
-  { id: 'delete', label: 'Delete', danger: true, shortcut: '⌫' },
+const DropdownItemsFor = (locale: string) => [
+  { id: 'edit', label: c(locale, '编辑项目', 'Edit project'), shortcut: '⌘E' },
+  { id: 'duplicate', label: c(locale, '创建副本', 'Duplicate'), shortcut: '⌘D' },
+  { id: 'archive', label: c(locale, '归档', 'Archive'), disabled: true },
+  { id: 'delete', label: c(locale, '删除', 'Delete'), danger: true, shortcut: '⌫' },
 ];
 
 const DesktopDropdownDemo: ComponentType<DemoProps> = ({ locale }) => {
@@ -331,7 +328,7 @@ const DesktopDropdownDemo: ComponentType<DemoProps> = ({ locale }) => {
         <d-dropdown
           ref={ref}
           label={c(locale, '更多操作', 'Actions')}
-          items={DropdownItems.map((item) => ({ ...item, label: c(locale, item.label, item.label) }))}
+          items={DropdownItemsFor(locale)}
         >
           <d-button slot="trigger" variant="secondary" size="sm">
             {c(locale, '更多操作', 'Actions')}
@@ -385,10 +382,10 @@ const DesktopTreeDemo: ComponentType<DemoProps> = ({ locale }) => {
   );
 };
 
-const chartSeries = [
-  { label: 'Active', values: [420, 512, 468, 604, 688, 742, 690] },
-  { label: 'New', values: [180, 220, 198, 256, 290, 312, 284] },
-  { label: 'Returning', values: [260, 288, 274, 332, 356, 374, 348] },
+const chartSeriesFor = (locale: string) => [
+  { label: c(locale, '活跃', 'Active'), values: [420, 512, 468, 604, 688, 742, 690] },
+  { label: c(locale, '新增', 'New'), values: [180, 220, 198, 256, 290, 312, 284] },
+  { label: c(locale, '回访', 'Returning'), values: [260, 288, 274, 332, 356, 374, 348] },
 ];
 
 const ChartDemo = ({ locale, type }: DemoProps & { type: 'line' | 'area' | 'bar' | 'pie' }) => (
@@ -397,7 +394,7 @@ const ChartDemo = ({ locale, type }: DemoProps & { type: 'line' | 'area' | 'bar'
     title={c(locale, '每周活跃用户', 'Weekly active users')}
     subtitle={c(locale, '最近 7 天', 'Last 7 days')}
     categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => c(locale, day, day))}
-    series={type === 'pie' ? [{ label: 'Sessions', values: [34, 26, 18, 12, 10] }] : chartSeries}
+    series={type === 'pie' ? [{ label: c(locale, '会话', 'Sessions'), values: [34, 26, 18, 12, 10] }] : chartSeriesFor(locale)}
   ></d-chart>
 );
 
@@ -410,7 +407,7 @@ const DesktopChartPieDemo: ComponentType<DemoProps> = ({ locale }) => (
     title={c(locale, '流量来源', 'Traffic sources')}
     subtitle={c(locale, '本月', 'This month')}
     categories={[c(locale, '直接访问', 'Direct'), c(locale, '搜索', 'Search'), c(locale, '社交', 'Social'), c(locale, '推荐', 'Referral'), c(locale, '邮件', 'Email'), c(locale, '其他', 'Other')]}
-    series={[{ label: 'Sessions', values: [30, 24, 17, 12, 10, 7] }]}
+    series={[{ label: c(locale, '会话', 'Sessions'), values: [30, 24, 17, 12, 10, 7] }]}
   ></d-chart>
 );
 
@@ -511,7 +508,7 @@ const MobileSkeletonDemo: ComponentType<DemoProps> = () => (
 const MobileEmptyDemo: ComponentType<DemoProps> = ({ locale }) => (
   <MobilePage>
     <m-empty title={c(locale, '还没有收藏', 'No saved items')} description={c(locale, '点按卡片上的书签图标开始收藏。', 'Tap the bookmark on any card to save it.')} icon="inbox">
-      <m-button variant="tinted">{c(locale, '去发现', 'Discover')}</m-button>
+      <m-button variant="tinted" onClick={() => showToast(c(locale, '已打开发现页', 'Discover opened'))}>{c(locale, '去发现', 'Discover')}</m-button>
     </m-empty>
   </MobilePage>
 );

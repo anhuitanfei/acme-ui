@@ -45,7 +45,10 @@ export function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () =>
               aria-expanded={isOpen}
               onClick={() => setCollapsed((current) => ({ ...current, [group.id]: isOpen }))}
             >
-              <span>{locale === 'zh' ? group.zh : group.en}</span>
+              <span className="nav-group-name">
+                <span className="nav-group-zh">{locale === 'zh' ? group.zh : group.en}</span>
+                {locale === 'zh' ? <span className="nav-group-en">{group.en}</span> : null}
+              </span>
               <span className="nav-group-count">{group.items.length}</span>
               <Chevron open={isOpen} />
             </button>
@@ -56,9 +59,11 @@ export function DocsNav({ path, onNavigate }: { path: string; onNavigate?: () =>
                     href={hrefFor(item.path)}
                     className={path === item.path ? 'active' : ''}
                     data-nav={item.path}
+                    aria-label={locale === 'zh' ? `${item.zh} ${item.en}` : item.en}
                     onClick={onNavigate}
                   >
-                    {locale === 'zh' ? item.zh : item.en}
+                    <span className="nav-item-zh">{locale === 'zh' ? item.zh : item.en}</span>
+                    {locale === 'zh' ? <span className="nav-item-en">{item.en}</span> : null}
                   </a>
                 ))
               : null}

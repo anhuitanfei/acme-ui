@@ -5,9 +5,29 @@ import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ResetIcon } from '../comp
 import { PreviewStage } from '../components/PreviewStage';
 import { desktopDemos, mobileDemos } from '../data/demos';
 import { categoryMeta, categoryOf } from '../data/navigation';
+import { componentNamesZh } from '../data/labels';
 import { byId, registry } from '../data/registry';
 import { useApp } from '../lib/app-context';
 import { hrefFor } from '../lib/router';
+
+const displayOnlyNotes: Record<string, { zh: string; en: string }> = {
+  badge: { zh: '展示型：徽标只呈现状态，不接受点击。', en: 'Display only: badges show status and are not clickable.' },
+  avatar: { zh: '展示型：头像用于标识身份，悬停仅显示姓名。', en: 'Display only: avatars identify people; hover only reveals the name.' },
+  'avatar-group': { zh: '展示型：头像组展示成员，悬停显示姓名。', en: 'Display only: avatar groups show members; hover reveals names.' },
+  progress: { zh: '展示型：进度条展示任务进度，不提供交互。', en: 'Display only: progress bars report task progress.' },
+  skeleton: { zh: '展示型：骨架屏是加载占位，不接受交互。', en: 'Display only: skeletons are loading placeholders.' },
+  statistic: { zh: '展示型：统计值只读。', en: 'Display only: statistics are read-only values.' },
+  'description-list': { zh: '展示型：描述列表为只读信息。', en: 'Display only: description lists are read-only.' },
+  timeline: { zh: '展示型：时间线按时间展示事件，不提供交互。', en: 'Display only: timelines present events over time.' },
+  chart: { zh: '展示型：图表用于阅读趋势，悬停可查看数据点。', en: 'Display only: charts are for reading trends; hover shows data points.' },
+  qrcode: { zh: '展示型：二维码由内容生成，无需交互。', en: 'Display only: QR codes are generated from content.' },
+  watermark: { zh: '展示型：水印是视觉叠加层。', en: 'Display only: watermarks are a visual overlay.' },
+  affix: { zh: '展示型：固钉随滚动吸顶，无需点击。', en: 'Display only: affix pins on scroll without a click.' },
+  grid: { zh: '展示型：栅格用于布局。', en: 'Display only: grids are a layout primitive.' },
+  divider: { zh: '展示型：分割线为纯装饰。', en: 'Display only: dividers are decorative.' },
+  spin: { zh: '展示型：加载指示器不接受交互。', en: 'Display only: loading spinners are not interactive.' },
+  'pull-refresh': { zh: '手势型：下拉触发刷新，需在移动端模拟手势。', en: 'Gesture: pull down to refresh; verify with a touch gesture.' },
+};
 
 const toc: TocItem[] = [
   { id: 'preview', zh: '实时预览', en: 'Preview' },
@@ -69,6 +89,15 @@ export function ComponentPage({ id }: { id: string }) {
   const index = registry.findIndex((item) => item.id === entry.id);
   const prev = registry[index - 1];
   const next = registry[index + 1];
+  const zhName = componentNamesZh[entry.id] ?? entry.name;
+  const displayName = locale === 'zh' ? zhName : entry.name;
+  const platformText =
+    entry.platform === 'both'
+      ? t('桌面 + 移动', 'Desktop + Mobile')
+      : entry.platform === 'desktop'
+        ? t('桌面', 'Desktop')
+        : t('移动', 'Mobile');
+  const statusText = entry.status === 'new' ? t('新增', 'New') : t('测试版', 'Beta');
 
   const reset = () => {
     setPlatform(initialPlatform);
@@ -89,19 +118,20 @@ export function ComponentPage({ id }: { id: string }) {
               {locale === 'zh' ? categoryMeta[categoryOf(entry.id)].zh : categoryMeta[categoryOf(entry.id)].en}
             </a>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">{entry.name}</span>
+            <span aria-current="page">{displayName}</span>
           </nav>
           <div className="component-title-row">
-            <h1>{entry.name}</h1>
+            <h1>
+              <span className="title-zh">{displayName}</span>
+              {locale === 'zh' ? <span className="title-en">{entry.name}</span> : null}
+            </h1>
             {entry.status ? (
-              <span className={`status-badge ${entry.status}`}>{entry.status === 'new' ? 'New' : 'Beta'}</span>
+              <span className={`status-badge ${entry.status}`}>{statusText}</span>
             ) : null}
           </div>
           <p className="lead">{locale === 'zh' ? entry.zh : entry.en}</p>
           <div className="component-meta">
-            <span className={`platform-pill ${entry.platform}`}>
-              {entry.platform === 'both' ? 'Desktop + Mobile' : entry.platform === 'desktop' ? 'Desktop' : 'Mobile'}
-            </span>
+            <span className={`platform-pill ${entry.platform}`}>{platformText}</span>
             <code>{entry.tag}</code>
           </div>
         </header>
@@ -121,7 +151,7 @@ export function ComponentPage({ id }: { id: string }) {
                   <rect x="3" y="4.5" width="18" height="12" rx="2"></rect>
                   <path d="M9 20h6M12 16.5V20"></path>
                 </svg>
-                <span>Desktop</span>
+                <span>{t('桌面', 'Desktop')}</span>
                 <em>1440</em>
               </button>
               <button
@@ -136,7 +166,7 @@ export function ComponentPage({ id }: { id: string }) {
                   <rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect>
                   <path d="M11 18.5h2"></path>
                 </svg>
-                <span>Mobile</span>
+                <span>{t('移动', 'Mobile')}</span>
                 <em>390</em>
               </button>
             </div>
@@ -210,6 +240,11 @@ export function ComponentPage({ id }: { id: string }) {
               {t('这个平台还没有预览。', 'No preview for this platform yet.')}
             </div>
           )}
+          {displayOnlyNotes[entry.id] ? (
+            <p className="demo-note display-note" data-testid="display-only-note">
+              {locale === 'zh' ? displayOnlyNotes[entry.id].zh : displayOnlyNotes[entry.id].en}
+            </p>
+          ) : null}
 
           {variants.length > 1 ? (
             <div className="variant-tabs" role="tablist" aria-label={t('变体', 'Variants')} data-testid="variant-tabs">
@@ -254,19 +289,19 @@ export function ComponentPage({ id }: { id: string }) {
             <table className="props-table">
               <thead>
                 <tr>
-                  <th>{t('名称', 'Name')}</th>
-                  <th>{t('类型', 'Type')}</th>
-                  <th>{t('默认', 'Default')}</th>
+                  <th>{t('属性', 'Name')}</th>
                   <th>{t('说明', 'Description')}</th>
+                  <th>{t('类型', 'Type')}</th>
+                  <th>{t('默认值', 'Default')}</th>
                 </tr>
               </thead>
               <tbody>
                 {entry.props.map((prop) => (
                   <tr key={`${prop.name}-${prop.type}`}>
-                    <td data-label={t('名称', 'Name')}><code>{prop.name}</code></td>
-                    <td data-label={t('类型', 'Type')}><code className="type-code">{prop.type}</code></td>
-                    <td data-label={t('默认', 'Default')}><code>{prop.def}</code></td>
+                    <td data-label={t('属性', 'Name')}><code>{prop.name}</code></td>
                     <td data-label={t('说明', 'Description')}>{locale === 'zh' ? prop.zh : prop.en}</td>
+                    <td data-label={t('类型', 'Type')}><code className="type-code">{prop.type}</code></td>
+                    <td data-label={t('默认值', 'Default')}><code>{prop.def}</code></td>
                   </tr>
                 ))}
               </tbody>
@@ -296,7 +331,10 @@ export function ComponentPage({ id }: { id: string }) {
           {prev ? (
             <a className="pager-link prev" href={hrefFor(`/components/${prev.id}`)}>
               <span><ChevronLeftIcon /> {t('上一个', 'Previous')}</span>
-              <strong>{prev.name}</strong>
+              <strong>
+                {locale === 'zh' ? componentNamesZh[prev.id] ?? prev.name : prev.name}
+                {locale === 'zh' ? <em>{prev.name}</em> : null}
+              </strong>
             </a>
           ) : (
             <span></span>
@@ -304,7 +342,10 @@ export function ComponentPage({ id }: { id: string }) {
           {next ? (
             <a className="pager-link next" href={hrefFor(`/components/${next.id}`)}>
               <span>{t('下一个', 'Next')} <ChevronRightIcon /></span>
-              <strong>{next.name}</strong>
+              <strong>
+                {locale === 'zh' ? componentNamesZh[next.id] ?? next.name : next.name}
+                {locale === 'zh' ? <em>{next.name}</em> : null}
+              </strong>
             </a>
           ) : (
             <span></span>

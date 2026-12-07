@@ -1,3 +1,4 @@
+import { componentName } from './labels';
 import { registry, byId, type RegistryEntry } from './registry';
 
 export interface NavItem {
@@ -81,7 +82,7 @@ export const categoryOf = (id: string): CategoryId => {
 const componentItem = (entry: RegistryEntry, group: string): NavItem => ({
   path: `/components/${entry.id}`,
   label: entry.name,
-  zh: entry.name,
+  zh: componentName(entry.id, entry.name, 'zh'),
   en: entry.name,
   group,
 });

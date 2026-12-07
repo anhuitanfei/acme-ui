@@ -3,6 +3,7 @@ import { CloseIcon, MenuIcon } from './components/icons';
 import { DocsNav } from './components/DocsShell';
 import { TopNav } from './components/TopNav';
 import { registry } from './data/registry';
+import { componentNamesZh } from './data/labels';
 import { useApp } from './lib/app-context';
 import { useElementEvent } from './lib/use-element-event';
 import { navigate, useHashRoute } from './lib/router';
@@ -49,7 +50,7 @@ export function App() {
     () => [
       ...registry.map((entry) => ({
         id: `component:${entry.id}`,
-        label: entry.name,
+        label: locale === 'zh' ? `${componentNamesZh[entry.id] ?? entry.name} ${entry.name}` : entry.name,
         description: locale === 'zh' ? entry.zh : entry.en,
         group: t('组件', 'Components'),
         keywords: `${entry.keywords} ${entry.tag}`,
@@ -57,7 +58,7 @@ export function App() {
       ...registry.flatMap((entry) =>
         entry.props.map((prop) => ({
           id: `component:${entry.id}`,
-          label: `${entry.name} · ${prop.name}`,
+          label: `${locale === 'zh' ? componentNamesZh[entry.id] ?? entry.name : entry.name} · ${prop.name}`,
           description: `${prop.type} — ${locale === 'zh' ? prop.zh : prop.en}`,
           group: t('属性', 'Props'),
           keywords: `${entry.name} ${entry.id} ${prop.name} ${prop.type} ${prop.zh} ${prop.en}`,
@@ -148,7 +149,7 @@ export function App() {
         <div className="footer-inner">
           <span className="footer-brand">
             <MenuIcon width={14} height={14} />
-            Acme UI · v5.0
+            Acme UI · v5.1
           </span>
           <span>{t('83 个组件 · 桌面 70 · 移动 29', '83 components · 70 desktop · 29 mobile')}</span>
           <span className="footer-links">

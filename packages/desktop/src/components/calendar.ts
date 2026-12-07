@@ -269,6 +269,9 @@ export class DCalendar extends DesktopElement {
   @property({ attribute: false }) events: CalendarOccurrence[] = [];
   @property() locale = 'en-US';
   @property({ type: Boolean, attribute: 'show-view-switch' }) showViewSwitch = true;
+  @property({ attribute: 'month-label' }) monthLabel = 'Month';
+  @property({ attribute: 'week-label' }) weekLabel = 'Week';
+  @property({ attribute: 'today-label' }) todayLabel = 'Today';
 
   @state() private cursor = new Date();
   @state() private selected = '';
@@ -387,11 +390,11 @@ export class DCalendar extends DesktopElement {
           <span class="spacer"></span>
           ${this.showViewSwitch
             ? html`<span class="views">
-                <button type="button" aria-pressed=${this.view === 'month' ? 'true' : 'false'} @click=${() => this.emit('d-view', { view: 'month' })}>Month</button>
-                <button type="button" aria-pressed=${this.view === 'week' ? 'true' : 'false'} @click=${() => this.emit('d-view', { view: 'week' })}>Week</button>
+                <button type="button" aria-pressed=${this.view === 'month' ? 'true' : 'false'} @click=${() => this.emit('d-view', { view: 'month' })}>${this.monthLabel}</button>
+                <button type="button" aria-pressed=${this.view === 'week' ? 'true' : 'false'} @click=${() => this.emit('d-view', { view: 'week' })}>${this.weekLabel}</button>
               </span>`
             : nothing}
-          <button class="today" type="button" @click=${() => this.select(today)}>Today</button>
+          <button class="today" type="button" @click=${() => this.select(today)}>${this.todayLabel}</button>
           <button class="nav" type="button" aria-label="Next" @click=${() => (this.view === 'week' ? this.move(7) : this.changeMonth(1))}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
           </button>

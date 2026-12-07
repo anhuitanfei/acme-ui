@@ -157,6 +157,10 @@ export class DTour extends DesktopElement {
   ];
 
   @property({ attribute: false }) steps: TourStep[] = [];
+  @property({ attribute: 'skip-label' }) skipLabel = 'Skip';
+  @property({ attribute: 'back-label' }) backLabel = 'Back';
+  @property({ attribute: 'next-label' }) nextLabel = 'Next';
+  @property({ attribute: 'done-label' }) doneLabel = 'Done';
   @property({ type: Boolean, reflect: true }) open = false;
   @property({ type: Number }) current = 0;
 
@@ -264,9 +268,9 @@ export class DTour extends DesktopElement {
         ${step.description ? html`<p class="desc">${step.description}</p>` : nothing}
         <div class="dots">${this.steps.map((_, i) => html`<span class=${i === this.index ? 'on' : ''}></span>`)}</div>
         <div class="foot">
-          <button class="skip" type="button" @click=${this.close}>Skip</button>
-          <button class="btn" type="button" ?disabled=${this.index === 0} @click=${this.prev}>Back</button>
-          <button class="btn primary" type="button" @click=${this.next}>${this.index === this.steps.length - 1 ? 'Done' : 'Next'}</button>
+          <button class="skip" type="button" @click=${this.close}>${this.skipLabel}</button>
+          <button class="btn" type="button" ?disabled=${this.index === 0} @click=${this.prev}>${this.backLabel}</button>
+          <button class="btn primary" type="button" @click=${this.next}>${this.index === this.steps.length - 1 ? this.doneLabel : this.nextLabel}</button>
         </div>
       </div>
     `;

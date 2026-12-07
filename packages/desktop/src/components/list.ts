@@ -196,8 +196,8 @@ export class DList extends DesktopElement {
   @property({ attribute: false }) items: ListItem[] = [];
   @property({ type: Boolean, reflect: true }) loading = false;
   @property({ type: Boolean, reflect: true }) loadable = false;
-  @property() loadText = 'Load more';
-  @property() emptyText = 'No items yet';
+  @property({ attribute: 'load-text' }) loadText = 'Load more';
+  @property({ attribute: 'empty-text' }) emptyText = 'No items yet';
   @property({ type: Boolean, attribute: 'loading-more' }) loadingMore = false;
 
   private initials(name: string) {

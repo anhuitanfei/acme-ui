@@ -439,8 +439,8 @@ export class DDatePicker extends DesktopElement {
           })}
         </div>
         <div class="foot">
-          <button type="button" @click=${() => this.choose(new Date())}>Today</button>
-          <button type="button" @click=${() => this.close(true)}>Close</button>
+          <button type="button" @click=${() => this.choose(new Date())}>${this.locale.startsWith('zh') ? '今天' : 'Today'}</button>
+          <button type="button" @click=${() => this.close(true)}>${this.locale.startsWith('zh') ? '关闭' : 'Close'}</button>
         </div>
       </div>
     `;

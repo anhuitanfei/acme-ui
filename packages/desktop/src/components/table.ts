@@ -80,7 +80,7 @@ export class DTable extends DesktopElement {
       }
       table {
         width: 100%;
-        min-width: 620px;
+        min-width: 540px;
         border-collapse: separate;
         border-spacing: 0;
         table-layout: fixed;
@@ -211,7 +211,7 @@ export class DTable extends DesktopElement {
         height: 24px;
         border-radius: 6px;
         color: var(--ui-color-label-3);
-        opacity: 0;
+        opacity: 0.5;
         transition:
           opacity var(--ui-duration-fast) var(--ui-ease-standard),
           background-color var(--ui-duration-fast) var(--ui-ease-standard);
@@ -416,8 +416,10 @@ export class DTable extends DesktopElement {
   @property({ type: Boolean, reflect: true }) selectable = false;
   @property({ type: Boolean, reflect: true }) resizable = false;
   @property({ type: Boolean, reflect: true }) loading = false;
-  @property() emptyTitle = 'No results';
-  @property() emptyHint = 'Try adjusting your search or filters.';
+  @property({ attribute: 'empty-title' }) emptyTitle = 'No results';
+  @property({ attribute: 'empty-hint' }) emptyHint = 'Try adjusting your search or filters.';
+  @property({ attribute: 'clear-label' }) clearLabel = 'Clear';
+  @property({ attribute: 'count-suffix' }) countSuffix = 'selected';
   @property({ attribute: false }) filters: Record<string, string> = {};
   @property({ type: Boolean, reflect: true }) paginated = false;
   @property({ type: Number, attribute: 'page-size' }) pageSize = 5;
@@ -579,10 +581,10 @@ export class DTable extends DesktopElement {
       <div class="card" part="card">
         ${this.selectedKeys.length
           ? html`<div class="batch" part="batch">
-              <strong>${this.selectedKeys.length} selected</strong>
+              <strong>${this.selectedKeys.length} ${this.countSuffix}</strong>
               <slot name="batch"></slot>
               <span class="spacer"></span>
-              <button type="button" @click=${() => this.toggleAll(false)}>Clear</button>
+              <button type="button" @click=${() => this.toggleAll(false)}>${this.clearLabel}</button>
             </div>`
           : nothing}
         <div class="wrap" part="wrap">
