@@ -100,14 +100,14 @@
 
 ## 数据展示 Data display
 
-- [表格 Table](https://anhuitanfei.github.io/acme-ui/#/components/table): 数据表格：固定列、列宽拖拽、列设置、多列排序、筛选、内置与远程分页、选择、展开、树形、编辑、虚拟滚动与汇总。
-- [列表项 List cell](https://anhuitanfei.github.io/acme-ui/#/components/list-cell): 56 / 64pt 行高，分隔线从 16px 处内缩，整行按压高亮 6%。
+- [表格 Table](https://anhuitanfei.github.io/acme-ui/#/components/table): 数据表格：固定列、列宽拖拽、列设置、多列排序、筛选、内置与远程分页、选择、可展开图标列、树形、编辑、虚拟滚动与汇总。
+- [列表项 List cell](https://anhuitanfei.github.io/acme-ui/#/components/list-cell): 56 / 64pt 行高，分隔线从 16px 处内缩；m-list-section 分组标题可折叠。
 - [骨架屏 Skeleton](https://anhuitanfei.github.io/acme-ui/#/components/skeleton): 加载占位保持布局稳定，1.4s 微光在减少动效时自动静止。
 - [空状态 Empty](https://anhuitanfei.github.io/acme-ui/#/components/empty): 空状态用极简线稿插画与一句可行动的说明，不使用表情符号。
 - [统计数值 Statistic](https://anhuitanfei.github.io/acme-ui/#/components/statistic): 单一指标的紧凑呈现，数值使用等宽数字与克制的趋势色。
 - [描述列表 Description list](https://anhuitanfei.github.io/acme-ui/#/components/description-list): 键值对详情以 dl 语义排列，可带边框并跨列。
 - [时间轴 Timeline](https://anhuitanfei.github.io/acme-ui/#/components/timeline): 按时间排列的事件轨迹，节点颜色表达状态而不喧宾夺主。
-- [列表 List](https://anhuitanfei.github.io/acme-ui/#/components/list): 带头像、描述与操作的记录列表，支持骨架加载与加载更多。
+- [列表 List](https://anhuitanfei.github.io/acme-ui/#/components/list): 带头像、描述与操作的记录列表，支持单条详情展开、骨架加载与加载更多。
 - [折叠面板 Collapse](https://anhuitanfei.github.io/acme-ui/#/components/collapse): 手风琴与多开两种模式，高度动画沿 240ms 标准曲线。
 - [走马灯 Carousel](https://anhuitanfei.github.io/acme-ui/#/components/carousel): 渐隐轮播，圆点、前后按钮与可选自动播放；减少动态时停用自动切换。
 - [图片 Image](https://anhuitanfei.github.io/acme-ui/#/components/image): 带骨架与失败占位的图片，点击进入全屏预览并支持 Esc 关闭。

@@ -4,6 +4,6 @@ import '@ui-kit/desktop/list';
 import type * as Elements from '@ui-kit/desktop';
 import { createVueElement } from '../create-element.js';
 
-export const DList = createVueElement<Elements.DList>('d-list', ['items', 'loading', 'loadable', 'loadText', 'emptyText', 'loadingMore']);
+export const DList = createVueElement<Elements.DList>('d-list', ['items', 'loading', 'loadable', 'loadText', 'emptyText', 'loadingMore', 'expandable', 'expandedKeys', 'expandRender', 'rowExpandable']);
 
 export default { DList };

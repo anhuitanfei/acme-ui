@@ -1,4 +1,4 @@
-const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand. */
+const $o=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand. */
 :root {
   color-scheme: light;
   --ui-palette-indigo-50: #eef0ff;
@@ -706,37 +706,37 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
   --ui-color-primary-border: var(--ui-palette-teal-800);
   --ui-color-primary-on: #0a0a12;
 }
-`,ki="ui-kit-tokens",ti="__UI_KIT_TOKENS_INJECTED__";function yo(){if(typeof document>"u")return!1;const o=document.head||document.documentElement;if(!o)return!1;if(document.getElementById(ki))return globalThis[ti]=!0,!0;const e=document.createElement("style");return e.id=ki,e.setAttribute("data-ui-kit","tokens"),e.textContent=xo,o.appendChild(e),globalThis[ti]=!0,!0}!globalThis.__UI_KIT_NO_AUTO_TOKENS__&&!globalThis[ti]&&yo();/**
+`,Di="ui-kit-tokens",oi="__UI_KIT_TOKENS_INJECTED__";function ko(){if(typeof document>"u")return!1;const o=document.head||document.documentElement;if(!o)return!1;if(document.getElementById(Di))return globalThis[oi]=!0,!0;const e=document.createElement("style");return e.id=Di,e.setAttribute("data-ui-kit","tokens"),e.textContent=$o,o.appendChild(e),globalThis[oi]=!0,!0}!globalThis.__UI_KIT_NO_AUTO_TOKENS__&&!globalThis[oi]&&ko();/**
  * @license
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const Pr=globalThis,ci=Pr.ShadowRoot&&(Pr.ShadyCSS===void 0||Pr.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,pi=Symbol(),zi=new WeakMap;let Vi=class{constructor(e,t,i){if(this._$cssResult$=!0,i!==pi)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(ci&&e===void 0){const i=t!==void 0&&t.length===1;i&&(e=zi.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),i&&zi.set(t,e))}return e}toString(){return this.cssText}};const wo=o=>new Vi(typeof o=="string"?o:o+"",void 0,pi),v=(o,...e)=>{const t=o.length===1?o[0]:e.reduce((i,r,a)=>i+(s=>{if(s._$cssResult$===!0)return s.cssText;if(typeof s=="number")return s;throw Error("Value passed to 'css' function must be a 'css' function result: "+s+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(r)+o[a+1],o[0]);return new Vi(t,o,pi)},$o=(o,e)=>{if(ci)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const t of e){const i=document.createElement("style"),r=Pr.litNonce;r!==void 0&&i.setAttribute("nonce",r),i.textContent=t.cssText,o.appendChild(i)}},Ci=ci?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(const i of e.cssRules)t+=i.cssText;return wo(t)})(o):o;/**
+ */const Lr=globalThis,hi=Lr.ShadowRoot&&(Lr.ShadyCSS===void 0||Lr.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,gi=Symbol(),Si=new WeakMap;let Gi=class{constructor(e,t,i){if(this._$cssResult$=!0,i!==gi)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=e,this.t=t}get styleSheet(){let e=this.o;const t=this.t;if(hi&&e===void 0){const i=t!==void 0&&t.length===1;i&&(e=Si.get(t)),e===void 0&&((this.o=e=new CSSStyleSheet).replaceSync(this.cssText),i&&Si.set(t,e))}return e}toString(){return this.cssText}};const zo=o=>new Gi(typeof o=="string"?o:o+"",void 0,gi),v=(o,...e)=>{const t=o.length===1?o[0]:e.reduce((i,r,a)=>i+(s=>{if(s._$cssResult$===!0)return s.cssText;if(typeof s=="number")return s;throw Error("Value passed to 'css' function must be a 'css' function result: "+s+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(r)+o[a+1],o[0]);return new Gi(t,o,gi)},Co=(o,e)=>{if(hi)o.adoptedStyleSheets=e.map(t=>t instanceof CSSStyleSheet?t:t.styleSheet);else for(const t of e){const i=document.createElement("style"),r=Lr.litNonce;r!==void 0&&i.setAttribute("nonce",r),i.textContent=t.cssText,o.appendChild(i)}},Ei=hi?o=>o:o=>o instanceof CSSStyleSheet?(e=>{let t="";for(const i of e.cssRules)t+=i.cssText;return zo(t)})(o):o;/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const{is:ko,defineProperty:zo,getOwnPropertyDescriptor:Co,getOwnPropertyNames:Mo,getOwnPropertySymbols:Do,getPrototypeOf:So}=Object,_r=globalThis,Mi=_r.trustedTypes,jo=Mi?Mi.emptyScript:"",Ao=_r.reactiveElementPolyfillSupport,cr=(o,e)=>o,Er={toAttribute(o,e){switch(e){case Boolean:o=o?jo:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},ui=(o,e)=>!ko(o,e),Di={attribute:!0,type:String,converter:Er,reflect:!1,useDefault:!1,hasChanged:ui};Symbol.metadata??=Symbol("metadata"),_r.litPropertyMetadata??=new WeakMap;let Ot=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=Di){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const i=Symbol(),r=this.getPropertyDescriptor(e,i,t);r!==void 0&&zo(this.prototype,e,r)}}static getPropertyDescriptor(e,t,i){const{get:r,set:a}=Co(this.prototype,e)??{get(){return this[t]},set(s){this[t]=s}};return{get:r,set(s){const c=r?.call(this);a?.call(this,s),this.requestUpdate(e,c,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??Di}static _$Ei(){if(this.hasOwnProperty(cr("elementProperties")))return;const e=So(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(cr("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(cr("properties"))){const t=this.properties,i=[...Mo(t),...Do(t)];for(const r of i)this.createProperty(r,t[r])}const e=this[Symbol.metadata];if(e!==null){const t=litPropertyMetadata.get(e);if(t!==void 0)for(const[i,r]of t)this.elementProperties.set(i,r)}this._$Eh=new Map;for(const[t,i]of this.elementProperties){const r=this._$Eu(t,i);r!==void 0&&this._$Eh.set(r,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const i=new Set(e.flat(1/0).reverse());for(const r of i)t.unshift(Ci(r))}else e!==void 0&&t.push(Ci(e));return t}static _$Eu(e,t){const i=t.attribute;return i===!1?void 0:typeof i=="string"?i:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const i of t.keys())this.hasOwnProperty(i)&&(e.set(i,this[i]),delete this[i]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return $o(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,i){this._$AK(e,i)}_$ET(e,t){const i=this.constructor.elementProperties.get(e),r=this.constructor._$Eu(e,i);if(r!==void 0&&i.reflect===!0){const a=(i.converter?.toAttribute!==void 0?i.converter:Er).toAttribute(t,i.type);this._$Em=e,a==null?this.removeAttribute(r):this.setAttribute(r,a),this._$Em=null}}_$AK(e,t){const i=this.constructor,r=i._$Eh.get(e);if(r!==void 0&&this._$Em!==r){const a=i.getPropertyOptions(r),s=typeof a.converter=="function"?{fromAttribute:a.converter}:a.converter?.fromAttribute!==void 0?a.converter:Er;this._$Em=r;const c=s.fromAttribute(t,a.type);this[r]=c??this._$Ej?.get(r)??c,this._$Em=null}}requestUpdate(e,t,i,r=!1,a){if(e!==void 0){const s=this.constructor;if(r===!1&&(a=this[e]),i??=s.getPropertyOptions(e),!((i.hasChanged??ui)(a,t)||i.useDefault&&i.reflect&&a===this._$Ej?.get(e)&&!this.hasAttribute(s._$Eu(e,i))))return;this.C(e,t,i)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:i,reflect:r,wrapped:a},s){i&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,s??t??this[e]),a!==!0||s!==void 0)||(this._$AL.has(e)||(this.hasUpdated||i||(t=void 0),this._$AL.set(e,t)),r===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[r,a]of this._$Ep)this[r]=a;this._$Ep=void 0}const i=this.constructor.elementProperties;if(i.size>0)for(const[r,a]of i){const{wrapped:s}=a,c=this[r];s!==!0||this._$AL.has(r)||c===void 0||this.C(r,void 0,a,c)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(i=>i.hostUpdate?.()),this.update(t)):this._$EM()}catch(i){throw e=!1,this._$EM(),i}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};Ot.elementStyles=[],Ot.shadowRootOptions={mode:"open"},Ot[cr("elementProperties")]=new Map,Ot[cr("finalized")]=new Map,Ao?.({ReactiveElement:Ot}),(_r.reactiveElementVersions??=[]).push("2.1.2");/**
+ */const{is:Mo,defineProperty:Do,getOwnPropertyDescriptor:So,getOwnPropertyNames:Eo,getOwnPropertySymbols:Ao,getPrototypeOf:jo}=Object,Fr=globalThis,Ai=Fr.trustedTypes,Po=Ai?Ai.emptyScript:"",Oo=Fr.reactiveElementPolyfillSupport,ur=(o,e)=>o,Br={toAttribute(o,e){switch(e){case Boolean:o=o?Po:null;break;case Object:case Array:o=o==null?o:JSON.stringify(o)}return o},fromAttribute(o,e){let t=o;switch(e){case Boolean:t=o!==null;break;case Number:t=o===null?null:Number(o);break;case Object:case Array:try{t=JSON.parse(o)}catch{t=null}}return t}},vi=(o,e)=>!Mo(o,e),ji={attribute:!0,type:String,converter:Br,reflect:!1,useDefault:!1,hasChanged:vi};Symbol.metadata??=Symbol("metadata"),Fr.litPropertyMetadata??=new WeakMap;let Ot=class extends HTMLElement{static addInitializer(e){this._$Ei(),(this.l??=[]).push(e)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(e,t=ji){if(t.state&&(t.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(e)&&((t=Object.create(t)).wrapped=!0),this.elementProperties.set(e,t),!t.noAccessor){const i=Symbol(),r=this.getPropertyDescriptor(e,i,t);r!==void 0&&Do(this.prototype,e,r)}}static getPropertyDescriptor(e,t,i){const{get:r,set:a}=So(this.prototype,e)??{get(){return this[t]},set(s){this[t]=s}};return{get:r,set(s){const c=r?.call(this);a?.call(this,s),this.requestUpdate(e,c,i)},configurable:!0,enumerable:!0}}static getPropertyOptions(e){return this.elementProperties.get(e)??ji}static _$Ei(){if(this.hasOwnProperty(ur("elementProperties")))return;const e=jo(this);e.finalize(),e.l!==void 0&&(this.l=[...e.l]),this.elementProperties=new Map(e.elementProperties)}static finalize(){if(this.hasOwnProperty(ur("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(ur("properties"))){const t=this.properties,i=[...Eo(t),...Ao(t)];for(const r of i)this.createProperty(r,t[r])}const e=this[Symbol.metadata];if(e!==null){const t=litPropertyMetadata.get(e);if(t!==void 0)for(const[i,r]of t)this.elementProperties.set(i,r)}this._$Eh=new Map;for(const[t,i]of this.elementProperties){const r=this._$Eu(t,i);r!==void 0&&this._$Eh.set(r,t)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(e){const t=[];if(Array.isArray(e)){const i=new Set(e.flat(1/0).reverse());for(const r of i)t.unshift(Ei(r))}else e!==void 0&&t.push(Ei(e));return t}static _$Eu(e,t){const i=t.attribute;return i===!1?void 0:typeof i=="string"?i:typeof e=="string"?e.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(e=>this.enableUpdating=e),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(e=>e(this))}addController(e){(this._$EO??=new Set).add(e),this.renderRoot!==void 0&&this.isConnected&&e.hostConnected?.()}removeController(e){this._$EO?.delete(e)}_$E_(){const e=new Map,t=this.constructor.elementProperties;for(const i of t.keys())this.hasOwnProperty(i)&&(e.set(i,this[i]),delete this[i]);e.size>0&&(this._$Ep=e)}createRenderRoot(){const e=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return Co(e,this.constructor.elementStyles),e}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(e=>e.hostConnected?.())}enableUpdating(e){}disconnectedCallback(){this._$EO?.forEach(e=>e.hostDisconnected?.())}attributeChangedCallback(e,t,i){this._$AK(e,i)}_$ET(e,t){const i=this.constructor.elementProperties.get(e),r=this.constructor._$Eu(e,i);if(r!==void 0&&i.reflect===!0){const a=(i.converter?.toAttribute!==void 0?i.converter:Br).toAttribute(t,i.type);this._$Em=e,a==null?this.removeAttribute(r):this.setAttribute(r,a),this._$Em=null}}_$AK(e,t){const i=this.constructor,r=i._$Eh.get(e);if(r!==void 0&&this._$Em!==r){const a=i.getPropertyOptions(r),s=typeof a.converter=="function"?{fromAttribute:a.converter}:a.converter?.fromAttribute!==void 0?a.converter:Br;this._$Em=r;const c=s.fromAttribute(t,a.type);this[r]=c??this._$Ej?.get(r)??c,this._$Em=null}}requestUpdate(e,t,i,r=!1,a){if(e!==void 0){const s=this.constructor;if(r===!1&&(a=this[e]),i??=s.getPropertyOptions(e),!((i.hasChanged??vi)(a,t)||i.useDefault&&i.reflect&&a===this._$Ej?.get(e)&&!this.hasAttribute(s._$Eu(e,i))))return;this.C(e,t,i)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(e,t,{useDefault:i,reflect:r,wrapped:a},s){i&&!(this._$Ej??=new Map).has(e)&&(this._$Ej.set(e,s??t??this[e]),a!==!0||s!==void 0)||(this._$AL.has(e)||(this.hasUpdated||i||(t=void 0),this._$AL.set(e,t)),r===!0&&this._$Em!==e&&(this._$Eq??=new Set).add(e))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(t){Promise.reject(t)}const e=this.scheduleUpdate();return e!=null&&await e,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(const[r,a]of this._$Ep)this[r]=a;this._$Ep=void 0}const i=this.constructor.elementProperties;if(i.size>0)for(const[r,a]of i){const{wrapped:s}=a,c=this[r];s!==!0||this._$AL.has(r)||c===void 0||this.C(r,void 0,a,c)}}let e=!1;const t=this._$AL;try{e=this.shouldUpdate(t),e?(this.willUpdate(t),this._$EO?.forEach(i=>i.hostUpdate?.()),this.update(t)):this._$EM()}catch(i){throw e=!1,this._$EM(),i}e&&this._$AE(t)}willUpdate(e){}_$AE(e){this._$EO?.forEach(t=>t.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(e)),this.updated(e)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(e){return!0}update(e){this._$Eq&&=this._$Eq.forEach(t=>this._$ET(t,this[t])),this._$EM()}updated(e){}firstUpdated(e){}};Ot.elementStyles=[],Ot.shadowRootOptions={mode:"open"},Ot[ur("elementProperties")]=new Map,Ot[ur("finalized")]=new Map,Oo?.({ReactiveElement:Ot}),(Fr.reactiveElementVersions??=[]).push("2.1.2");/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const hi=globalThis,Si=o=>o,Or=hi.trustedTypes,ji=Or?Or.createPolicy("lit-html",{createHTML:o=>o}):void 0,Yi="$lit$",He=`lit$${Math.random().toFixed(9).slice(2)}$`,Wi="?"+He,Po=`<${Wi}>`,gt=document,ur=()=>gt.createComment(""),hr=o=>o===null||typeof o!="object"&&typeof o!="function",vi=Array.isArray,Eo=o=>vi(o)||typeof o?.[Symbol.iterator]=="function",Jr=`[ 	
-\f\r]`,ar=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Ai=/-->/g,Pi=/>/g,ct=RegExp(`>|${Jr}(?:([^\\s"'>=/]+)(${Jr}*=${Jr}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),Ei=/'/g,Oi=/"/g,Xi=/^(?:script|style|textarea|title)$/i,Oo=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),l=Oo(1),bt=Symbol.for("lit-noChange"),d=Symbol.for("lit-nothing"),Li=new WeakMap,vt=gt.createTreeWalker(gt,129);function Gi(o,e){if(!vi(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return ji!==void 0?ji.createHTML(e):e}const Lo=(o,e)=>{const t=o.length-1,i=[];let r,a=e===2?"<svg>":e===3?"<math>":"",s=ar;for(let c=0;c<t;c++){const p=o[c];let h,k,u=-1,z=0;for(;z<p.length&&(s.lastIndex=z,k=s.exec(p),k!==null);)z=s.lastIndex,s===ar?k[1]==="!--"?s=Ai:k[1]!==void 0?s=Pi:k[2]!==void 0?(Xi.test(k[2])&&(r=RegExp("</"+k[2],"g")),s=ct):k[3]!==void 0&&(s=ct):s===ct?k[0]===">"?(s=r??ar,u=-1):k[1]===void 0?u=-2:(u=s.lastIndex-k[2].length,h=k[1],s=k[3]===void 0?ct:k[3]==='"'?Oi:Ei):s===Oi||s===Ei?s=ct:s===Ai||s===Pi?s=ar:(s=ct,r=void 0);const j=s===ct&&o[c+1].startsWith("/>")?" ":"";a+=s===ar?p+Po:u>=0?(i.push(h),p.slice(0,u)+Yi+p.slice(u)+He+j):p+He+(u===-2?c:j)}return[Gi(o,a+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),i]};let ri=class Qi{constructor({strings:e,_$litType$:t},i){let r;this.parts=[];let a=0,s=0;const c=e.length-1,p=this.parts,[h,k]=Lo(e,t);if(this.el=Qi.createElement(h,i),vt.currentNode=this.el.content,t===2||t===3){const u=this.el.content.firstChild;u.replaceWith(...u.childNodes)}for(;(r=vt.nextNode())!==null&&p.length<c;){if(r.nodeType===1){if(r.hasAttributes())for(const u of r.getAttributeNames())if(u.endsWith(Yi)){const z=k[s++],j=r.getAttribute(u).split(He),C=/([.?@])?(.*)/.exec(z);p.push({type:1,index:a,name:C[2],strings:j,ctor:C[1]==="."?_o:C[1]==="?"?Ro:C[1]==="@"?To:Rr}),r.removeAttribute(u)}else u.startsWith(He)&&(p.push({type:6,index:a}),r.removeAttribute(u));if(Xi.test(r.tagName)){const u=r.textContent.split(He),z=u.length-1;if(z>0){r.textContent=Or?Or.emptyScript:"";for(let j=0;j<z;j++)r.append(u[j],ur()),vt.nextNode(),p.push({type:2,index:++a});r.append(u[z],ur())}}}else if(r.nodeType===8)if(r.data===Wi)p.push({type:2,index:a});else{let u=-1;for(;(u=r.data.indexOf(He,u+1))!==-1;)p.push({type:7,index:a}),u+=He.length-1}a++}}static createElement(e,t){const i=gt.createElement("template");return i.innerHTML=e,i}};function Lt(o,e,t=o,i){if(e===bt)return e;let r=i!==void 0?t._$Co?.[i]:t._$Cl;const a=hr(e)?void 0:e._$litDirective$;return r?.constructor!==a&&(r?._$AO?.(!1),a===void 0?r=void 0:(r=new a(o),r._$AT(o,t,i)),i!==void 0?(t._$Co??=[])[i]=r:t._$Cl=r),r!==void 0&&(e=Lt(o,r._$AS(o,e.values),r,i)),e}let Bo=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:i}=this._$AD,r=(e?.creationScope??gt).importNode(t,!0);vt.currentNode=r;let a=vt.nextNode(),s=0,c=0,p=i[0];for(;p!==void 0;){if(s===p.index){let h;p.type===2?h=new gi(a,a.nextSibling,this,e):p.type===1?h=new p.ctor(a,p.name,p.strings,this,e):p.type===6&&(h=new Fo(a,this,e)),this._$AV.push(h),p=i[++c]}s!==p?.index&&(a=vt.nextNode(),s++)}return vt.currentNode=gt,r}p(e){let t=0;for(const i of this._$AV)i!==void 0&&(i.strings!==void 0?(i._$AI(e,i,t),t+=i.strings.length-2):i._$AI(e[t])),t++}},gi=class Zi{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,i,r){this.type=2,this._$AH=d,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=i,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=Lt(this,e,t),hr(e)?e===d||e==null||e===""?(this._$AH!==d&&this._$AR(),this._$AH=d):e!==this._$AH&&e!==bt&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Eo(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==d&&hr(this._$AH)?this._$AA.nextSibling.data=e:this.T(gt.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:i}=e,r=typeof i=="number"?this._$AC(e):(i.el===void 0&&(i.el=ri.createElement(Gi(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===r)this._$AH.p(t);else{const a=new Bo(r,this),s=a.u(this.options);a.p(t),this.T(s),this._$AH=a}}_$AC(e){let t=Li.get(e.strings);return t===void 0&&Li.set(e.strings,t=new ri(e)),t}k(e){vi(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let i,r=0;for(const a of e)r===t.length?t.push(i=new Zi(this.O(ur()),this.O(ur()),this,this.options)):i=t[r],i._$AI(a),r++;r<t.length&&(this._$AR(i&&i._$AB.nextSibling,r),t.length=r)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const i=Si(e).nextSibling;Si(e).remove(),e=i}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}},Rr=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,i,r,a){this.type=1,this._$AH=d,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=a,i.length>2||i[0]!==""||i[1]!==""?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=d}_$AI(e,t=this,i,r){const a=this.strings;let s=!1;if(a===void 0)e=Lt(this,e,t,0),s=!hr(e)||e!==this._$AH&&e!==bt,s&&(this._$AH=e);else{const c=e;let p,h;for(e=a[0],p=0;p<a.length-1;p++)h=Lt(this,c[i+p],t,p),h===bt&&(h=this._$AH[p]),s||=!hr(h)||h!==this._$AH[p],h===d?e=d:e!==d&&(e+=(h??"")+a[p+1]),this._$AH[p]=h}s&&!r&&this.j(e)}j(e){e===d?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}};class _o extends Rr{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===d?void 0:e}}let Ro=class extends Rr{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==d)}},To=class extends Rr{constructor(e,t,i,r,a){super(e,t,i,r,a),this.type=5}_$AI(e,t=this){if((e=Lt(this,e,t,0)??d)===bt)return;const i=this._$AH,r=e===d&&i!==d||e.capture!==i.capture||e.once!==i.once||e.passive!==i.passive,a=e!==d&&(i===d||r);r&&this.element.removeEventListener(this.name,this,i),a&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}};class Fo{constructor(e,t,i){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(e){Lt(this,e)}}const Ko=hi.litHtmlPolyfillSupport;Ko?.(ri,gi),(hi.litHtmlVersions??=[]).push("3.3.3");const No=(o,e,t)=>{const i=t?.renderBefore??e;let r=i._$litPart$;if(r===void 0){const a=t?.renderBefore??null;i._$litPart$=r=new gi(e.insertBefore(ur(),a),a,void 0,t??{})}return r._$AI(o),r};/**
+ */const bi=globalThis,Pi=o=>o,Rr=bi.trustedTypes,Oi=Rr?Rr.createPolicy("lit-html",{createHTML:o=>o}):void 0,Qi="$lit$",Ue=`lit$${Math.random().toFixed(9).slice(2)}$`,Zi="?"+Ue,Lo=`<${Zi}>`,bt=document,gr=()=>bt.createComment(""),vr=o=>o===null||typeof o!="object"&&typeof o!="function",fi=Array.isArray,Bo=o=>fi(o)||typeof o?.[Symbol.iterator]=="function",ri=`[ 	
+\f\r]`,nr=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,Li=/-->/g,Bi=/>/g,pt=RegExp(`>|${ri}(?:([^\\s"'>=/]+)(${ri}*=${ri}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),Ri=/'/g,_i=/"/g,Ji=/^(?:script|style|textarea|title)$/i,Ro=o=>(e,...t)=>({_$litType$:o,strings:e,values:t}),l=Ro(1),ft=Symbol.for("lit-noChange"),d=Symbol.for("lit-nothing"),Ti=new WeakMap,vt=bt.createTreeWalker(bt,129);function eo(o,e){if(!fi(o)||!o.hasOwnProperty("raw"))throw Error("invalid template strings array");return Oi!==void 0?Oi.createHTML(e):e}const _o=(o,e)=>{const t=o.length-1,i=[];let r,a=e===2?"<svg>":e===3?"<math>":"",s=nr;for(let c=0;c<t;c++){const p=o[c];let h,$,u=-1,C=0;for(;C<p.length&&(s.lastIndex=C,$=s.exec(p),$!==null);)C=s.lastIndex,s===nr?$[1]==="!--"?s=Li:$[1]!==void 0?s=Bi:$[2]!==void 0?(Ji.test($[2])&&(r=RegExp("</"+$[2],"g")),s=pt):$[3]!==void 0&&(s=pt):s===pt?$[0]===">"?(s=r??nr,u=-1):$[1]===void 0?u=-2:(u=s.lastIndex-$[2].length,h=$[1],s=$[3]===void 0?pt:$[3]==='"'?_i:Ri):s===_i||s===Ri?s=pt:s===Li||s===Bi?s=nr:(s=pt,r=void 0);const E=s===pt&&o[c+1].startsWith("/>")?" ":"";a+=s===nr?p+Lo:u>=0?(i.push(h),p.slice(0,u)+Qi+p.slice(u)+Ue+E):p+Ue+(u===-2?c:E)}return[eo(o,a+(o[t]||"<?>")+(e===2?"</svg>":e===3?"</math>":"")),i]};let ai=class to{constructor({strings:e,_$litType$:t},i){let r;this.parts=[];let a=0,s=0;const c=e.length-1,p=this.parts,[h,$]=_o(e,t);if(this.el=to.createElement(h,i),vt.currentNode=this.el.content,t===2||t===3){const u=this.el.content.firstChild;u.replaceWith(...u.childNodes)}for(;(r=vt.nextNode())!==null&&p.length<c;){if(r.nodeType===1){if(r.hasAttributes())for(const u of r.getAttributeNames())if(u.endsWith(Qi)){const C=$[s++],E=r.getAttribute(u).split(Ue),z=/([.?@])?(.*)/.exec(C);p.push({type:1,index:a,name:z[2],strings:E,ctor:z[1]==="."?Fo:z[1]==="?"?Ko:z[1]==="@"?No:Kr}),r.removeAttribute(u)}else u.startsWith(Ue)&&(p.push({type:6,index:a}),r.removeAttribute(u));if(Ji.test(r.tagName)){const u=r.textContent.split(Ue),C=u.length-1;if(C>0){r.textContent=Rr?Rr.emptyScript:"";for(let E=0;E<C;E++)r.append(u[E],gr()),vt.nextNode(),p.push({type:2,index:++a});r.append(u[C],gr())}}}else if(r.nodeType===8)if(r.data===Zi)p.push({type:2,index:a});else{let u=-1;for(;(u=r.data.indexOf(Ue,u+1))!==-1;)p.push({type:7,index:a}),u+=Ue.length-1}a++}}static createElement(e,t){const i=bt.createElement("template");return i.innerHTML=e,i}};function Lt(o,e,t=o,i){if(e===ft)return e;let r=i!==void 0?t._$Co?.[i]:t._$Cl;const a=vr(e)?void 0:e._$litDirective$;return r?.constructor!==a&&(r?._$AO?.(!1),a===void 0?r=void 0:(r=new a(o),r._$AT(o,t,i)),i!==void 0?(t._$Co??=[])[i]=r:t._$Cl=r),r!==void 0&&(e=Lt(o,r._$AS(o,e.values),r,i)),e}let To=class{constructor(e,t){this._$AV=[],this._$AN=void 0,this._$AD=e,this._$AM=t}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(e){const{el:{content:t},parts:i}=this._$AD,r=(e?.creationScope??bt).importNode(t,!0);vt.currentNode=r;let a=vt.nextNode(),s=0,c=0,p=i[0];for(;p!==void 0;){if(s===p.index){let h;p.type===2?h=new mi(a,a.nextSibling,this,e):p.type===1?h=new p.ctor(a,p.name,p.strings,this,e):p.type===6&&(h=new Io(a,this,e)),this._$AV.push(h),p=i[++c]}s!==p?.index&&(a=vt.nextNode(),s++)}return vt.currentNode=bt,r}p(e){let t=0;for(const i of this._$AV)i!==void 0&&(i.strings!==void 0?(i._$AI(e,i,t),t+=i.strings.length-2):i._$AI(e[t])),t++}},mi=class ro{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(e,t,i,r){this.type=2,this._$AH=d,this._$AN=void 0,this._$AA=e,this._$AB=t,this._$AM=i,this.options=r,this._$Cv=r?.isConnected??!0}get parentNode(){let e=this._$AA.parentNode;const t=this._$AM;return t!==void 0&&e?.nodeType===11&&(e=t.parentNode),e}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(e,t=this){e=Lt(this,e,t),vr(e)?e===d||e==null||e===""?(this._$AH!==d&&this._$AR(),this._$AH=d):e!==this._$AH&&e!==ft&&this._(e):e._$litType$!==void 0?this.$(e):e.nodeType!==void 0?this.T(e):Bo(e)?this.k(e):this._(e)}O(e){return this._$AA.parentNode.insertBefore(e,this._$AB)}T(e){this._$AH!==e&&(this._$AR(),this._$AH=this.O(e))}_(e){this._$AH!==d&&vr(this._$AH)?this._$AA.nextSibling.data=e:this.T(bt.createTextNode(e)),this._$AH=e}$(e){const{values:t,_$litType$:i}=e,r=typeof i=="number"?this._$AC(e):(i.el===void 0&&(i.el=ai.createElement(eo(i.h,i.h[0]),this.options)),i);if(this._$AH?._$AD===r)this._$AH.p(t);else{const a=new To(r,this),s=a.u(this.options);a.p(t),this.T(s),this._$AH=a}}_$AC(e){let t=Ti.get(e.strings);return t===void 0&&Ti.set(e.strings,t=new ai(e)),t}k(e){fi(this._$AH)||(this._$AH=[],this._$AR());const t=this._$AH;let i,r=0;for(const a of e)r===t.length?t.push(i=new ro(this.O(gr()),this.O(gr()),this,this.options)):i=t[r],i._$AI(a),r++;r<t.length&&(this._$AR(i&&i._$AB.nextSibling,r),t.length=r)}_$AR(e=this._$AA.nextSibling,t){for(this._$AP?.(!1,!0,t);e!==this._$AB;){const i=Pi(e).nextSibling;Pi(e).remove(),e=i}}setConnected(e){this._$AM===void 0&&(this._$Cv=e,this._$AP?.(e))}};class Kr{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(e,t,i,r,a){this.type=1,this._$AH=d,this._$AN=void 0,this.element=e,this.name=t,this._$AM=r,this.options=a,i.length>2||i[0]!==""||i[1]!==""?(this._$AH=Array(i.length-1).fill(new String),this.strings=i):this._$AH=d}_$AI(e,t=this,i,r){const a=this.strings;let s=!1;if(a===void 0)e=Lt(this,e,t,0),s=!vr(e)||e!==this._$AH&&e!==ft,s&&(this._$AH=e);else{const c=e;let p,h;for(e=a[0],p=0;p<a.length-1;p++)h=Lt(this,c[i+p],t,p),h===ft&&(h=this._$AH[p]),s||=!vr(h)||h!==this._$AH[p],h===d?e=d:e!==d&&(e+=(h??"")+a[p+1]),this._$AH[p]=h}s&&!r&&this.j(e)}j(e){e===d?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,e??"")}}class Fo extends Kr{constructor(){super(...arguments),this.type=3}j(e){this.element[this.name]=e===d?void 0:e}}let Ko=class extends Kr{constructor(){super(...arguments),this.type=4}j(e){this.element.toggleAttribute(this.name,!!e&&e!==d)}},No=class extends Kr{constructor(e,t,i,r,a){super(e,t,i,r,a),this.type=5}_$AI(e,t=this){if((e=Lt(this,e,t,0)??d)===ft)return;const i=this._$AH,r=e===d&&i!==d||e.capture!==i.capture||e.once!==i.once||e.passive!==i.passive,a=e!==d&&(i===d||r);r&&this.element.removeEventListener(this.name,this,i),a&&this.element.addEventListener(this.name,this,e),this._$AH=e}handleEvent(e){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,e):this._$AH.handleEvent(e)}};class Io{constructor(e,t,i){this.element=e,this.type=6,this._$AN=void 0,this._$AM=t,this.options=i}get _$AU(){return this._$AM._$AU}_$AI(e){Lt(this,e)}}const qo=bi.litHtmlPolyfillSupport;qo?.(ai,mi),(bi.litHtmlVersions??=[]).push("3.3.3");const Ho=(o,e,t)=>{const i=t?.renderBefore??e;let r=i._$litPart$;if(r===void 0){const a=t?.renderBefore??null;i._$litPart$=r=new mi(e.insertBefore(gr(),a),a,void 0,t??{})}return r._$AI(o),r};/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const bi=globalThis;let pr=class extends Ot{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=No(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return bt}};pr._$litElement$=!0,pr.finalized=!0,bi.litElementHydrateSupport?.({LitElement:pr});const Io=bi.litElementPolyfillSupport;Io?.({LitElement:pr});(bi.litElementVersions??=[]).push("4.2.2");/**
+ */const xi=globalThis;let hr=class extends Ot{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){const e=super.createRenderRoot();return this.renderOptions.renderBefore??=e.firstChild,e}update(e){const t=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(e),this._$Do=Ho(t,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return ft}};hr._$litElement$=!0,hr.finalized=!0,xi.litElementHydrateSupport?.({LitElement:hr});const Uo=xi.litElementPolyfillSupport;Uo?.({LitElement:hr});(xi.litElementVersions??=[]).push("4.2.2");/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const b=o=>(e,t)=>{t!==void 0?t.addInitializer(()=>{customElements.define(o,e)}):customElements.define(o,e)};/**
+ */const f=o=>(e,t)=>{t!==void 0?t.addInitializer(()=>{customElements.define(o,e)}):customElements.define(o,e)};/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const qo={attribute:!0,type:String,converter:Er,reflect:!1,hasChanged:ui},Ho=(o=qo,e,t)=>{const{kind:i,metadata:r}=t;let a=globalThis.litPropertyMetadata.get(r);if(a===void 0&&globalThis.litPropertyMetadata.set(r,a=new Map),i==="setter"&&((o=Object.create(o)).wrapped=!0),a.set(t.name,o),i==="accessor"){const{name:s}=t;return{set(c){const p=e.get.call(this);e.set.call(this,c),this.requestUpdate(s,p,o,!0,c)},init(c){return c!==void 0&&this.C(s,void 0,o,c),c}}}if(i==="setter"){const{name:s}=t;return function(c){const p=this[s];e.call(this,c),this.requestUpdate(s,p,o,!0,c)}}throw Error("Unsupported decorator location: "+i)};function n(o){return(e,t)=>typeof t=="object"?Ho(o,e,t):((i,r,a)=>{const s=r.hasOwnProperty(a);return r.constructor.createProperty(a,i),s?Object.getOwnPropertyDescriptor(r,a):void 0})(o,e,t)}/**
+ */const Vo={attribute:!0,type:String,converter:Br,reflect:!1,hasChanged:vi},Yo=(o=Vo,e,t)=>{const{kind:i,metadata:r}=t;let a=globalThis.litPropertyMetadata.get(r);if(a===void 0&&globalThis.litPropertyMetadata.set(r,a=new Map),i==="setter"&&((o=Object.create(o)).wrapped=!0),a.set(t.name,o),i==="accessor"){const{name:s}=t;return{set(c){const p=e.get.call(this);e.set.call(this,c),this.requestUpdate(s,p,o,!0,c)},init(c){return c!==void 0&&this.C(s,void 0,o,c),c}}}if(i==="setter"){const{name:s}=t;return function(c){const p=this[s];e.call(this,c),this.requestUpdate(s,p,o,!0,c)}}throw Error("Unsupported decorator location: "+i)};function n(o){return(e,t)=>typeof t=="object"?Yo(o,e,t):((i,r,a)=>{const s=r.hasOwnProperty(a);return r.constructor.createProperty(a,i),s?Object.getOwnPropertyDescriptor(r,a):void 0})(o,e,t)}/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */function g(o){return n({...o,state:!0,attribute:!1})}const Uo=v`
+ */function b(o){return n({...o,state:!0,attribute:!1})}const Wo=v`
   :host {
     box-sizing: border-box;
     font-family: var(--ui-font-sans);
@@ -800,7 +800,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       scroll-behavior: auto !important;
     }
   }
-`,Vo=v`
+`,Xo=v`
   .sr-only {
     position: absolute;
     width: 1px;
@@ -812,7 +812,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
     white-space: nowrap;
     border: 0;
   }
-`,f=[Uo,Vo];let m=class extends pr{emit(e,t){this.dispatchEvent(new CustomEvent(e,{detail:t,bubbles:!0,composed:!0}))}};const fi=(o=12)=>`<svg width="${o}" height="${o}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,Ji='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';var Yo=Object.defineProperty,Wo=Object.getOwnPropertyDescriptor,Xt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Wo(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Yo(e,t,r),r};let Ue=class extends m{constructor(){super(...arguments),this.variant="secondary",this.size="md",this.disabled=!1,this.block=!1,this.loading=!1}render(){return l`
+`,m=[Wo,Xo];let x=class extends hr{emit(e,t){this.dispatchEvent(new CustomEvent(e,{detail:t,bubbles:!0,composed:!0}))}};const yi=(o=12)=>`<svg width="${o}" height="${o}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,io='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';var Go=Object.defineProperty,Qo=Object.getOwnPropertyDescriptor,Xt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Qo(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Go(e,t,r),r};let Ve=class extends x{constructor(){super(...arguments),this.variant="secondary",this.size="md",this.disabled=!1,this.block=!1,this.loading=!1}render(){return l`
       <button
         part="button"
         class=${this.variant}
@@ -823,7 +823,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         ${this.loading?l`<span class="spinner" aria-hidden="true"></span>`:l`<slot name="icon"></slot>`}
         <slot></slot>
       </button>
-    `}};Ue.styles=[f,v`
+    `}};Ve.styles=[m,v`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -919,7 +919,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         width: 15px;
         height: 15px;
       }
-    `];Xt([n({reflect:!0})],Ue.prototype,"variant",2);Xt([n({reflect:!0})],Ue.prototype,"size",2);Xt([n({type:Boolean,reflect:!0})],Ue.prototype,"disabled",2);Xt([n({type:Boolean,reflect:!0})],Ue.prototype,"block",2);Xt([n({type:Boolean,reflect:!0})],Ue.prototype,"loading",2);Ue=Xt([b("d-button")],Ue);var Xo=Object.defineProperty,Go=Object.getOwnPropertyDescriptor,xe=(o,e,t,i)=>{for(var r=i>1?void 0:i?Go(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Xo(e,t,r),r};let Qo=0,Y=class extends m{constructor(){super(...arguments),this.label="",this.ariaLabel="",this.hint="",this.value="",this.placeholder="",this.type="text",this.disabled=!1,this.invalid=!1,this.clearable=!1,this.inputId=`d-input-${++Qo}`,this.onInput=e=>{const t=e.target;this.value=t.value,this.emit("d-input",{value:this.value})},this.onChange=()=>this.emit("d-change",{value:this.value}),this.clear=()=>{this.value="",this.emit("d-input",{value:""}),this.emit("d-change",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){return l`
+    `];Xt([n({reflect:!0})],Ve.prototype,"variant",2);Xt([n({reflect:!0})],Ve.prototype,"size",2);Xt([n({type:Boolean,reflect:!0})],Ve.prototype,"disabled",2);Xt([n({type:Boolean,reflect:!0})],Ve.prototype,"block",2);Xt([n({type:Boolean,reflect:!0})],Ve.prototype,"loading",2);Ve=Xt([f("d-button")],Ve);var Zo=Object.defineProperty,Jo=Object.getOwnPropertyDescriptor,xe=(o,e,t,i)=>{for(var r=i>1?void 0:i?Jo(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Zo(e,t,r),r};let ea=0,V=class extends x{constructor(){super(...arguments),this.label="",this.ariaLabel="",this.hint="",this.value="",this.placeholder="",this.type="text",this.disabled=!1,this.invalid=!1,this.clearable=!1,this.inputId=`d-input-${++ea}`,this.onInput=e=>{const t=e.target;this.value=t.value,this.emit("d-input",{value:this.value})},this.onChange=()=>this.emit("d-change",{value:this.value}),this.clear=()=>{this.value="",this.emit("d-input",{value:""}),this.emit("d-change",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){return l`
       ${this.label?l`<label for=${this.inputId}>${this.label}</label>`:d}
       <div class="field" part="field">
         <span class="leading"><slot name="icon"></slot></span>
@@ -942,7 +942,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </button>`:d}
       </div>
       ${this.hint?l`<div class="hint" part="hint">${this.hint}</div>`:d}
-    `}};Y.styles=[f,v`
+    `}};V.styles=[m,v`
       :host {
         display: block;
         min-width: 0;
@@ -1035,19 +1035,19 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([invalid]) .hint {
         color: var(--ui-color-danger);
       }
-    `];xe([n()],Y.prototype,"label",2);xe([n({attribute:"aria-label"})],Y.prototype,"ariaLabel",2);xe([n()],Y.prototype,"hint",2);xe([n()],Y.prototype,"value",2);xe([n()],Y.prototype,"placeholder",2);xe([n()],Y.prototype,"type",2);xe([n({type:Boolean,reflect:!0})],Y.prototype,"disabled",2);xe([n({type:Boolean,reflect:!0})],Y.prototype,"invalid",2);xe([n({type:Boolean})],Y.prototype,"clearable",2);Y=xe([b("d-input")],Y);/**
+    `];xe([n()],V.prototype,"label",2);xe([n({attribute:"aria-label"})],V.prototype,"ariaLabel",2);xe([n()],V.prototype,"hint",2);xe([n()],V.prototype,"value",2);xe([n()],V.prototype,"placeholder",2);xe([n()],V.prototype,"type",2);xe([n({type:Boolean,reflect:!0})],V.prototype,"disabled",2);xe([n({type:Boolean,reflect:!0})],V.prototype,"invalid",2);xe([n({type:Boolean})],V.prototype,"clearable",2);V=xe([f("d-input")],V);/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */const Zo={CHILD:2},Jo=o=>(...e)=>({_$litDirective$:o,values:e});let ea=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,i){this._$Ct=e,this._$AM=t,this._$Ci=i}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};/**
+ */const ta={CHILD:2},ra=o=>(...e)=>({_$litDirective$:o,values:e});let ia=class{constructor(e){}get _$AU(){return this._$AM._$AU}_$AT(e,t,i){this._$Ct=e,this._$AM=t,this._$Ci=i}_$AS(e,t){return this.update(e,t)}update(e,t){return this.render(...t)}};/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */let ii=class extends ea{constructor(e){if(super(e),this.it=d,e.type!==Zo.CHILD)throw Error(this.constructor.directiveName+"() can only be used in child bindings")}render(e){if(e===d||e==null)return this._t=void 0,this.it=e;if(e===bt)return e;if(typeof e!="string")throw Error(this.constructor.directiveName+"() called with a non-string value");if(e===this.it)return this._t;this.it=e;const t=[e];return t.raw=t,this._t={_$litType$:this.constructor.resultType,strings:t,values:[]}}};ii.directiveName="unsafeHTML",ii.resultType=1;/**
+ */let si=class extends ia{constructor(e){if(super(e),this.it=d,e.type!==ta.CHILD)throw Error(this.constructor.directiveName+"() can only be used in child bindings")}render(e){if(e===d||e==null)return this._t=void 0,this.it=e;if(e===ft)return e;if(typeof e!="string")throw Error(this.constructor.directiveName+"() called with a non-string value");if(e===this.it)return this._t;this.it=e;const t=[e];return t.raw=t,this._t={_$litType$:this.constructor.resultType,strings:t,values:[]}}};si.directiveName="unsafeHTML",si.resultType=1;/**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
- */let oi=class extends ii{};oi.directiveName="unsafeSVG",oi.resultType=2;const pe=Jo(oi);var ta=Object.defineProperty,ra=Object.getOwnPropertyDescriptor,it=(o,e,t,i)=>{for(var r=i>1?void 0:i?ra(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ta(e,t,r),r};let ue=class extends m{constructor(){super(...arguments),this.label="",this.placeholder="Select…",this.options=[],this.value="",this.disabled=!1,this.open=!1,this.activeIndex=-1,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.openPanel=()=>{this.disabled||(this.open=!0,this.activeIndex=Math.max(0,this.options.findIndex(e=>e.value===this.value)),document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{this.renderRoot.querySelector(`[data-index="${this.activeIndex}"]`)?.focus()}))},this.close=()=>{this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())},this.choose=e=>{e.disabled||(this.value=e.value,this.emit("d-change",{value:e.value,option:e}),this.close())},this.onTriggerKey=e=>{["ArrowDown","ArrowUp","Enter"," "].includes(e.key)&&(e.preventDefault(),this.openPanel())},this.onListKey=e=>{if(e.key==="ArrowDown")e.preventDefault(),this.move(1);else if(e.key==="ArrowUp")e.preventDefault(),this.move(-1);else if(e.key==="Home")e.preventDefault(),this.activeIndex=0;else if(e.key==="End")e.preventDefault(),this.activeIndex=this.options.length-1;else if(e.key==="Enter"||e.key===" "){e.preventDefault();const t=this.options[this.activeIndex];t&&this.choose(t)}else e.key==="Escape"&&(e.preventDefault(),this.close())}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}get selected(){return this.options.find(e=>e.value===this.value)}move(e){const t=this.options.length;if(!t)return;let i=this.activeIndex;for(let r=0;r<t&&(i=(i+e+t)%t,!!this.options[i]?.disabled);r+=1);this.activeIndex=i,this.renderRoot.querySelector(`[data-index="${i}"]`)?.focus()}render(){let e;return l`
+ */let ni=class extends si{};ni.directiveName="unsafeSVG",ni.resultType=2;const pe=ra(ni);var oa=Object.defineProperty,aa=Object.getOwnPropertyDescriptor,ot=(o,e,t,i)=>{for(var r=i>1?void 0:i?aa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&oa(e,t,r),r};let ue=class extends x{constructor(){super(...arguments),this.label="",this.placeholder="Select…",this.options=[],this.value="",this.disabled=!1,this.open=!1,this.activeIndex=-1,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.openPanel=()=>{this.disabled||(this.open=!0,this.activeIndex=Math.max(0,this.options.findIndex(e=>e.value===this.value)),document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{this.renderRoot.querySelector(`[data-index="${this.activeIndex}"]`)?.focus()}))},this.close=()=>{this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())},this.choose=e=>{e.disabled||(this.value=e.value,this.emit("d-change",{value:e.value,option:e}),this.close())},this.onTriggerKey=e=>{["ArrowDown","ArrowUp","Enter"," "].includes(e.key)&&(e.preventDefault(),this.openPanel())},this.onListKey=e=>{if(e.key==="ArrowDown")e.preventDefault(),this.move(1);else if(e.key==="ArrowUp")e.preventDefault(),this.move(-1);else if(e.key==="Home")e.preventDefault(),this.activeIndex=0;else if(e.key==="End")e.preventDefault(),this.activeIndex=this.options.length-1;else if(e.key==="Enter"||e.key===" "){e.preventDefault();const t=this.options[this.activeIndex];t&&this.choose(t)}else e.key==="Escape"&&(e.preventDefault(),this.close())}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}get selected(){return this.options.find(e=>e.value===this.value)}move(e){const t=this.options.length;if(!t)return;let i=this.activeIndex;for(let r=0;r<t&&(i=(i+e+t)%t,!!this.options[i]?.disabled);r+=1);this.activeIndex=i,this.renderRoot.querySelector(`[data-index="${i}"]`)?.focus()}render(){let e;return l`
       ${this.label?l`<div class="label">${this.label}</div>`:""}
       <button
         class="trigger"
@@ -1062,7 +1062,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <span class="value ${this.selected?"":"placeholder"}">
           ${this.selected?.label??this.placeholder}
         </span>
-        <span class="chevron">${pe(fi(12))}</span>
+        <span class="chevron">${pe(yi(12))}</span>
       </button>
       ${this.open?l`<div class="panel" role="listbox" part="panel" @keydown=${this.onListKey}>
             ${this.options.map((t,i)=>{const r=t.group&&t.group!==e;return e=t.group,l`${r?l`<div class="group">${t.group}</div>`:""}
@@ -1077,11 +1077,11 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                   @click=${()=>this.choose(t)}
                   @pointerenter=${()=>this.activeIndex=i}
                 >
-                  <span class="check">${pe(Ji)}</span>
+                  <span class="check">${pe(io)}</span>
                   <span>${t.label}</span>
                 </button>`})}
           </div>`:""}
-    `}};ue.styles=[f,v`
+    `}};ue.styles=[m,v`
       :host {
         display: inline-block;
         position: relative;
@@ -1206,7 +1206,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         width: 14px;
         height: 14px;
       }
-    `];it([n()],ue.prototype,"label",2);it([n()],ue.prototype,"placeholder",2);it([n({attribute:!1})],ue.prototype,"options",2);it([n()],ue.prototype,"value",2);it([n({type:Boolean,reflect:!0})],ue.prototype,"disabled",2);it([g()],ue.prototype,"open",2);it([g()],ue.prototype,"activeIndex",2);ue=it([b("d-select")],ue);var ia=Object.defineProperty,oa=Object.getOwnPropertyDescriptor,Tr=(o,e,t,i)=>{for(var r=i>1?void 0:i?oa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ia(e,t,r),r};let Bt=class extends m{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("d-change",{checked:this.checked}))}}render(){return l`
+    `];ot([n()],ue.prototype,"label",2);ot([n()],ue.prototype,"placeholder",2);ot([n({attribute:!1})],ue.prototype,"options",2);ot([n()],ue.prototype,"value",2);ot([n({type:Boolean,reflect:!0})],ue.prototype,"disabled",2);ot([b()],ue.prototype,"open",2);ot([b()],ue.prototype,"activeIndex",2);ue=ot([f("d-select")],ue);var sa=Object.defineProperty,na=Object.getOwnPropertyDescriptor,Nr=(o,e,t,i)=>{for(var r=i>1?void 0:i?na(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&sa(e,t,r),r};let Bt=class extends x{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("d-change",{checked:this.checked}))}}render(){return l`
       <button
         part="switch"
         type="button"
@@ -1219,7 +1219,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <span class="track" aria-hidden="true"><span class="knob"></span></span>
         ${this.label?l`<span class="label">${this.label}</span>`:""}
       </button>
-    `}};Bt.styles=[f,v`
+    `}};Bt.styles=[m,v`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -1273,7 +1273,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];Tr([n({type:Boolean,reflect:!0})],Bt.prototype,"checked",2);Tr([n({type:Boolean,reflect:!0})],Bt.prototype,"disabled",2);Tr([n()],Bt.prototype,"label",2);Bt=Tr([b("d-switch")],Bt);var aa=Object.defineProperty,sa=Object.getOwnPropertyDescriptor,Fr=(o,e,t,i)=>{for(var r=i>1?void 0:i?sa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&aa(e,t,r),r};let _t=class extends m{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("d-change",{checked:this.checked}))}}render(){return l`
+    `];Nr([n({type:Boolean,reflect:!0})],Bt.prototype,"checked",2);Nr([n({type:Boolean,reflect:!0})],Bt.prototype,"disabled",2);Nr([n()],Bt.prototype,"label",2);Bt=Nr([f("d-switch")],Bt);var la=Object.defineProperty,da=Object.getOwnPropertyDescriptor,Ir=(o,e,t,i)=>{for(var r=i>1?void 0:i?da(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&la(e,t,r),r};let Rt=class extends x{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("d-change",{checked:this.checked}))}}render(){return l`
       <button
         part="checkbox"
         type="button"
@@ -1282,10 +1282,10 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         ?disabled=${this.disabled}
         @click=${this.toggle}
       >
-        <span class="box" aria-hidden="true">${pe(Ji)}</span>
+        <span class="box" aria-hidden="true">${pe(io)}</span>
         ${this.label?l`<span class="label">${this.label}</span>`:""}
       </button>
-    `}};_t.styles=[f,v`
+    `}};Rt.styles=[m,v`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -1342,7 +1342,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];Fr([n({type:Boolean,reflect:!0})],_t.prototype,"checked",2);Fr([n({type:Boolean,reflect:!0})],_t.prototype,"disabled",2);Fr([n()],_t.prototype,"label",2);_t=Fr([b("d-checkbox")],_t);var na=Object.defineProperty,la=Object.getOwnPropertyDescriptor,ye=(o,e,t,i)=>{for(var r=i>1?void 0:i?la(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&na(e,t,r),r};let Ve=class extends m{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.value="",this.name="",this.select=()=>{this.disabled||this.checked||(this.checked=!0,this.emit("d-change",{value:this.value}),this.closest("d-radio-group")?.querySelectorAll("d-radio").forEach(e=>{e!==this&&(e.checked=!1)}))}}render(){return l`
+    `];Ir([n({type:Boolean,reflect:!0})],Rt.prototype,"checked",2);Ir([n({type:Boolean,reflect:!0})],Rt.prototype,"disabled",2);Ir([n()],Rt.prototype,"label",2);Rt=Ir([f("d-checkbox")],Rt);var ca=Object.defineProperty,pa=Object.getOwnPropertyDescriptor,ye=(o,e,t,i)=>{for(var r=i>1?void 0:i?pa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ca(e,t,r),r};let Ye=class extends x{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.value="",this.name="",this.select=()=>{this.disabled||this.checked||(this.checked=!0,this.emit("d-change",{value:this.value}),this.closest("d-radio-group")?.querySelectorAll("d-radio").forEach(e=>{e!==this&&(e.checked=!1)}))}}render(){return l`
       <button
         part="radio"
         type="button"
@@ -1354,7 +1354,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <span class="mark" aria-hidden="true"><span class="dot"></span></span>
         ${this.label?l`<span class="label">${this.label}</span>`:""}
       </button>
-    `}};Ve.styles=[f,v`
+    `}};Ye.styles=[m,v`
       :host {
         display: inline-block;
         vertical-align: middle;
@@ -1403,7 +1403,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];ye([n({type:Boolean,reflect:!0})],Ve.prototype,"checked",2);ye([n({type:Boolean,reflect:!0})],Ve.prototype,"disabled",2);ye([n()],Ve.prototype,"label",2);ye([n()],Ve.prototype,"value",2);ye([n()],Ve.prototype,"name",2);Ve=ye([b("d-radio")],Ve);let Rt=class extends m{constructor(){super(...arguments),this.label="",this.value="",this.orientation="vertical",this.onChange=e=>{this.value=e.detail.value}}connectedCallback(){super.connectedCallback(),this.setAttribute("role","radiogroup"),this.label&&this.setAttribute("aria-label",this.label),this.addEventListener("d-change",this.onChange)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("d-change",this.onChange)}render(){return l`${this.label?l`<div class="label">${this.label}</div>`:""}<slot></slot>`}};Rt.styles=[f,v`
+    `];ye([n({type:Boolean,reflect:!0})],Ye.prototype,"checked",2);ye([n({type:Boolean,reflect:!0})],Ye.prototype,"disabled",2);ye([n()],Ye.prototype,"label",2);ye([n()],Ye.prototype,"value",2);ye([n()],Ye.prototype,"name",2);Ye=ye([f("d-radio")],Ye);let _t=class extends x{constructor(){super(...arguments),this.label="",this.value="",this.orientation="vertical",this.onChange=e=>{this.value=e.detail.value}}connectedCallback(){super.connectedCallback(),this.setAttribute("role","radiogroup"),this.label&&this.setAttribute("aria-label",this.label),this.addEventListener("d-change",this.onChange)}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("d-change",this.onChange)}render(){return l`${this.label?l`<div class="label">${this.label}</div>`:""}<slot></slot>`}};_t.styles=[m,v`
       :host {
         display: flex;
         flex-direction: column;
@@ -1420,7 +1420,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         color: var(--ui-color-text-muted);
         margin-bottom: 2px;
       }
-    `];ye([n()],Rt.prototype,"label",2);ye([n()],Rt.prototype,"value",2);ye([n({reflect:!0})],Rt.prototype,"orientation",2);Rt=ye([b("d-radio-group")],Rt);var da=Object.defineProperty,ca=Object.getOwnPropertyDescriptor,Kr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ca(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&da(e,t,r),r};let Tt=class extends m{constructor(){super(...arguments),this.options=[],this.value="",this.disabled=!1}choose(e){this.disabled||(this.value=e.value,this.emit("d-change",{value:e.value}))}render(){const e=Math.max(0,this.options.findIndex(t=>t.value===this.value));return l`
+    `];ye([n()],_t.prototype,"label",2);ye([n()],_t.prototype,"value",2);ye([n({reflect:!0})],_t.prototype,"orientation",2);_t=ye([f("d-radio-group")],_t);var ua=Object.defineProperty,ha=Object.getOwnPropertyDescriptor,qr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ha(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ua(e,t,r),r};let Tt=class extends x{constructor(){super(...arguments),this.options=[],this.value="",this.disabled=!1}choose(e){this.disabled||(this.value=e.value,this.emit("d-change",{value:e.value}))}render(){const e=Math.max(0,this.options.findIndex(t=>t.value===this.value));return l`
       <div
         class="track"
         role="tablist"
@@ -1437,7 +1437,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             ${t.label}
           </button>`)}
       </div>
-    `}};Tt.styles=[f,v`
+    `}};Tt.styles=[m,v`
       :host {
         display: inline-block;
       }
@@ -1489,7 +1489,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];Kr([n({attribute:!1})],Tt.prototype,"options",2);Kr([n()],Tt.prototype,"value",2);Kr([n({type:Boolean,reflect:!0})],Tt.prototype,"disabled",2);Tt=Kr([b("d-segmented")],Tt);var pa=Object.defineProperty,ua=Object.getOwnPropertyDescriptor,Nr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ua(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&pa(e,t,r),r};let Ft=class extends m{constructor(){super(...arguments),this.value="",this.placeholder="Search",this.shortcut="",this.onInput=e=>{this.value=e.target.value,this.emit("d-search",{value:this.value})},this.clear=()=>{this.value="",this.emit("d-search",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){return l`
+    `];qr([n({attribute:!1})],Tt.prototype,"options",2);qr([n()],Tt.prototype,"value",2);qr([n({type:Boolean,reflect:!0})],Tt.prototype,"disabled",2);Tt=qr([f("d-segmented")],Tt);var ga=Object.defineProperty,va=Object.getOwnPropertyDescriptor,Hr=(o,e,t,i)=>{for(var r=i>1?void 0:i?va(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ga(e,t,r),r};let Ft=class extends x{constructor(){super(...arguments),this.value="",this.placeholder="Search",this.shortcut="",this.onInput=e=>{this.value=e.target.value,this.emit("d-search",{value:this.value})},this.clear=()=>{this.value="",this.emit("d-search",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){return l`
       <div class="field" part="field">
         <span class="icon" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -1511,7 +1511,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               </svg>
             </button>`:this.shortcut?l`<kbd>${this.shortcut}</kbd>`:""}
       </div>
-    `}};Ft.styles=[f,v`
+    `}};Ft.styles=[m,v`
       :host {
         display: inline-block;
         width: 260px;
@@ -1577,13 +1577,43 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .clear:hover {
         background: color-mix(in srgb, var(--ui-color-text) 7%, transparent);
       }
-    `];Nr([n()],Ft.prototype,"value",2);Nr([n()],Ft.prototype,"placeholder",2);Nr([n()],Ft.prototype,"shortcut",2);Ft=Nr([b("d-search-field")],Ft);var ha=Object.defineProperty,va=Object.getOwnPropertyDescriptor,w=(o,e,t,i)=>{for(var r=i>1?void 0:i?va(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ha(e,t,r),r};let ga=0,y=class extends m{constructor(){super(...arguments),this.columns=[],this.rows=[],this.selectedKeys=[],this.keyField="id",this.selectable=!1,this.resizable=!1,this.loading=!1,this.emptyTitle="No results",this.emptyHint="Try adjusting your search or filters.",this.clearLabel="Clear",this.countSuffix="selected",this.filters={},this.paginated=!1,this.pageSize=5,this.pageSizes=[5,10,20],this.selectionType="checkbox",this.preserveSelectedRowKeys=!1,this.sortMode="single",this.expandable=!1,this.editable=!1,this.stickyHeader=!0,this.virtual=!1,this.rowHeight=44,this.summaryLabel="Summary",this.bordered=!1,this.striped=!1,this.size="md",this.searchable=!1,this.searchPlaceholder="Search",this.columnPanel=!1,this.columnDraggable=!1,this.caption="",this.label="Data table",this.sortState=[],this.filterValues={},this.page=1,this.openFilter="",this.internalExpanded=[],this.internalSearch="",this.internalHidden=[],this.internalOrder=[],this.editing=null,this.edited={},this.openColumns=!1,this.pendingFilter=[],this.scrollX=0,this.scrollY=0,this.viewportHeight=0,this.dragKey="",this.dragOverKey="",this.resizedWidths={},this.radioName=`d-table-${++ga}`,this.closeFilter=()=>{this.openFilter&&(this.openFilter="")},this.onFilterDocClick=e=>{(e.composedPath?.()??[]).some(t=>t.classList?.contains("filter-area"))||this.closeFilter()},this.closeColumns=()=>{this.openColumns&&(this.openColumns=!1)},this.onColumnsDocClick=e=>{(e.composedPath?.()??[]).some(t=>t.classList?.contains("column-area"))||this.closeColumns()},this.onScroll=e=>{const t=e.currentTarget;this.scrollX=t.scrollLeft,this.scrollY=t.scrollTop,this.viewportHeight=t.clientHeight}}updated(e){e.has("openFilter")&&(this.openFilter?document.addEventListener("pointerdown",this.onFilterDocClick):document.removeEventListener("pointerdown",this.onFilterDocClick)),e.has("openColumns")&&(this.openColumns?document.addEventListener("pointerdown",this.onColumnsDocClick):document.removeEventListener("pointerdown",this.onColumnsDocClick)),e.has("editing")&&this.editing&&requestAnimationFrame(()=>{const t=this.renderRoot.querySelector(".edit-input");t?.focus(),t?.select()})}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onFilterDocClick),document.removeEventListener("pointerdown",this.onColumnsDocClick)}get sourceRows(){return this.rows}set dataSource(e){this.rows=e}get dataSource(){return this.rows}get rowKey(){return this.keyField}set rowKey(e){this.keyField=e}key(e){return String(e[this.keyField]??e.id??"")}valueFor(e,t){return e[t.key]}topColumns(){const e=this.columnOrder??this.internalOrder,t=[...this.columns];if(e.length){const r=new Map(e.map((a,s)=>[a,s]));t.sort((a,s)=>(r.get(a.key)??999)-(r.get(s.key)??999))}const i=new Set(this.hiddenColumnKeys??this.internalHidden);return t.filter(r=>!i.has(r.key)&&!r.hidden)}leafColumns(){const e=[],t=(i,r)=>{i.forEach(a=>{a.children?.length?t(a.children,a.label):e.push({...a,parentLabel:r})})};return t(this.topColumns()),e}hasGroups(){return this.topColumns().some(e=>!!e.children?.length)}hasTreeData(e=this.sourceRows){return e.some(t=>(t.children?.length??0)>0||this.hasTreeData(t.children??[]))}columnWidth(e){return this.resizedWidths[e.key]??e.width??140}leftFixedCount(){let e=0;for(const t of this.leafColumns())if(t.fixed==="left")e+=1;else break;return e}rightFixedCount(){const e=this.leafColumns();let t=0;for(let i=e.length-1;i>=0&&e[i].fixed==="right";i-=1)t+=1;return t}fixedOffsets(){const e=new Map;let t=this.selectable?44:0;const i=this.leafColumns(),r=this.leftFixedCount();i.slice(0,r).forEach(p=>{e.set(p.key,t),t+=this.columnWidth(p)});const a=new Map;let s=44;const c=this.rightFixedCount();return i.slice(i.length-c).reverse().forEach(p=>{a.set(p.key,s),s+=this.columnWidth(p)}),{left:e,right:a}}activeSorts(){return this.sorts??this.sortState}sortDirection(e){return this.activeSorts().find(t=>t.key===e)?.direction??""}sortRank(e){return this.activeSorts().findIndex(t=>t.key===e)+1}activeExpanded(){return this.expandedRowKeys??this.internalExpanded}expandedSet(){return new Set(this.activeExpanded().map(String))}selectedSet(){return new Set(this.selectedKeys.map(String))}searchValue(){return(this.searchText??this.internalSearch).trim().toLowerCase()}columnFilters(e){if(e.filteredValue)return e.filteredValue;const t=this.filterValues[e.key];if(t?.length)return t;const i=this.filters[e.key];return i?[i]:[]}rowMatchesSearch(e,t){const i=this.searchValue();return i?t.some(r=>String(this.valueFor(e,r)??"").toLowerCase().includes(i)):!0}filteredRows(){const e=this.leafColumns(),t=this.searchValue(),i=p=>e.every(h=>{if(!h.filter?.length)return!0;const k=this.columnFilters(h);return k.length?k.includes(String(this.valueFor(p,h)??"")):!0})?t&&!this.rowMatchesSearch(p,e)?(Array.isArray(p.children)?p.children:[]).some(h=>i(h)):!0:!1,r=this.sourceRows.filter(i),a=this.activeSorts();if(!a.length)return r;const s=p=>p.direction==="asc"?1:-1,c=(p,h)=>{for(const k of a){const u=e.find(L=>L.key===k.key);if(!u)continue;const z=this.valueFor(p,u),j=this.valueFor(h,u);let C=0;if(typeof z=="number"&&typeof j=="number"?C=z-j:C=String(z??"").localeCompare(String(j??""),void 0,{numeric:!0}),C!==0)return C*s(k)}return 0};return r.sort(c)}pageConfig(){const e=this.pagination,t=!!e||this.paginated,i=Math.max(1,e?.pageSize??this.pageSize),r=e?.pageSizes??this.pageSizes;return{enabled:t,current:Math.max(1,e?.current??this.page),pageSize:i,pageSizes:r,total:e?.total,remote:!!e?.remote,showSizeChanger:e?.showSizeChanger??r.length>1}}pageRows(){const e=this.filteredRows(),t=this.pageConfig();if(!t.enabled)return{rows:e,total:e.length,pages:1,current:1,pageSize:e.length||t.pageSize,start:e.length?1:0,end:e.length,remote:!1};const i=t.remote?Math.max(0,t.total??e.length):e.length,r=Math.max(1,Math.ceil(i/Math.max(1,t.pageSize))||1),a=Math.min(t.current,r),s=t.remote?e:e.slice((a-1)*t.pageSize,a*t.pageSize),c=i===0?0:(a-1)*t.pageSize+1,p=Math.min(i,a*t.pageSize);return{rows:s,total:i,pages:r,current:a,pageSize:t.pageSize,start:c,end:p,remote:t.remote}}flatRows(e){const t=this.expandedSet(),i=[],r=(a,s)=>{a.forEach(c=>{const p=this.key(c),h=Array.isArray(c.children)?c.children:[];i.push({row:c,key:p,depth:s,hasChildren:h.length>0}),h.length&&t.has(p)&&r(h,s+1)})};return r(e,0),i}toggleSort(e){if(!e.sortable)return;const t=this.activeSorts(),i=t.find(s=>s.key===e.key),r=i?.direction==="asc"?"desc":i?.direction==="desc"?"":"asc";let a=t.filter(s=>s.key!==e.key);if(r){const s={key:e.key,direction:r};a=this.sortMode==="multiple"?[...a,s]:[s]}else this.sortMode!=="multiple"&&(a=[]);this.sorts||(this.sortState=a),this.page=1,this.emit("d-sort",{key:r?e.key:"",direction:r,sorts:a})}applyFilter(e,t){e.filteredValue!==void 0||(e.filterMultiple?this.filterValues={...this.filterValues,[e.key]:t}:this.filters={...this.filters,[e.key]:t[0]??""}),this.page=1,this.openFilter="",this.emit("d-filter",{key:e.key,value:t[0]??"",values:t,filters:{...this.filters,[e.key]:t[0]??""}})}toggleColumn(e,t){const i=new Set(this.hiddenColumnKeys??this.internalHidden);if(t?i.delete(e.key):i.add(e.key),i.size>=this.columns.length)return;const r=[...i];this.hiddenColumnKeys||(this.internalHidden=r),this.emit("d-column-change",{hiddenKeys:r,order:this.columnOrder??this.internalOrder})}moveColumn(e,t){const i=[...this.columnOrder??this.internalOrder],r=this.columns.map(h=>h.key),a=i.length?i:r,s=a.indexOf(e.key),c=s+t;if(s<0||c<0||c>=a.length)return;const p=[...a];[p[s],p[c]]=[p[c],p[s]],this.columnOrder||(this.internalOrder=p),this.emit("d-column-change",{hiddenKeys:this.hiddenColumnKeys??this.internalHidden,order:p})}dropColumn(e){if(!this.dragKey||this.dragKey===e.key){this.dragKey="",this.dragOverKey="";return}const t=[...this.columnOrder??this.internalOrder],i=t.length?t:this.columns.map(c=>c.key),r=i.indexOf(this.dragKey),a=i.indexOf(e.key);if(r<0||a<0)return;const s=[...i];s.splice(r,1),s.splice(a,0,this.dragKey),this.columnOrder||(this.internalOrder=s),this.emit("d-column-order",{order:s}),this.dragKey="",this.dragOverKey=""}toggleExpanded(e){const t=this.expandedSet(),i=t.has(e);i?t.delete(e):t.add(e);const r=[...t];this.expandedRowKeys||(this.internalExpanded=r),this.emit("d-expand",{key:e,expanded:!i,expandedKeys:r})}toggleRow(e,t){if(this.selectionType==="radio")this.selectedKeys=t?[e]:[];else{const i=new Set(this.selectedKeys.map(String));t?i.add(e):i.delete(e),this.selectedKeys=[...i]}this.emit("d-selection-change",{keys:this.selectedKeys,selectedRows:this.sourceRows.filter(i=>this.selectedKeys.map(String).includes(this.key(i)))})}toggleAll(e,t=this.pageRows().rows){const i=t.map(r=>this.key(r));this.selectionType!=="radio"&&(e?this.selectedKeys=this.preserveSelectedRowKeys?[...new Set([...this.selectedKeys.map(String),...i])]:i:this.selectedKeys=this.preserveSelectedRowKeys?this.selectedKeys.filter(r=>!i.includes(String(r))):[],this.emit("d-selection-change",{keys:this.selectedKeys,selectedRows:this.sourceRows.filter(r=>this.selectedKeys.map(String).includes(this.key(r)))}))}goPage(e,t){const i=Math.max(1,Math.min(t,e));i!==this.pageConfig().current&&(this.pagination?.current||(this.page=i),this.emit("d-page-change",{page:i,pageSize:this.pageConfig().pageSize,total:this.pageRows().total}),this.scrollY=0,this.renderRoot.querySelector(".wrap")?.scrollTo({top:0}))}changePageSize(e){this.pagination?.pageSize||(this.pageSize=e),this.page=1,this.emit("d-page-change",{page:1,pageSize:e,total:this.pageRows().total})}startResize(e,t){if(!this.resizable)return;const i=e.currentTarget.closest("th");if(!i)return;e.preventDefault();const r=e.clientX,a=i.getBoundingClientRect().width,s=this.leafColumns().findIndex(u=>u.key===t),c=[...this.renderRoot.querySelectorAll("col[data-col]")].find(u=>u.dataset.col===t);let p=a;const h=u=>{p=Math.round(Math.max(72,a+u.clientX-r)),c&&(c.style.width=`${p}px`)},k=()=>{document.removeEventListener("pointermove",h),document.removeEventListener("pointerup",k),this.resizedWidths={...this.resizedWidths,[t]:p},this.emit("d-column-resize",{index:s,key:t,width:`${p}px`,widthPx:p})};document.addEventListener("pointermove",h),document.addEventListener("pointerup",k)}onRowMenu(e,t){this.emit("d-row-menu",{key:this.key(t),row:t,x:e.clientX,y:e.clientY})}focusRow(e){const t=this.renderRoot.querySelectorAll("tbody tr[data-row]");t.length&&t[Math.max(0,Math.min(t.length-1,e))]?.focus()}onRowKey(e,t,i){if(e.target===e.currentTarget){if(e.key==="ArrowDown")e.preventDefault(),this.focusRow(i+1);else if(e.key==="ArrowUp")e.preventDefault(),this.focusRow(i-1);else if(e.key==="Home")e.preventDefault(),this.focusRow(0);else if(e.key==="End")e.preventDefault(),this.focusRow(this.renderRoot.querySelectorAll("tbody tr[data-row]").length-1);else if((this.selectable||this.selectionType==="radio")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const r=this.key(t);this.toggleRow(r,!this.selectedSet().has(r))}else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&Array.isArray(t.children)&&t.children.length){e.preventDefault();const r=this.expandedSet().has(this.key(t));e.key==="ArrowRight"&&!r&&this.toggleExpanded(this.key(t)),e.key==="ArrowLeft"&&r&&this.toggleExpanded(this.key(t))}}}startEdit(e,t){this.isEditable(t)&&(this.editing={key:this.key(e),column:t.key})}isEditable(e){return e.editable===!1?!1:e.editable===!0||this.editable}editValue(e,t){const i=`${this.key(e)}:${t.key}`;return this.editValues&&i in this.editValues?this.editValues[i]:this.edited[i]??this.valueFor(e,t)}commitEdit(e,t,i){const r=this.key(e);if(!this.editing||this.editing.key!==r||this.editing.column!==t.key)return;const a=`${r}:${t.key}`;this.edited={...this.edited,[a]:i},this.editing=null,this.emit("d-cell-edit",{key:r,column:t.key,value:i,row:e})}onEditKey(e,t,i){e.key==="Enter"?(e.preventDefault(),this.commitEdit(t,i,e.target.value)):e.key==="Escape"&&(e.preventDefault(),this.editing=null)}pageList(e,t){if(e<=7)return Array.from({length:e},(r,a)=>a+1);const i=[1];t>3&&i.push("…");for(let r=Math.max(2,t-1);r<=Math.min(e-1,t+1);r+=1)i.push(r);return t<e-2&&i.push("…"),i.push(e),i}cellContent(e,t,i){if(this.editing&&this.editing.key===this.key(e)&&this.editing.column===t.key)return l`<input
+    `];Hr([n()],Ft.prototype,"value",2);Hr([n()],Ft.prototype,"placeholder",2);Hr([n()],Ft.prototype,"shortcut",2);Ft=Hr([f("d-search-field")],Ft);var ba=Object.defineProperty,fa=Object.getOwnPropertyDescriptor,w=(o,e,t,i)=>{for(var r=i>1?void 0:i?fa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ba(e,t,r),r};let ma=0,y=class extends x{constructor(){super(...arguments),this.columns=[],this.rows=[],this.selectedKeys=[],this.keyField="id",this.selectable=!1,this.resizable=!1,this.loading=!1,this.emptyTitle="No results",this.emptyHint="Try adjusting your search or filters.",this.clearLabel="Clear",this.countSuffix="selected",this.filters={},this.paginated=!1,this.pageSize=5,this.pageSizes=[5,10,20],this.selectionType="checkbox",this.preserveSelectedRowKeys=!1,this.sortMode="single",this.expandable=!1,this.expandColumn=!1,this.expandActions=!1,this.editable=!1,this.stickyHeader=!0,this.virtual=!1,this.rowHeight=44,this.summaryLabel="Summary",this.bordered=!1,this.striped=!1,this.size="md",this.searchable=!1,this.searchPlaceholder="Search",this.columnPanel=!1,this.columnDraggable=!1,this.caption="",this.label="Data table",this.sortState=[],this.filterValues={},this.page=1,this.openFilter="",this.internalExpanded=[],this.internalSearch="",this.internalHidden=[],this.internalOrder=[],this.editing=null,this.edited={},this.openColumns=!1,this.pendingFilter=[],this.scrollX=0,this.scrollY=0,this.viewportHeight=0,this.dragKey="",this.dragOverKey="",this.resizedWidths={},this.radioName=`d-table-${++ma}`,this.closeFilter=()=>{this.openFilter&&(this.openFilter="")},this.onFilterDocClick=e=>{(e.composedPath?.()??[]).some(t=>t.classList?.contains("filter-area"))||this.closeFilter()},this.closeColumns=()=>{this.openColumns&&(this.openColumns=!1)},this.onColumnsDocClick=e=>{(e.composedPath?.()??[]).some(t=>t.classList?.contains("column-area"))||this.closeColumns()},this.onScroll=e=>{const t=e.currentTarget;this.scrollX=t.scrollLeft,this.scrollY=t.scrollTop,this.viewportHeight=t.clientHeight}}updated(e){e.has("openFilter")&&(this.openFilter?document.addEventListener("pointerdown",this.onFilterDocClick):document.removeEventListener("pointerdown",this.onFilterDocClick)),e.has("openColumns")&&(this.openColumns?document.addEventListener("pointerdown",this.onColumnsDocClick):document.removeEventListener("pointerdown",this.onColumnsDocClick)),e.has("editing")&&this.editing&&requestAnimationFrame(()=>{const t=this.renderRoot.querySelector(".edit-input");t?.focus(),t?.select()})}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onFilterDocClick),document.removeEventListener("pointerdown",this.onColumnsDocClick)}get sourceRows(){return this.rows}set dataSource(e){this.rows=e}get dataSource(){return this.rows}get rowKey(){return this.keyField}set rowKey(e){this.keyField=e}key(e){return String(e[this.keyField]??e.id??"")}valueFor(e,t){return e[t.key]}topColumns(){const e=this.columnOrder??this.internalOrder,t=[...this.columns];if(e.length){const r=new Map(e.map((a,s)=>[a,s]));t.sort((a,s)=>(r.get(a.key)??999)-(r.get(s.key)??999))}const i=new Set(this.hiddenColumnKeys??this.internalHidden);return t.filter(r=>!i.has(r.key)&&!r.hidden)}leafColumns(){const e=[],t=(i,r)=>{i.forEach(a=>{a.children?.length?t(a.children,a.label):e.push({...a,parentLabel:r})})};return t(this.topColumns()),e}hasGroups(){return this.topColumns().some(e=>!!e.children?.length)}hasTreeData(e=this.sourceRows){return e.some(t=>(t.children?.length??0)>0||this.hasTreeData(t.children??[]))}columnWidth(e){return this.resizedWidths[e.key]??e.width??140}leftFixedCount(){let e=0;for(const t of this.leafColumns())if(t.fixed==="left")e+=1;else break;return e}rightFixedCount(){const e=this.leafColumns();let t=0;for(let i=e.length-1;i>=0&&e[i].fixed==="right";i-=1)t+=1;return t}fixedOffsets(){const e=new Map;let t=(this.expandColumnActive()?44:0)+(this.selectable||this.selectionType==="radio"?44:0);const i=this.leafColumns(),r=this.leftFixedCount();i.slice(0,r).forEach(p=>{e.set(p.key,t),t+=this.columnWidth(p)});const a=new Map;let s=44;const c=this.rightFixedCount();return i.slice(i.length-c).reverse().forEach(p=>{a.set(p.key,s),s+=this.columnWidth(p)}),{left:e,right:a}}activeSorts(){return this.sorts??this.sortState}sortDirection(e){return this.activeSorts().find(t=>t.key===e)?.direction??""}sortRank(e){return this.activeSorts().findIndex(t=>t.key===e)+1}activeExpanded(){return this.expandedRowKeys??this.internalExpanded}expandedSet(){return new Set(this.activeExpanded().map(String))}selectedSet(){return new Set(this.selectedKeys.map(String))}searchValue(){return(this.searchText??this.internalSearch).trim().toLowerCase()}columnFilters(e){if(e.filteredValue)return e.filteredValue;const t=this.filterValues[e.key];if(t?.length)return t;const i=this.filters[e.key];return i?[i]:[]}rowMatchesSearch(e,t){const i=this.searchValue();return i?t.some(r=>String(this.valueFor(e,r)??"").toLowerCase().includes(i)):!0}filteredRows(){const e=this.leafColumns(),t=this.searchValue(),i=p=>e.every(h=>{if(!h.filter?.length)return!0;const $=this.columnFilters(h);return $.length?$.includes(String(this.valueFor(p,h)??"")):!0})?t&&!this.rowMatchesSearch(p,e)?(Array.isArray(p.children)?p.children:[]).some(h=>i(h)):!0:!1,r=this.sourceRows.filter(i),a=this.activeSorts();if(!a.length)return r;const s=p=>p.direction==="asc"?1:-1,c=(p,h)=>{for(const $ of a){const u=e.find(j=>j.key===$.key);if(!u)continue;const C=this.valueFor(p,u),E=this.valueFor(h,u);let z=0;if(typeof C=="number"&&typeof E=="number"?z=C-E:z=String(C??"").localeCompare(String(E??""),void 0,{numeric:!0}),z!==0)return z*s($)}return 0};return r.sort(c)}pageConfig(){const e=this.pagination,t=!!e||this.paginated,i=Math.max(1,e?.pageSize??this.pageSize),r=e?.pageSizes??this.pageSizes;return{enabled:t,current:Math.max(1,e?.current??this.page),pageSize:i,pageSizes:r,total:e?.total,remote:!!e?.remote,showSizeChanger:e?.showSizeChanger??r.length>1}}pageRows(){const e=this.filteredRows(),t=this.pageConfig();if(!t.enabled)return{rows:e,total:e.length,pages:1,current:1,pageSize:e.length||t.pageSize,start:e.length?1:0,end:e.length,remote:!1};const i=t.remote?Math.max(0,t.total??e.length):e.length,r=Math.max(1,Math.ceil(i/Math.max(1,t.pageSize))||1),a=Math.min(t.current,r),s=t.remote?e:e.slice((a-1)*t.pageSize,a*t.pageSize),c=i===0?0:(a-1)*t.pageSize+1,p=Math.min(i,a*t.pageSize);return{rows:s,total:i,pages:r,current:a,pageSize:t.pageSize,start:c,end:p,remote:t.remote}}flatRows(e){const t=this.expandedSet(),i=[],r=(a,s)=>{a.forEach(c=>{const p=this.key(c),h=Array.isArray(c.children)?c.children:[];i.push({row:c,key:p,depth:s,hasChildren:h.length>0}),h.length&&t.has(p)&&r(h,s+1)})};return r(e,0),i}toggleSort(e){if(!e.sortable)return;const t=this.activeSorts(),i=t.find(s=>s.key===e.key),r=i?.direction==="asc"?"desc":i?.direction==="desc"?"":"asc";let a=t.filter(s=>s.key!==e.key);if(r){const s={key:e.key,direction:r};a=this.sortMode==="multiple"?[...a,s]:[s]}else this.sortMode!=="multiple"&&(a=[]);this.sorts||(this.sortState=a),this.page=1,this.emit("d-sort",{key:r?e.key:"",direction:r,sorts:a})}applyFilter(e,t){e.filteredValue!==void 0||(e.filterMultiple?this.filterValues={...this.filterValues,[e.key]:t}:this.filters={...this.filters,[e.key]:t[0]??""}),this.page=1,this.openFilter="",this.emit("d-filter",{key:e.key,value:t[0]??"",values:t,filters:{...this.filters,[e.key]:t[0]??""}})}toggleColumn(e,t){const i=new Set(this.hiddenColumnKeys??this.internalHidden);if(t?i.delete(e.key):i.add(e.key),i.size>=this.columns.length)return;const r=[...i];this.hiddenColumnKeys||(this.internalHidden=r),this.emit("d-column-change",{hiddenKeys:r,order:this.columnOrder??this.internalOrder})}moveColumn(e,t){const i=[...this.columnOrder??this.internalOrder],r=this.columns.map(h=>h.key),a=i.length?i:r,s=a.indexOf(e.key),c=s+t;if(s<0||c<0||c>=a.length)return;const p=[...a];[p[s],p[c]]=[p[c],p[s]],this.columnOrder||(this.internalOrder=p),this.emit("d-column-change",{hiddenKeys:this.hiddenColumnKeys??this.internalHidden,order:p})}dropColumn(e){if(!this.dragKey||this.dragKey===e.key){this.dragKey="",this.dragOverKey="";return}const t=[...this.columnOrder??this.internalOrder],i=t.length?t:this.columns.map(c=>c.key),r=i.indexOf(this.dragKey),a=i.indexOf(e.key);if(r<0||a<0)return;const s=[...i];s.splice(r,1),s.splice(a,0,this.dragKey),this.columnOrder||(this.internalOrder=s),this.emit("d-column-order",{order:s}),this.dragKey="",this.dragOverKey=""}toggleExpanded(e){const t=this.expandedSet(),i=t.has(e);i?t.delete(e):t.add(e);const r=[...t];this.expandedRowKeys||(this.internalExpanded=r),this.emit("d-expand",{key:e,expanded:!i,expandedKeys:r})}expandColumnActive(){return this.expandable&&this.expandColumn}allRows(e){return e.flatMap(t=>[t,...this.allRows(t.children??[])])}expandableRowKeys(){return this.allRows(this.pageRows().rows).filter(e=>this.rowExpandable?this.rowExpandable(e):!0).map(e=>this.key(e))}expandAll(){this.setAllExpanded(!0)}collapseAll(){this.setAllExpanded(!1)}setAllExpanded(e){if(!this.expandable)return;const t=e?this.expandableRowKeys():[];this.expandedRowKeys||(this.internalExpanded=t),this.emit("d-expand-all",{expanded:e,expandedKeys:t})}expandIcon(e,t){return this.expandIconRender?this.expandIconRender(e,t):l`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>`}expandToggle(e,t,i,r){return this.expandable?r?l`<button
+      type="button"
+      class="expand-toggle"
+      aria-label=${`${i?"Collapse":"Expand"} details ${t}`}
+      aria-expanded=${i?"true":"false"}
+      title=${i?"Collapse details":"Expand details"}
+      @click=${()=>this.toggleExpanded(t)}
+    >
+      ${this.expandIcon(e,i)}
+    </button>`:l`<button
+        type="button"
+        class="expand-toggle"
+        disabled
+        aria-label=${`No details for ${t}`}
+        aria-disabled="true"
+        title="No details"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </button>`:d}expandHeader(e){if(!this.expandActions)return l`<span class="sr-only">Details</span>`;const t=e?"Collapse all details on this page":"Expand all details on this page";return l`<button
+      type="button"
+      class="expand-toggle expand-all"
+      aria-label=${t}
+      aria-expanded=${e?"true":"false"}
+      title=${t}
+      @click=${()=>this.setAllExpanded(!e)}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m7 9 5 5 5-5"></path>
+        <path d="m7 4 5 5 5-5"></path>
+      </svg>
+    </button>`}toggleRow(e,t){if(this.selectionType==="radio")this.selectedKeys=t?[e]:[];else{const i=new Set(this.selectedKeys.map(String));t?i.add(e):i.delete(e),this.selectedKeys=[...i]}this.emit("d-selection-change",{keys:this.selectedKeys,selectedRows:this.sourceRows.filter(i=>this.selectedKeys.map(String).includes(this.key(i)))})}toggleAll(e,t=this.pageRows().rows){const i=t.map(r=>this.key(r));this.selectionType!=="radio"&&(e?this.selectedKeys=this.preserveSelectedRowKeys?[...new Set([...this.selectedKeys.map(String),...i])]:i:this.selectedKeys=this.preserveSelectedRowKeys?this.selectedKeys.filter(r=>!i.includes(String(r))):[],this.emit("d-selection-change",{keys:this.selectedKeys,selectedRows:this.sourceRows.filter(r=>this.selectedKeys.map(String).includes(this.key(r)))}))}goPage(e,t){const i=Math.max(1,Math.min(t,e));i!==this.pageConfig().current&&(this.pagination?.current||(this.page=i),this.emit("d-page-change",{page:i,pageSize:this.pageConfig().pageSize,total:this.pageRows().total}),this.scrollY=0,this.renderRoot.querySelector(".wrap")?.scrollTo({top:0}))}changePageSize(e){this.pagination?.pageSize||(this.pageSize=e),this.page=1,this.emit("d-page-change",{page:1,pageSize:e,total:this.pageRows().total})}startResize(e,t){if(!this.resizable)return;const i=e.currentTarget.closest("th");if(!i)return;e.preventDefault();const r=e.clientX,a=i.getBoundingClientRect().width,s=this.leafColumns().findIndex(u=>u.key===t),c=[...this.renderRoot.querySelectorAll("col[data-col]")].find(u=>u.dataset.col===t);let p=a;const h=u=>{p=Math.round(Math.max(72,a+u.clientX-r)),c&&(c.style.width=`${p}px`)},$=()=>{document.removeEventListener("pointermove",h),document.removeEventListener("pointerup",$),this.resizedWidths={...this.resizedWidths,[t]:p},this.emit("d-column-resize",{index:s,key:t,width:`${p}px`,widthPx:p})};document.addEventListener("pointermove",h),document.addEventListener("pointerup",$)}onRowMenu(e,t){this.emit("d-row-menu",{key:this.key(t),row:t,x:e.clientX,y:e.clientY})}focusRow(e){const t=this.renderRoot.querySelectorAll("tbody tr[data-row]");t.length&&t[Math.max(0,Math.min(t.length-1,e))]?.focus()}onRowKey(e,t,i){if(e.target===e.currentTarget){if(e.key==="ArrowDown")e.preventDefault(),this.focusRow(i+1);else if(e.key==="ArrowUp")e.preventDefault(),this.focusRow(i-1);else if(e.key==="Home")e.preventDefault(),this.focusRow(0);else if(e.key==="End")e.preventDefault(),this.focusRow(this.renderRoot.querySelectorAll("tbody tr[data-row]").length-1);else if((this.selectable||this.selectionType==="radio")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();const r=this.key(t);this.toggleRow(r,!this.selectedSet().has(r))}else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&Array.isArray(t.children)&&t.children.length){e.preventDefault();const r=this.expandedSet().has(this.key(t));e.key==="ArrowRight"&&!r&&this.toggleExpanded(this.key(t)),e.key==="ArrowLeft"&&r&&this.toggleExpanded(this.key(t))}}}startEdit(e,t){this.isEditable(t)&&(this.editing={key:this.key(e),column:t.key})}isEditable(e){return e.editable===!1?!1:e.editable===!0||this.editable}editValue(e,t){const i=`${this.key(e)}:${t.key}`;return this.editValues&&i in this.editValues?this.editValues[i]:this.edited[i]??this.valueFor(e,t)}commitEdit(e,t,i){const r=this.key(e);if(!this.editing||this.editing.key!==r||this.editing.column!==t.key)return;const a=`${r}:${t.key}`;this.edited={...this.edited,[a]:i},this.editing=null,this.emit("d-cell-edit",{key:r,column:t.key,value:i,row:e})}onEditKey(e,t,i){e.key==="Enter"?(e.preventDefault(),this.commitEdit(t,i,e.target.value)):e.key==="Escape"&&(e.preventDefault(),this.editing=null)}pageList(e,t){if(e<=7)return Array.from({length:e},(r,a)=>a+1);const i=[1];t>3&&i.push("…");for(let r=Math.max(2,t-1);r<=Math.min(e-1,t+1);r+=1)i.push(r);return t<e-2&&i.push("…"),i.push(e),i}cellContent(e,t,i){if(this.editing&&this.editing.key===this.key(e)&&this.editing.column===t.key)return l`<input
         class="edit-input"
         aria-label=${t.label}
         .value=${String(this.editValue(e,t)??"")}
         @keydown=${c=>this.onEditKey(c,e,t)}
         @blur=${c=>this.commitEdit(e,t,c.target.value)}
-      />`;const r=this.editValue(e,t),a=t.render?t.render(r,e,i):r,s=a==null||a===""?"—":a;return t.ellipsis?l`<span class="cell-ellipsis" title=${String(r??"")}>${s}</span>`:s}fixedClass(e){return!e.fixed||this.hasGroups()?"":e.fixed==="left"?"fixed-left":"fixed-right"}fixedStyle(e){if(!e.fixed||this.hasGroups())return"";const t=this.fixedOffsets(),i=e.fixed==="left"?t.left.get(e.key):t.right.get(e.key);return i===void 0?"":`${e.fixed}:${i}px`}edgeShadow(e,t){if(!e.fixed||this.hasGroups())return!1;const i=this.renderRoot.querySelector(".wrap");if(!i)return!1;const r=i.scrollWidth-i.clientWidth;if(t==="left"){const s=this.leafColumns().filter(c=>c.fixed==="left");return this.scrollX>1&&s[s.length-1]?.key===e.key}const a=this.leafColumns().filter(s=>s.fixed==="right");return this.scrollX<r-1&&a[0]?.key===e.key}rowClass(e,t){return typeof this.rowClassName=="function"?this.rowClassName(e,t):this.rowClassName??""}virtualWindow(e){if(!this.virtual||e===0)return{start:0,end:e,top:0,bottom:0};const t=this.viewportHeight||(typeof this.height=="number"?this.height:440),i=Math.max(24,this.rowHeight),r=Math.ceil(t/i)+6,a=Math.max(0,Math.min(e-1,Math.floor(this.scrollY/i)-3)),s=Math.min(e,a+r);return{start:a,end:s,top:a*i,bottom:Math.max(0,(e-s)*i)}}render(){const e=this.pageRows(),t=this.leafColumns(),i=this.topColumns(),r=this.hasGroups(),a=this.flatRows(e.rows),s=this.expandedSet(),c=this.selectedSet(),p=this.selectable||this.selectionType==="radio",h=t.length+(p?1:0)+1,k=this.virtual&&!r&&!this.expandable&&!a.some($=>$.hasChildren),u=this.virtualWindow(a.length),z=k?a.slice(u.start,u.end):a,j=e.rows.length>0&&e.rows.every($=>c.has(this.key($))),C=e.rows.some($=>c.has(this.key($))),L=this.height?`height:${typeof this.height=="number"?`${this.height}px`:this.height};max-height:none;`:"";return l`
+      />`;const r=this.editValue(e,t),a=t.render?t.render(r,e,i):r,s=a==null||a===""?"—":a;return t.ellipsis?l`<span class="cell-ellipsis" title=${String(r??"")}>${s}</span>`:s}fixedClass(e){return!e.fixed||this.hasGroups()?"":e.fixed==="left"?"fixed-left":"fixed-right"}fixedStyle(e){if(!e.fixed||this.hasGroups())return"";const t=this.fixedOffsets(),i=e.fixed==="left"?t.left.get(e.key):t.right.get(e.key);return i===void 0?"":`${e.fixed}:${i}px`}edgeShadow(e,t){if(!e.fixed||this.hasGroups())return!1;const i=this.renderRoot.querySelector(".wrap");if(!i)return!1;const r=i.scrollWidth-i.clientWidth;if(t==="left"){const s=this.leafColumns().filter(c=>c.fixed==="left");return this.scrollX>1&&s[s.length-1]?.key===e.key}const a=this.leafColumns().filter(s=>s.fixed==="right");return this.scrollX<r-1&&a[0]?.key===e.key}rowClass(e,t){return typeof this.rowClassName=="function"?this.rowClassName(e,t):this.rowClassName??""}virtualWindow(e){if(!this.virtual||e===0)return{start:0,end:e,top:0,bottom:0};const t=this.viewportHeight||(typeof this.height=="number"?this.height:440),i=Math.max(24,this.rowHeight),r=Math.ceil(t/i)+6,a=Math.max(0,Math.min(e-1,Math.floor(this.scrollY/i)-3)),s=Math.min(e,a+r);return{start:a,end:s,top:a*i,bottom:Math.max(0,(e-s)*i)}}render(){const e=this.pageRows(),t=this.leafColumns(),i=this.topColumns(),r=this.hasGroups(),a=this.flatRows(e.rows),s=this.expandedSet(),c=this.selectedSet(),p=this.selectable||this.selectionType==="radio",h=this.expandColumnActive(),$=t.length+(p?1:0)+(h?1:0)+1,u=h?this.expandableRowKeys():[],C=u.length>0&&u.every(k=>s.has(k)),E=this.virtual&&!r&&!this.expandable&&!a.some(k=>k.hasChildren),z=this.virtualWindow(a.length),j=E?a.slice(z.start,z.end):a,N=e.rows.length>0&&e.rows.every(k=>c.has(this.key(k))),Ke=e.rows.some(k=>c.has(this.key(k))),ke=this.height?`height:${typeof this.height=="number"?`${this.height}px`:this.height};max-height:none;`:"";return l`
       <div class="card" part="card">
         ${this.selectedKeys.length?l`<div class="batch" part="batch">
               <strong>${this.selectedKeys.length} ${this.countSuffix}</strong>
@@ -1601,7 +1631,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                       aria-label=${this.label||this.searchPlaceholder}
                       placeholder=${this.searchPlaceholder}
                       .value=${this.searchText??this.internalSearch}
-                      @input=${$=>{const P=$.target.value;this.searchText===void 0&&(this.internalSearch=P),this.page=1,this.emit("d-search",{value:P})}}
+                      @input=${k=>{const g=k.target.value;this.searchText===void 0&&(this.internalSearch=g),this.page=1,this.emit("d-search",{value:g})}}
                     />
                   </label>`:d}
               ${this.columnPanel?l`<span class="column-area">
@@ -1616,30 +1646,30 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                       ${"Columns"}
                     </button>
                     ${this.openColumns?l`<div class="column-menu" role="dialog" aria-label="Column settings">
-                          ${i.map(($,P)=>l`<div class="row">
+                          ${i.map((k,g)=>l`<div class="row">
                               <label>
                                 <input
                                   type="checkbox"
-                                  .checked=${!(this.hiddenColumnKeys??this.internalHidden).includes($.key)}
-                                  @change=${O=>this.toggleColumn($,O.target.checked)}
+                                  .checked=${!(this.hiddenColumnKeys??this.internalHidden).includes(k.key)}
+                                  @change=${M=>this.toggleColumn(k,M.target.checked)}
                                 />
-                                <span>${$.label}</span>
+                                <span>${k.label}</span>
                               </label>
                               <button
                                 type="button"
                                 class="move"
-                                aria-label=${`Move ${$.label} up`}
-                                ?disabled=${P===0}
-                                @click=${()=>this.moveColumn($,-1)}
+                                aria-label=${`Move ${k.label} up`}
+                                ?disabled=${g===0}
+                                @click=${()=>this.moveColumn(k,-1)}
                               >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 14 6-6 6 6"></path></svg>
                               </button>
                               <button
                                 type="button"
                                 class="move"
-                                aria-label=${`Move ${$.label} down`}
-                                ?disabled=${P===i.length-1}
-                                @click=${()=>this.moveColumn($,1)}
+                                aria-label=${`Move ${k.label} down`}
+                                ?disabled=${g===i.length-1}
+                                @click=${()=>this.moveColumn(k,1)}
                               >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 10 6 6 6-6"></path></svg>
                               </button>
@@ -1647,59 +1677,67 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                         </div>`:d}
                   </span>`:d}
             </div>`:d}
-        <div class="wrap" part="wrap" style=${L} ?data-height=${!!this.height} @scroll=${this.onScroll}>
+        <div class="wrap" part="wrap" style=${ke} ?data-height=${!!this.height} @scroll=${this.onScroll}>
           <table
             role=${this.expandable||this.hasTreeData()?"treegrid":"grid"}
             aria-label=${this.label||this.caption||"Data table"}
-            aria-rowcount=${a.length+1+(r?1:0)+(this.expandable&&this.expandRender?a.filter($=>s.has($.key)).length:0)}
-            aria-colcount=${h}
+            aria-rowcount=${a.length+1+(r?1:0)+(this.expandable&&this.expandRender?a.filter(k=>s.has(k.key)).length:0)}
+            aria-colcount=${$}
             aria-busy=${this.loading?"true":"false"}
             class=${`${this.bordered?"bordered":""} ${this.striped?"striped":""} ${this.stickyHeader?"":"no-sticky"} size-${this.size}`}
           >
             <caption class="sr-only">${this.caption||this.label||"Data table"}</caption>
             <colgroup>
+              ${h?l`<col class="expand" />`:d}
               ${p?l`<col class="check" />`:d}
-              ${t.map($=>l`<col data-col=${$.key} style=${`width:${this.columnWidth($)}px`} />`)}
+              ${t.map(k=>l`<col data-col=${k.key} style=${`width:${this.columnWidth(k)}px`} />`)}
               <col class="actions" />
             </colgroup>
             <thead>
               ${r?l`<tr class="groups">
-                    ${p?l`<th role="columnheader" rowspan="2" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?"left:0px":""}>
+                    ${h?l`<th role="columnheader" rowspan="2" class=${`expand-cell ${this.leftFixedCount()?"fixed-left":""}`} style=${this.leftFixedCount()?"left:0px":""}>
+                          ${this.expandHeader(C)}
+                        </th>`:d}
+                    ${p?l`<th role="columnheader" rowspan="2" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?`left:${h?44:0}px`:""}>
                           ${this.selectionType==="checkbox"?l`<input
                                 class="check"
                                 type="checkbox"
                                 aria-label="Select all rows"
-                                .checked=${j}
-                                .indeterminate=${C&&!j}
-                                @change=${$=>this.toggleAll($.target.checked,e.rows)}
+                                .checked=${N}
+                                .indeterminate=${Ke&&!N}
+                                @change=${k=>this.toggleAll(k.target.checked,e.rows)}
                               />`:l`<span class="sr-only">Select</span>`}
                         </th>`:d}
-                    ${i.map($=>$.children?.length?l`<th role="columnheader" colspan=${$.children.length}>${$.label}</th>`:this.headCell($,2))}
+                    ${i.map(k=>k.children?.length?l`<th role="columnheader" colspan=${k.children.length}>${k.label}</th>`:this.headCell(k,2))}
                     <th role="columnheader" rowspan="2" class=${this.rightFixedCount()?"fixed-right":""} style=${this.rightFixedCount()?"right:0px":""}><span class="sr-only">Actions</span></th>
                   </tr>`:d}
               <tr>
-                ${p&&!r?l`<th role="columnheader" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?"left:0px":""}>
+                ${h&&!r?l`<th role="columnheader" class=${`expand-cell ${this.leftFixedCount()?"fixed-left":""}`} style=${this.leftFixedCount()?"left:0px":""}>
+                      ${this.expandHeader(C)}
+                    </th>`:d}
+                ${p&&!r?l`<th role="columnheader" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?`left:${h?44:0}px`:""}>
                       ${this.selectionType==="checkbox"?l`<input
                             class="check"
                             type="checkbox"
                             aria-label="Select all rows"
-                            .checked=${j}
-                            .indeterminate=${C&&!j}
-                            @change=${$=>this.toggleAll($.target.checked,e.rows)}
+                            .checked=${N}
+                            .indeterminate=${Ke&&!N}
+                            @change=${k=>this.toggleAll(k.target.checked,e.rows)}
                           />`:l`<span class="sr-only">Select</span>`}
                     </th>`:d}
-                ${r?i.flatMap($=>$.children?.length?$.children.map(P=>this.headCell(P)):[]):t.map($=>this.headCell($))}
+                ${r?i.flatMap(k=>k.children?.length?k.children.map(g=>this.headCell(g)):[]):t.map(k=>this.headCell(k))}
                 ${r?d:l`<th role="columnheader" class=${this.rightFixedCount()?"fixed-right":""} style=${this.rightFixedCount()?"right:0px":""}><span class="sr-only">Actions</span></th>`}
               </tr>
             </thead>
             <tbody>
               ${this.loading?Array.from({length:6}).map(()=>l`<tr>
+                      ${h?l`<td role="gridcell"></td>`:d}
                       ${p?l`<td role="gridcell"></td>`:d}
-                      ${t.map(($,P)=>l`<td role="gridcell"><div class="sk" style=${`width:${45+P*17%40}%`}></div></td>`)}
+                      ${t.map((k,g)=>l`<td role="gridcell"><div class="sk" style=${`width:${45+g*17%40}%`}></div></td>`)}
                       <td role="gridcell"></td>
                     </tr>`):d}
               ${!this.loading&&a.length===0?l`<tr>
-                    <td role="gridcell" colspan=${h}>
+                    <td role="gridcell" colspan=${$}>
                       <div class="empty" part="empty">
                         <slot name="empty">
                           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -1712,69 +1750,64 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                       </div>
                     </td>
                   </tr>`:d}
-              ${!this.loading&&k&&u.top>0?l`<tr class="spacer" aria-hidden="true"><td colspan=${h} style=${`height:${u.top}px`}></td></tr>`:d}
-              ${this.loading?d:z.map(($,P)=>{const{row:O,key:E,depth:x,hasChildren:M}=$,D=c.has(E),A=s.has(E),ke=k?u.start+P:P,fo=this.expandable&&(this.rowExpandable?this.rowExpandable(O):!0);return l`<tr
+              ${!this.loading&&E&&z.top>0?l`<tr class="spacer" aria-hidden="true"><td colspan=${$} style=${`height:${z.top}px`}></td></tr>`:d}
+              ${this.loading?d:j.map((k,g)=>{const{row:M,key:D,depth:A,hasChildren:Ne}=k,ar=c.has(D),sr=s.has(D),jr=E?z.start+g:g,Mi=this.expandable&&(this.rowExpandable?this.rowExpandable(M):!0);return l`<tr
                       role="row"
                       data-row
-                      data-selected=${D?"true":"false"}
-                      data-key=${E}
-                      class=${this.rowClass(O,ke)}
-                      aria-selected=${p?D?"true":"false":d}
-                      aria-level=${M?x+1:d}
-                      aria-expanded=${M?A?"true":"false":d}
-                      tabindex=${D||this.selectedKeys.length===0&&P===0?"0":"-1"}
-                      @keydown=${B=>this.onRowKey(B,O,ke)}
+                      data-selected=${ar?"true":"false"}
+                      data-key=${D}
+                      class=${this.rowClass(M,jr)}
+                      aria-selected=${p?ar?"true":"false":d}
+                      aria-level=${Ne?A+1:d}
+                      aria-expanded=${Ne?sr?"true":"false":d}
+                      tabindex=${ar||this.selectedKeys.length===0&&g===0?"0":"-1"}
+                      @keydown=${P=>this.onRowKey(P,M,jr)}
                     >
-                      ${p?l`<td role="gridcell" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?"left:0px":""}>
+                      ${h?l`<td role="gridcell" class=${`expand-cell ${this.leftFixedCount()?"fixed-left":""}`} style=${this.leftFixedCount()?"left:0px":""}>
+                            ${this.expandToggle(M,D,sr,Mi)}
+                          </td>`:d}
+                      ${p?l`<td role="gridcell" class=${this.leftFixedCount()?"fixed-left":""} style=${this.leftFixedCount()?`left:${h?44:0}px`:""}>
                             ${this.selectionType==="radio"?l`<input
                                   class="check"
                                   type="radio"
                                   name=${this.radioName}
-                                  aria-label=${`Select row ${E}`}
-                                  .checked=${D}
-                                  @change=${()=>this.toggleRow(E,!0)}
+                                  aria-label=${`Select row ${D}`}
+                                  .checked=${ar}
+                                  @change=${()=>this.toggleRow(D,!0)}
                                 />`:l`<input
                                   class="check"
                                   type="checkbox"
-                                  aria-label=${`Select row ${E}`}
-                                  .checked=${D}
-                                  @change=${B=>this.toggleRow(E,B.target.checked)}
+                                  aria-label=${`Select row ${D}`}
+                                  .checked=${ar}
+                                  @change=${P=>this.toggleRow(D,P.target.checked)}
                                 />`}
                           </td>`:d}
-                      ${t.map((B,mo)=>l`<td
+                      ${t.map((P,wo)=>l`<td
                           role="gridcell"
-                          class=${`${B.align??""} ${B.mono?"mono":""} ${B.className??""} ${this.fixedClass(B)} ${this.edgeShadow(B,"left")||this.edgeShadow(B,"right")?"shadow":""}`}
-                          style=${this.fixedStyle(B)}
-                          @dblclick=${()=>this.startEdit(O,B)}
+                          class=${`${P.align??""} ${P.mono?"mono":""} ${P.className??""} ${this.fixedClass(P)} ${this.edgeShadow(P,"left")||this.edgeShadow(P,"right")?"shadow":""}`}
+                          style=${this.fixedStyle(P)}
+                          @dblclick=${()=>this.startEdit(M,P)}
                         >
-                          ${mo===0?l`<span class="cell-inline">
-                                ${M?l`<button
+                          ${wo===0?l`<span class="cell-inline">
+                                ${Ne?l`<button
                                       type="button"
                                       class="tree-toggle"
-                                      aria-label=${`${A?"Collapse":"Expand"} row ${E}`}
-                                      aria-expanded=${A?"true":"false"}
-                                      @click=${()=>this.toggleExpanded(E)}
+                                      aria-label=${`${sr?"Collapse":"Expand"} row ${D}`}
+                                      aria-expanded=${sr?"true":"false"}
+                                      @click=${()=>this.toggleExpanded(D)}
                                     >
                                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
                                     </button>`:d}
-                                ${fo?l`<button
-                                      type="button"
-                                      class="expand-toggle"
-                                      aria-label=${`${A?"Collapse":"Expand"} details ${E}`}
-                                      aria-expanded=${A?"true":"false"}
-                                      @click=${()=>this.toggleExpanded(E)}
-                                    >
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
-                                    </button>`:d}
-                                ${this.cellContent(O,B,ke)}
-                              </span>`:this.cellContent(O,B,ke)}
+                                ${h?d:this.expandToggle(M,D,sr,Mi)}
+                                ${this.cellContent(M,P,jr)}
+                              </span>`:this.cellContent(M,P,jr)}
                         </td>`)}
                       <td role="gridcell" class=${this.rightFixedCount()?"fixed-right":""} style=${this.rightFixedCount()?"right:0px":""}>
                         <button
                           class="row-action"
                           type="button"
                           aria-label="Row actions"
-                          @click=${B=>this.onRowMenu(B,O)}
+                          @click=${P=>this.onRowMenu(P,M)}
                         >
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <circle cx="5" cy="12" r="1.6"></circle>
@@ -1784,18 +1817,19 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                         </button>
                       </td>
                     </tr>
-                    ${this.expandable&&s.has(E)&&this.expandRender?l`<tr class="expand-row" role="row">
-                          <td role="gridcell" colspan=${h}>
-                            <div class="expand-content">${this.expandRender(O)}</div>
+                    ${this.expandable&&s.has(D)&&this.expandRender?l`<tr class="expand-row" role="row">
+                          <td role="gridcell" colspan=${$}>
+                            <div class="expand-content">${this.expandRender(M)}</div>
                           </td>
                         </tr>`:d}`})}
-              ${!this.loading&&k&&u.bottom>0?l`<tr class="spacer" aria-hidden="true"><td colspan=${h} style=${`height:${u.bottom}px`}></td></tr>`:d}
+              ${!this.loading&&E&&z.bottom>0?l`<tr class="spacer" aria-hidden="true"><td colspan=${$} style=${`height:${z.bottom}px`}></td></tr>`:d}
             </tbody>
             ${this.summary&&Object.keys(this.summary).length?l`<tfoot>
                   <tr>
+                    ${h?l`<td role="gridcell"></td>`:d}
                     ${p?l`<td role="gridcell"></td>`:d}
-                    ${t.map(($,P)=>l`<td role="gridcell" class=${$.align??""}>
-                        ${P===0?this.summaryLabel:this.summary?.[$.key]??""}
+                    ${t.map((k,g)=>l`<td role="gridcell" class=${k.align??""}>
+                        ${g===0?this.summaryLabel:this.summary?.[k.key]??""}
                       </td>`)}
                     <td role="gridcell"></td>
                   </tr>
@@ -1808,9 +1842,9 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 ${this.pageConfig().showSizeChanger?l`<select
                       aria-label="Rows per page"
                       .value=${String(e.pageSize)}
-                      @change=${$=>this.changePageSize(Number($.target.value))}
+                      @change=${k=>this.changePageSize(Number(k.target.value))}
                     >
-                      ${this.pageConfig().pageSizes.map($=>l`<option value=${String($)} ?selected=${$===e.pageSize}>${$} / page</option>`)}
+                      ${this.pageConfig().pageSizes.map(k=>l`<option value=${String(k)} ?selected=${k===e.pageSize}>${k} / page</option>`)}
                     </select>`:d}
                 <button
                   type="button"
@@ -1820,13 +1854,13 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
                 </button>
-                ${this.pageList(e.pages,e.current).map($=>$==="…"?l`<span class="ellipsis" aria-hidden="true">…</span>`:l`<button
+                ${this.pageList(e.pages,e.current).map(k=>k==="…"?l`<span class="ellipsis" aria-hidden="true">…</span>`:l`<button
                         type="button"
-                        aria-label=${`Page ${$}`}
-                        aria-current=${$===e.current?"true":"false"}
-                        @click=${()=>this.goPage($,e.pages)}
+                        aria-label=${`Page ${k}`}
+                        aria-current=${k===e.current?"true":"false"}
+                        @click=${()=>this.goPage(k,e.pages)}
                       >
-                        ${$}
+                        ${k}
                       </button>`)}
                 <button
                   type="button"
@@ -1916,7 +1950,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </span>`:d}
         ${this.resizable?l`<span class="resizer" @pointerdown=${r=>this.startResize(r,e.key)}></span>`:d}
       </div>
-      </th>`}hasToolbar(){return!!this.querySelector('[slot="toolbar"]')}};y.styles=[f,v`
+      </th>`}hasToolbar(){return!!this.querySelector('[slot="toolbar"]')}};y.styles=[m,v`
       :host {
         display: block;
       }
@@ -2115,6 +2149,9 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-right: 0;
       }
       col.check {
+        width: 44px;
+      }
+      col.expand {
         width: 44px;
       }
       col.actions {
@@ -2326,6 +2363,27 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .tree-toggle[aria-expanded='true'] svg,
       .expand-toggle[aria-expanded='true'] svg {
         transform: rotate(90deg);
+      }
+      .expand-cell {
+        padding: 0;
+        text-align: center;
+      }
+      .expand-cell .expand-toggle {
+        margin: 0;
+      }
+      .expand-toggle:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .expand-toggle:disabled:hover {
+        background: none;
+        color: var(--ui-color-text-subtle);
+      }
+      .expand-toggle.expand-all {
+        color: var(--ui-color-text-muted);
+      }
+      .expand-toggle.expand-all[aria-expanded='true'] svg {
+        transform: rotate(180deg);
       }
       .cell-inline {
         display: inline-flex;
@@ -2632,7 +2690,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         background: var(--ui-color-surface);
         font-size: 11px;
       }
-    `];w([n({attribute:!1})],y.prototype,"columns",2);w([n({attribute:!1})],y.prototype,"rows",2);w([n({attribute:!1})],y.prototype,"selectedKeys",2);w([n({attribute:"key-field"})],y.prototype,"keyField",2);w([n({type:Boolean,reflect:!0})],y.prototype,"selectable",2);w([n({type:Boolean,reflect:!0})],y.prototype,"resizable",2);w([n({type:Boolean,reflect:!0})],y.prototype,"loading",2);w([n({attribute:"empty-title"})],y.prototype,"emptyTitle",2);w([n({attribute:"empty-hint"})],y.prototype,"emptyHint",2);w([n({attribute:"clear-label"})],y.prototype,"clearLabel",2);w([n({attribute:"count-suffix"})],y.prototype,"countSuffix",2);w([n({attribute:!1})],y.prototype,"filters",2);w([n({type:Boolean,reflect:!0})],y.prototype,"paginated",2);w([n({type:Number,attribute:"page-size"})],y.prototype,"pageSize",2);w([n({attribute:!1})],y.prototype,"pageSizes",2);w([n({attribute:!1})],y.prototype,"pagination",2);w([n({attribute:"selection-type"})],y.prototype,"selectionType",2);w([n({attribute:"preserve-selected-row-keys",type:Boolean})],y.prototype,"preserveSelectedRowKeys",2);w([n({attribute:"sort-mode"})],y.prototype,"sortMode",2);w([n({attribute:!1})],y.prototype,"sorts",2);w([n({attribute:"expandable",type:Boolean})],y.prototype,"expandable",2);w([n({attribute:!1})],y.prototype,"expandedRowKeys",2);w([n({attribute:!1})],y.prototype,"expandRender",2);w([n({attribute:!1})],y.prototype,"rowExpandable",2);w([n({attribute:"editable",type:Boolean})],y.prototype,"editable",2);w([n({attribute:!1})],y.prototype,"editValues",2);w([n({attribute:!1})],y.prototype,"height",2);w([n({attribute:"sticky-header",type:Boolean})],y.prototype,"stickyHeader",2);w([n({attribute:"virtual",type:Boolean})],y.prototype,"virtual",2);w([n({attribute:"row-height",type:Number})],y.prototype,"rowHeight",2);w([n({attribute:!1})],y.prototype,"summary",2);w([n({attribute:"summary-label"})],y.prototype,"summaryLabel",2);w([n({attribute:"bordered",type:Boolean})],y.prototype,"bordered",2);w([n({attribute:"striped",type:Boolean})],y.prototype,"striped",2);w([n()],y.prototype,"size",2);w([n({attribute:!1})],y.prototype,"rowClassName",2);w([n({attribute:"searchable",type:Boolean})],y.prototype,"searchable",2);w([n({attribute:"search-placeholder"})],y.prototype,"searchPlaceholder",2);w([n({attribute:"search-text"})],y.prototype,"searchText",2);w([n({attribute:"column-panel",type:Boolean})],y.prototype,"columnPanel",2);w([n({attribute:"column-draggable",type:Boolean})],y.prototype,"columnDraggable",2);w([n({attribute:!1})],y.prototype,"hiddenColumnKeys",2);w([n({attribute:!1})],y.prototype,"columnOrder",2);w([n()],y.prototype,"caption",2);w([n()],y.prototype,"label",2);w([g()],y.prototype,"sortState",2);w([g()],y.prototype,"filterValues",2);w([g()],y.prototype,"page",2);w([g()],y.prototype,"openFilter",2);w([g()],y.prototype,"internalExpanded",2);w([g()],y.prototype,"internalSearch",2);w([g()],y.prototype,"internalHidden",2);w([g()],y.prototype,"internalOrder",2);w([g()],y.prototype,"editing",2);w([g()],y.prototype,"edited",2);w([g()],y.prototype,"openColumns",2);w([g()],y.prototype,"pendingFilter",2);w([g()],y.prototype,"scrollX",2);w([g()],y.prototype,"scrollY",2);w([g()],y.prototype,"viewportHeight",2);w([g()],y.prototype,"dragKey",2);w([g()],y.prototype,"dragOverKey",2);w([g()],y.prototype,"resizedWidths",2);w([g()],y.prototype,"radioName",2);y=w([b("d-table")],y);var ba=Object.defineProperty,fa=Object.getOwnPropertyDescriptor,Ir=(o,e,t,i)=>{for(var r=i>1?void 0:i?fa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ba(e,t,r),r};const Bi={home:'<path d="M4 10.5 12 4l8 6.5V20H4z"></path><path d="M9.5 20v-6h5v6"></path>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>',table:'<rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 10h18M9 10v9"></path>',layers:'<path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path>',chart:'<path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 15v-4M12 15V8M16 15v-6"></path>',users:'<circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path><path d="M16 6.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.4A5.5 5.5 0 0 1 20.5 19"></path>',settings:'<circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"></path>',command:'<path d="M9 9h6v6H9z"></path><path d="M9 9a3 3 0 1 0-3 3h3M15 9a3 3 0 1 1 3 3h-3M9 15a3 3 0 1 1-3-3h3M15 15a3 3 0 1 0 3-3h-3"></path>',inbox:'<path d="M4 13h4l1.5 3h5L16 13h4"></path><path d="M4 13 6.5 5h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5Z"></path>'};let Kt=class extends m{constructor(){super(...arguments),this.sections=[],this.selected="",this.collapsed=!1}toggle(){this.collapsed=!this.collapsed,this.emit("d-collapse",{collapsed:this.collapsed})}navigate(e){this.selected=e,this.emit("d-navigate",{id:e})}render(){return l`
+    `];w([n({attribute:!1})],y.prototype,"columns",2);w([n({attribute:!1})],y.prototype,"rows",2);w([n({attribute:!1})],y.prototype,"selectedKeys",2);w([n({attribute:"key-field"})],y.prototype,"keyField",2);w([n({type:Boolean,reflect:!0})],y.prototype,"selectable",2);w([n({type:Boolean,reflect:!0})],y.prototype,"resizable",2);w([n({type:Boolean,reflect:!0})],y.prototype,"loading",2);w([n({attribute:"empty-title"})],y.prototype,"emptyTitle",2);w([n({attribute:"empty-hint"})],y.prototype,"emptyHint",2);w([n({attribute:"clear-label"})],y.prototype,"clearLabel",2);w([n({attribute:"count-suffix"})],y.prototype,"countSuffix",2);w([n({attribute:!1})],y.prototype,"filters",2);w([n({type:Boolean,reflect:!0})],y.prototype,"paginated",2);w([n({type:Number,attribute:"page-size"})],y.prototype,"pageSize",2);w([n({attribute:!1})],y.prototype,"pageSizes",2);w([n({attribute:!1})],y.prototype,"pagination",2);w([n({attribute:"selection-type"})],y.prototype,"selectionType",2);w([n({attribute:"preserve-selected-row-keys",type:Boolean})],y.prototype,"preserveSelectedRowKeys",2);w([n({attribute:"sort-mode"})],y.prototype,"sortMode",2);w([n({attribute:!1})],y.prototype,"sorts",2);w([n({attribute:"expandable",type:Boolean})],y.prototype,"expandable",2);w([n({attribute:"expand-column",type:Boolean})],y.prototype,"expandColumn",2);w([n({attribute:"expand-actions",type:Boolean})],y.prototype,"expandActions",2);w([n({attribute:!1})],y.prototype,"expandedRowKeys",2);w([n({attribute:!1})],y.prototype,"expandRender",2);w([n({attribute:!1})],y.prototype,"expandIconRender",2);w([n({attribute:!1})],y.prototype,"rowExpandable",2);w([n({attribute:"editable",type:Boolean})],y.prototype,"editable",2);w([n({attribute:!1})],y.prototype,"editValues",2);w([n({attribute:!1})],y.prototype,"height",2);w([n({attribute:"sticky-header",type:Boolean})],y.prototype,"stickyHeader",2);w([n({attribute:"virtual",type:Boolean})],y.prototype,"virtual",2);w([n({attribute:"row-height",type:Number})],y.prototype,"rowHeight",2);w([n({attribute:!1})],y.prototype,"summary",2);w([n({attribute:"summary-label"})],y.prototype,"summaryLabel",2);w([n({attribute:"bordered",type:Boolean})],y.prototype,"bordered",2);w([n({attribute:"striped",type:Boolean})],y.prototype,"striped",2);w([n()],y.prototype,"size",2);w([n({attribute:!1})],y.prototype,"rowClassName",2);w([n({attribute:"searchable",type:Boolean})],y.prototype,"searchable",2);w([n({attribute:"search-placeholder"})],y.prototype,"searchPlaceholder",2);w([n({attribute:"search-text"})],y.prototype,"searchText",2);w([n({attribute:"column-panel",type:Boolean})],y.prototype,"columnPanel",2);w([n({attribute:"column-draggable",type:Boolean})],y.prototype,"columnDraggable",2);w([n({attribute:!1})],y.prototype,"hiddenColumnKeys",2);w([n({attribute:!1})],y.prototype,"columnOrder",2);w([n()],y.prototype,"caption",2);w([n()],y.prototype,"label",2);w([b()],y.prototype,"sortState",2);w([b()],y.prototype,"filterValues",2);w([b()],y.prototype,"page",2);w([b()],y.prototype,"openFilter",2);w([b()],y.prototype,"internalExpanded",2);w([b()],y.prototype,"internalSearch",2);w([b()],y.prototype,"internalHidden",2);w([b()],y.prototype,"internalOrder",2);w([b()],y.prototype,"editing",2);w([b()],y.prototype,"edited",2);w([b()],y.prototype,"openColumns",2);w([b()],y.prototype,"pendingFilter",2);w([b()],y.prototype,"scrollX",2);w([b()],y.prototype,"scrollY",2);w([b()],y.prototype,"viewportHeight",2);w([b()],y.prototype,"dragKey",2);w([b()],y.prototype,"dragOverKey",2);w([b()],y.prototype,"resizedWidths",2);w([b()],y.prototype,"radioName",2);y=w([f("d-table")],y);var xa=Object.defineProperty,ya=Object.getOwnPropertyDescriptor,Ur=(o,e,t,i)=>{for(var r=i>1?void 0:i?ya(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&xa(e,t,r),r};const Fi={home:'<path d="M4 10.5 12 4l8 6.5V20H4z"></path><path d="M9.5 20v-6h5v6"></path>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>',table:'<rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M3 10h18M9 10v9"></path>',layers:'<path d="m12 3 8 4.5-8 4.5-8-4.5L12 3Z"></path><path d="m4 12 8 4.5 8-4.5"></path><path d="m4 16.5 8 4.5 8-4.5"></path>',chart:'<path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 15v-4M12 15V8M16 15v-6"></path>',users:'<circle cx="9" cy="8" r="3"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path><path d="M16 6.2a3 3 0 0 1 0 5.6"></path><path d="M17.5 14.4A5.5 5.5 0 0 1 20.5 19"></path>',settings:'<circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"></path>',command:'<path d="M9 9h6v6H9z"></path><path d="M9 9a3 3 0 1 0-3 3h3M15 9a3 3 0 1 1 3 3h-3M9 15a3 3 0 1 1-3-3h3M15 15a3 3 0 1 0 3-3h-3"></path>',inbox:'<path d="M4 13h4l1.5 3h5L16 13h4"></path><path d="M4 13 6.5 5h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5Z"></path>'};let Kt=class extends x{constructor(){super(...arguments),this.sections=[],this.selected="",this.collapsed=!1}toggle(){this.collapsed=!this.collapsed,this.emit("d-collapse",{collapsed:this.collapsed})}navigate(e){this.selected=e,this.emit("d-navigate",{id:e})}render(){return l`
       <div class="header">
         <div class="brand"><slot name="brand"></slot><slot name="brand-text"></slot></div>
         <button class="collapse" type="button" aria-label="Collapse sidebar" @click=${this.toggle}>
@@ -2662,7 +2720,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  ${pe(Bi[t.icon??"grid"]??Bi.grid)}
+                  ${pe(Fi[t.icon??"grid"]??Fi.grid)}
                 </svg>
                 <span class="label">${t.label}</span>
                 ${t.badge!==void 0?l`<span class="badge">${t.badge}</span>`:d}
@@ -2670,7 +2728,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           </div>`)}
       </nav>
       <div class="footer"><slot name="footer"></slot></div>
-    `}};Kt.styles=[f,v`
+    `}};Kt.styles=[m,v`
       :host {
         display: flex;
         flex-direction: column;
@@ -2839,7 +2897,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([collapsed]) .brand {
         justify-content: center;
       }
-    `];Ir([n({attribute:!1})],Kt.prototype,"sections",2);Ir([n()],Kt.prototype,"selected",2);Ir([n({type:Boolean,reflect:!0})],Kt.prototype,"collapsed",2);Kt=Ir([b("d-sidebar")],Kt);var ma=Object.defineProperty,xa=Object.getOwnPropertyDescriptor,mi=(o,e,t,i)=>{for(var r=i>1?void 0:i?xa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ma(e,t,r),r};let vr=class extends m{constructor(){super(...arguments),this.title="",this.subtitle=""}render(){return l`
+    `];Ur([n({attribute:!1})],Kt.prototype,"sections",2);Ur([n()],Kt.prototype,"selected",2);Ur([n({type:Boolean,reflect:!0})],Kt.prototype,"collapsed",2);Kt=Ur([f("d-sidebar")],Kt);var wa=Object.defineProperty,$a=Object.getOwnPropertyDescriptor,wi=(o,e,t,i)=>{for(var r=i>1?void 0:i?$a(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&wa(e,t,r),r};let br=class extends x{constructor(){super(...arguments),this.title="",this.subtitle=""}render(){return l`
       <div class="bar" part="bar">
         <div class="start"><slot name="start"></slot></div>
         <div class="titles">
@@ -2851,7 +2909,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <div class="actions"><slot name="actions"></slot></div>
         <div class="avatar"><slot name="avatar"></slot></div>
       </div>
-    `}};vr.styles=[f,v`
+    `}};br.styles=[m,v`
       :host {
         display: block;
       }
@@ -2918,7 +2976,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         display: flex;
         align-items: center;
       }
-    `];mi([n()],vr.prototype,"title",2);mi([n()],vr.prototype,"subtitle",2);vr=mi([b("d-toolbar")],vr);const ya='a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]';function wa(o){if(o.hasAttribute("disabled")||o.getAttribute("aria-hidden")==="true")return!1;const e=o.getAttribute("tabindex");if(e!==null&&Number(e)<0)return!1;const t=getComputedStyle(o);return t.display==="none"||t.visibility==="hidden"?!1:o.getClientRects().length>0}function Lr(o,e){if(o instanceof HTMLElement&&o.matches(ya)&&wa(o)&&e.push(o),o.shadowRoot){eo(o.shadowRoot,e);return}for(const t of Array.from(o.children))Lr(t,e)}function eo(o,e){for(const t of Array.from(o.children)){if(t instanceof HTMLSlotElement){for(const i of t.assignedElements({flatten:!0}))Lr(i,e);continue}Lr(t,e)}}function $a(o){const e=[];if(o.shadowRoot)eo(o.shadowRoot,e);else for(const t of Array.from(o.children))Lr(t,e);return e}function mr(){let o=document.activeElement;for(;o?.shadowRoot?.activeElement;)o=o.shadowRoot.activeElement;return o instanceof HTMLElement?o:null}function qr(o,e){if(o.key!=="Tab")return;const t=$a(e),i=mr();if(!t.length){o.preventDefault();return}const r=t[0],a=t[t.length-1],s=i?t.indexOf(i):-1;if(o.shiftKey){s<=0&&(o.preventDefault(),a.focus());return}(s===-1||s===t.length-1)&&(o.preventDefault(),r.focus())}function Hr(o){o?.isConnected&&o.focus({preventScroll:!0})}let ai=0,to="",ro="";function Ur(){if(ai++>0)return;to=document.body.style.overflow,ro=document.body.style.paddingRight;const o=window.innerWidth-document.documentElement.clientWidth;o>0&&(document.body.style.paddingRight=`${o}px`),document.body.style.overflow="hidden"}function Ye(){ai!==0&&(--ai>0||(document.body.style.overflow=to,document.body.style.paddingRight=ro))}var ka=Object.defineProperty,za=Object.getOwnPropertyDescriptor,Be=(o,e,t,i)=>{for(var r=i>1?void 0:i?za(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ka(e,t,r),r};const Ca=o=>`${o} result${o===1?"":"s"}`;let ee=class extends m{constructor(){super(...arguments),this.items=[],this.emptyText="No matching commands",this.recentLabel="Recent",this.open=!1,this.placeholder="Search components, commands, and settings",this.query="",this.active=0,this.recents=[],this.returnFocus=null,this.scrollLocked=!1,this.onDocumentKey=e=>{if(this.open){if(e.key==="Escape"){e.preventDefault(),this.close();return}qr(e,this)}},this.close=()=>{this.open=!1,this.emit("d-close",{})}}connectedCallback(){super.connectedCallback();try{const e=JSON.parse(localStorage.getItem("acme-ui:recent-commands")??"[]");Array.isArray(e)&&(this.recents=e.filter(t=>typeof t=="string").slice(0,5))}catch{this.recents=[]}}filtered(){const e=this.query.trim().toLowerCase();return e?this.items.filter(t=>[t.label,t.description,t.keywords,t.group].filter(Boolean).some(i=>String(i).toLowerCase().includes(e))):this.items}results(){const e=this.filtered();if(this.query.trim())return e;const t=this.recents.map(r=>e.find(a=>a.id===r)).filter(r=>!!r),i=e.filter(r=>!this.recents.includes(r.id));return[...t,...i]}highlight(e){if(!e)return"";const t=this.query.trim();if(!t)return e;const i=e.toLowerCase().indexOf(t.toLowerCase());return i<0?e:l`${e.slice(0,i)}<mark>${e.slice(i,i+t.length)}</mark>${e.slice(i+t.length)}`}remember(e){const t=[e,...this.recents.filter(i=>i!==e)].slice(0,5);this.recents=t;try{localStorage.setItem("acme-ui:recent-commands",JSON.stringify(t))}catch{}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocumentKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1)}updated(e){e.has("open")&&(this.open?(this.active=0,this.returnFocus=mr(),Ur(),this.scrollLocked=!0,document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>{this.renderRoot.querySelector("input")?.focus()})):(document.removeEventListener("keydown",this.onDocumentKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1),Hr(this.returnFocus),this.returnFocus=null,this.query=""))}choose(e){e&&(this.remember(e.id),this.emit("d-command",{id:e.id,item:e}),this.close())}onKey(e){const t=this.results();e.key==="ArrowDown"?(e.preventDefault(),this.active=t.length?(this.active+1)%t.length:0):e.key==="ArrowUp"?(e.preventDefault(),this.active=t.length?(this.active-1+t.length)%t.length:0):e.key==="Enter"?(e.preventDefault(),this.choose(t[this.active])):e.key==="Escape"?(e.preventDefault(),this.close()):e.key==="Home"?(e.preventDefault(),this.active=0):e.key==="End"&&(e.preventDefault(),this.active=Math.max(0,t.length-1))}render(){const e=this.results(),t=this.query.trim()?0:e.filter(r=>this.recents.includes(r.id)).length;let i;return l`
+    `];wi([n()],br.prototype,"title",2);wi([n()],br.prototype,"subtitle",2);br=wi([f("d-toolbar")],br);const ka='a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]';function za(o){if(o.hasAttribute("disabled")||o.getAttribute("aria-hidden")==="true")return!1;const e=o.getAttribute("tabindex");if(e!==null&&Number(e)<0)return!1;const t=getComputedStyle(o);return t.display==="none"||t.visibility==="hidden"?!1:o.getClientRects().length>0}function _r(o,e){if(o instanceof HTMLElement&&o.matches(ka)&&za(o)&&e.push(o),o.shadowRoot){oo(o.shadowRoot,e);return}for(const t of Array.from(o.children))_r(t,e)}function oo(o,e){for(const t of Array.from(o.children)){if(t instanceof HTMLSlotElement){for(const i of t.assignedElements({flatten:!0}))_r(i,e);continue}_r(t,e)}}function Ca(o){const e=[];if(o.shadowRoot)oo(o.shadowRoot,e);else for(const t of Array.from(o.children))_r(t,e);return e}function yr(){let o=document.activeElement;for(;o?.shadowRoot?.activeElement;)o=o.shadowRoot.activeElement;return o instanceof HTMLElement?o:null}function Vr(o,e){if(o.key!=="Tab")return;const t=Ca(e),i=yr();if(!t.length){o.preventDefault();return}const r=t[0],a=t[t.length-1],s=i?t.indexOf(i):-1;if(o.shiftKey){s<=0&&(o.preventDefault(),a.focus());return}(s===-1||s===t.length-1)&&(o.preventDefault(),r.focus())}function Yr(o){o?.isConnected&&o.focus({preventScroll:!0})}let li=0,ao="",so="";function Wr(){if(li++>0)return;ao=document.body.style.overflow,so=document.body.style.paddingRight;const o=window.innerWidth-document.documentElement.clientWidth;o>0&&(document.body.style.paddingRight=`${o}px`),document.body.style.overflow="hidden"}function We(){li!==0&&(--li>0||(document.body.style.overflow=ao,document.body.style.paddingRight=so))}var Ma=Object.defineProperty,Da=Object.getOwnPropertyDescriptor,Le=(o,e,t,i)=>{for(var r=i>1?void 0:i?Da(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ma(e,t,r),r};const Sa=o=>`${o} result${o===1?"":"s"}`;let ee=class extends x{constructor(){super(...arguments),this.items=[],this.emptyText="No matching commands",this.recentLabel="Recent",this.open=!1,this.placeholder="Search components, commands, and settings",this.query="",this.active=0,this.recents=[],this.returnFocus=null,this.scrollLocked=!1,this.onDocumentKey=e=>{if(this.open){if(e.key==="Escape"){e.preventDefault(),this.close();return}Vr(e,this)}},this.close=()=>{this.open=!1,this.emit("d-close",{})}}connectedCallback(){super.connectedCallback();try{const e=JSON.parse(localStorage.getItem("acme-ui:recent-commands")??"[]");Array.isArray(e)&&(this.recents=e.filter(t=>typeof t=="string").slice(0,5))}catch{this.recents=[]}}filtered(){const e=this.query.trim().toLowerCase();return e?this.items.filter(t=>[t.label,t.description,t.keywords,t.group].filter(Boolean).some(i=>String(i).toLowerCase().includes(e))):this.items}results(){const e=this.filtered();if(this.query.trim())return e;const t=this.recents.map(r=>e.find(a=>a.id===r)).filter(r=>!!r),i=e.filter(r=>!this.recents.includes(r.id));return[...t,...i]}highlight(e){if(!e)return"";const t=this.query.trim();if(!t)return e;const i=e.toLowerCase().indexOf(t.toLowerCase());return i<0?e:l`${e.slice(0,i)}<mark>${e.slice(i,i+t.length)}</mark>${e.slice(i+t.length)}`}remember(e){const t=[e,...this.recents.filter(i=>i!==e)].slice(0,5);this.recents=t;try{localStorage.setItem("acme-ui:recent-commands",JSON.stringify(t))}catch{}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocumentKey),this.scrollLocked&&(We(),this.scrollLocked=!1)}updated(e){e.has("open")&&(this.open?(this.active=0,this.returnFocus=yr(),Wr(),this.scrollLocked=!0,document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>{this.renderRoot.querySelector("input")?.focus()})):(document.removeEventListener("keydown",this.onDocumentKey),this.scrollLocked&&(We(),this.scrollLocked=!1),Yr(this.returnFocus),this.returnFocus=null,this.query=""))}choose(e){e&&(this.remember(e.id),this.emit("d-command",{id:e.id,item:e}),this.close())}onKey(e){const t=this.results();e.key==="ArrowDown"?(e.preventDefault(),this.active=t.length?(this.active+1)%t.length:0):e.key==="ArrowUp"?(e.preventDefault(),this.active=t.length?(this.active-1+t.length)%t.length:0):e.key==="Enter"?(e.preventDefault(),this.choose(t[this.active])):e.key==="Escape"?(e.preventDefault(),this.close()):e.key==="Home"?(e.preventDefault(),this.active=0):e.key==="End"&&(e.preventDefault(),this.active=Math.max(0,t.length-1))}render(){const e=this.results(),t=this.query.trim()?0:e.filter(r=>this.recents.includes(r.id)).length;let i;return l`
       <div class="scrim" part="scrim" @pointerdown=${r=>{r.target===r.currentTarget&&this.close()}}>
         <div class="panel" role="dialog" aria-modal="true" aria-label="Command palette" part="panel">
           <div class="search">
@@ -2967,11 +3025,11 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> open</span>
             <span><kbd>esc</kbd> close</span>
-            <span class="count">${Ca(e.length)}</span>
+            <span class="count">${Sa(e.length)}</span>
           </div>
         </div>
       </div>
-    `}};ee.styles=[f,v`
+    `}};ee.styles=[m,v`
       :host {
         display: contents;
       }
@@ -3178,7 +3236,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           height: 58px;
         }
       }
-    `];Be([n({attribute:!1})],ee.prototype,"items",2);Be([n({attribute:"empty-text"})],ee.prototype,"emptyText",2);Be([n({attribute:"recent-label"})],ee.prototype,"recentLabel",2);Be([n({type:Boolean,reflect:!0})],ee.prototype,"open",2);Be([n()],ee.prototype,"placeholder",2);Be([g()],ee.prototype,"query",2);Be([g()],ee.prototype,"active",2);Be([g()],ee.prototype,"recents",2);ee=Be([b("d-command-palette")],ee);var Ma=Object.defineProperty,Da=Object.getOwnPropertyDescriptor,xr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Da(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ma(e,t,r),r};let ft=class extends m{constructor(){super(...arguments),this.items=[],this.open=!1,this.x=0,this.y=0,this.onDocument=e=>{e.composedPath().includes(this)||this.close()},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(document.addEventListener("pointerdown",this.onDocument),requestAnimationFrame(()=>this.renderRoot.querySelector(".item")?.focus())):document.removeEventListener("pointerdown",this.onDocument))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocument)}choose(e){!e.id||e.disabled||(this.emit("d-select",{id:e.id,item:e}),this.close())}onKey(e){const t=[...this.renderRoot.querySelectorAll(".item:not(:disabled)")],i=t.indexOf(document.activeElement);e.key==="ArrowDown"?(e.preventDefault(),t[(i+1)%t.length]?.focus()):e.key==="ArrowUp"?(e.preventDefault(),t[(i-1+t.length)%t.length]?.focus()):e.key==="Escape"&&(e.preventDefault(),this.close())}render(){const e=Math.min(360,this.items.length*32+8),t=typeof window>"u"?this.x:Math.min(this.x,window.innerWidth-216-8),i=typeof window>"u"?this.y:Math.min(this.y,window.innerHeight-e-8);return l`
+    `];Le([n({attribute:!1})],ee.prototype,"items",2);Le([n({attribute:"empty-text"})],ee.prototype,"emptyText",2);Le([n({attribute:"recent-label"})],ee.prototype,"recentLabel",2);Le([n({type:Boolean,reflect:!0})],ee.prototype,"open",2);Le([n()],ee.prototype,"placeholder",2);Le([b()],ee.prototype,"query",2);Le([b()],ee.prototype,"active",2);Le([b()],ee.prototype,"recents",2);ee=Le([f("d-command-palette")],ee);var Ea=Object.defineProperty,Aa=Object.getOwnPropertyDescriptor,wr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Aa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ea(e,t,r),r};let mt=class extends x{constructor(){super(...arguments),this.items=[],this.open=!1,this.x=0,this.y=0,this.onDocument=e=>{e.composedPath().includes(this)||this.close()},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(document.addEventListener("pointerdown",this.onDocument),requestAnimationFrame(()=>this.renderRoot.querySelector(".item")?.focus())):document.removeEventListener("pointerdown",this.onDocument))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocument)}choose(e){!e.id||e.disabled||(this.emit("d-select",{id:e.id,item:e}),this.close())}onKey(e){const t=[...this.renderRoot.querySelectorAll(".item:not(:disabled)")],i=t.indexOf(document.activeElement);e.key==="ArrowDown"?(e.preventDefault(),t[(i+1)%t.length]?.focus()):e.key==="ArrowUp"?(e.preventDefault(),t[(i-1+t.length)%t.length]?.focus()):e.key==="Escape"&&(e.preventDefault(),this.close())}render(){const e=Math.min(360,this.items.length*32+8),t=typeof window>"u"?this.x:Math.min(this.x,window.innerWidth-216-8),i=typeof window>"u"?this.y:Math.min(this.y,window.innerHeight-e-8);return l`
       <div
         class="menu"
         part="menu"
@@ -3198,7 +3256,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 ${r.shortcut?l`<span class="shortcut">${r.shortcut}</span>`:d}
               </button>`)}
       </div>
-    `}};ft.styles=[f,v`
+    `}};mt.styles=[m,v`
       :host {
         display: contents;
       }
@@ -3259,7 +3317,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         margin: 4px 8px;
         background: var(--ui-color-border-subtle);
       }
-    `];xr([n({attribute:!1})],ft.prototype,"items",2);xr([n({type:Boolean,reflect:!0})],ft.prototype,"open",2);xr([n({type:Number})],ft.prototype,"x",2);xr([n({type:Number})],ft.prototype,"y",2);ft=xr([b("d-context-menu")],ft);var Sa=Object.defineProperty,ja=Object.getOwnPropertyDescriptor,yr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ja(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Sa(e,t,r),r};let mt=class extends m{constructor(){super(...arguments),this.open=!1,this.title="",this.description="",this.dismissible=!0,this.returnFocus=null,this.scrollLocked=!1,this.onKey=e=>{if(e.key==="Escape"&&this.dismissible){e.preventDefault(),this.close();return}qr(e,this)},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(this.returnFocus=mr(),Ur(),this.scrollLocked=!0,document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1),Hr(this.returnFocus),this.returnFocus=null))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1)}render(){return l`
+    `];wr([n({attribute:!1})],mt.prototype,"items",2);wr([n({type:Boolean,reflect:!0})],mt.prototype,"open",2);wr([n({type:Number})],mt.prototype,"x",2);wr([n({type:Number})],mt.prototype,"y",2);mt=wr([f("d-context-menu")],mt);var ja=Object.defineProperty,Pa=Object.getOwnPropertyDescriptor,$r=(o,e,t,i)=>{for(var r=i>1?void 0:i?Pa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ja(e,t,r),r};let xt=class extends x{constructor(){super(...arguments),this.open=!1,this.title="",this.description="",this.dismissible=!0,this.returnFocus=null,this.scrollLocked=!1,this.onKey=e=>{if(e.key==="Escape"&&this.dismissible){e.preventDefault(),this.close();return}Vr(e,this)},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(this.returnFocus=yr(),Wr(),this.scrollLocked=!0,document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(We(),this.scrollLocked=!1),Yr(this.returnFocus),this.returnFocus=null))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(We(),this.scrollLocked=!1)}render(){return l`
       <div
         class="scrim"
         part="scrim"
@@ -3281,7 +3339,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <div class="footer"><slot name="footer"></slot></div>
         </div>
       </div>
-    `}};mt.styles=[f,v`
+    `}};xt.styles=[m,v`
       :host {
         display: contents;
       }
@@ -3372,7 +3430,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .footer:empty {
         display: none;
       }
-    `];yr([n({type:Boolean,reflect:!0})],mt.prototype,"open",2);yr([n()],mt.prototype,"title",2);yr([n()],mt.prototype,"description",2);yr([n({type:Boolean})],mt.prototype,"dismissible",2);mt=yr([b("d-dialog")],mt);var Aa=Object.defineProperty,Pa=Object.getOwnPropertyDescriptor,xi=(o,e,t,i)=>{for(var r=i>1?void 0:i?Pa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Aa(e,t,r),r};let gr=class extends m{constructor(){super(...arguments),this.open=!1,this.title="",this.returnFocus=null,this.scrollLocked=!1,this.onKey=e=>{if(e.key==="Escape"){e.preventDefault(),this.close();return}qr(e,this)},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(this.returnFocus=mr(),Ur(),this.scrollLocked=!0,document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1),Hr(this.returnFocus),this.returnFocus=null))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1)}render(){return l`
+    `];$r([n({type:Boolean,reflect:!0})],xt.prototype,"open",2);$r([n()],xt.prototype,"title",2);$r([n()],xt.prototype,"description",2);$r([n({type:Boolean})],xt.prototype,"dismissible",2);xt=$r([f("d-dialog")],xt);var Oa=Object.defineProperty,La=Object.getOwnPropertyDescriptor,$i=(o,e,t,i)=>{for(var r=i>1?void 0:i?La(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Oa(e,t,r),r};let fr=class extends x{constructor(){super(...arguments),this.open=!1,this.title="",this.returnFocus=null,this.scrollLocked=!1,this.onKey=e=>{if(e.key==="Escape"){e.preventDefault(),this.close();return}Vr(e,this)},this.close=()=>{this.open=!1,this.emit("d-close",{})}}updated(e){e.has("open")&&(this.open?(this.returnFocus=yr(),Wr(),this.scrollLocked=!0,document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(We(),this.scrollLocked=!1),Yr(this.returnFocus),this.returnFocus=null))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(We(),this.scrollLocked=!1)}render(){return l`
       <div
         class="scrim"
         part="scrim"
@@ -3391,7 +3449,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <div class="footer"><slot name="footer"></slot></div>
         </aside>
       </div>
-    `}};gr.styles=[f,v`
+    `}};fr.styles=[m,v`
       :host {
         display: contents;
       }
@@ -3477,14 +3535,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .footer:empty {
         display: none;
       }
-    `];xi([n({type:Boolean,reflect:!0})],gr.prototype,"open",2);xi([n()],gr.prototype,"title",2);gr=xi([b("d-sheet")],gr);var Ea=Object.defineProperty,Oa=Object.getOwnPropertyDescriptor,io=o=>{throw TypeError(o)},oo=(o,e,t,i)=>{for(var r=i>1?void 0:i?Oa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ea(e,t,r),r},ao=(o,e,t)=>e.has(o)||io("Cannot "+t),Ne=(o,e,t)=>(ao(o,e,"read from private field"),t?t.call(o):e.get(o)),_i=(o,e,t)=>e.has(o)?io("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),La=(o,e,t,i)=>(ao(o,e,"write to private field"),e.set(o,t),t),Ba=(o,e,t,i)=>({set _(r){La(o,e,r)},get _(){return Ne(o,e,i)}}),si,Me;const _a={success:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>',danger:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg>',neutral:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>'};let Br=class extends m{constructor(){super(...arguments),this.items=[],_i(this,si,1),_i(this,Me,new Map)}push(e,t={}){const i=Ba(this,si)._++,r=t.duration??4e3,a=[...this.items,{id:i,message:e,tone:t.tone??"neutral",duration:r}];return a.length>3&&a.splice(0,a.length-3).forEach(s=>{const c=Ne(this,Me).get(s.id);c&&window.clearTimeout(c),Ne(this,Me).delete(s.id)}),this.items=a,Ne(this,Me).set(i,window.setTimeout(()=>this.dismiss(i),r)),i}dismiss(e){const t=Ne(this,Me).get(e);t&&window.clearTimeout(t),Ne(this,Me).delete(e),this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(i=>i.id!==e)},180)}disconnectedCallback(){super.disconnectedCallback(),Ne(this,Me).forEach(e=>window.clearTimeout(e)),Ne(this,Me).clear()}render(){return l`
+    `];$i([n({type:Boolean,reflect:!0})],fr.prototype,"open",2);$i([n()],fr.prototype,"title",2);fr=$i([f("d-sheet")],fr);var Ba=Object.defineProperty,Ra=Object.getOwnPropertyDescriptor,no=o=>{throw TypeError(o)},lo=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ra(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ba(e,t,r),r},co=(o,e,t)=>e.has(o)||no("Cannot "+t),Ie=(o,e,t)=>(co(o,e,"read from private field"),t?t.call(o):e.get(o)),Ki=(o,e,t)=>e.has(o)?no("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),_a=(o,e,t,i)=>(co(o,e,"write to private field"),e.set(o,t),t),Ta=(o,e,t,i)=>({set _(r){_a(o,e,r)},get _(){return Ie(o,e,i)}}),di,Me;const Fa={success:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></svg>',danger:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5M12 16h.01"/></svg>',neutral:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>'};let Tr=class extends x{constructor(){super(...arguments),this.items=[],Ki(this,di,1),Ki(this,Me,new Map)}push(e,t={}){const i=Ta(this,di)._++,r=t.duration??4e3,a=[...this.items,{id:i,message:e,tone:t.tone??"neutral",duration:r}];return a.length>3&&a.splice(0,a.length-3).forEach(s=>{const c=Ie(this,Me).get(s.id);c&&window.clearTimeout(c),Ie(this,Me).delete(s.id)}),this.items=a,Ie(this,Me).set(i,window.setTimeout(()=>this.dismiss(i),r)),i}dismiss(e){const t=Ie(this,Me).get(e);t&&window.clearTimeout(t),Ie(this,Me).delete(e),this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(i=>i.id!==e)},180)}disconnectedCallback(){super.disconnectedCallback(),Ie(this,Me).forEach(e=>window.clearTimeout(e)),Ie(this,Me).clear()}render(){return l`
       ${this.items.map(e=>l`<div
           class=${`toast ${e.tone}`}
           data-id=${e.id}
           role="status"
           aria-live="polite"
         >
-          <span class="icon">${pe(_a[e.tone])}</span>
+          <span class="icon">${pe(Fa[e.tone])}</span>
           <span class="message">${e.message}</span>
           <button class="close" type="button" aria-label="Dismiss" @click=${()=>this.dismiss(e.id)}>
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -3493,7 +3551,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           </button>
           <span class="progress" style=${`animation-duration:${e.duration}ms`} aria-hidden="true"></span>
         </div>`)}
-    `}};si=new WeakMap;Me=new WeakMap;Br.styles=[f,v`
+    `}};di=new WeakMap;Me=new WeakMap;Tr.styles=[m,v`
       :host {
         position: fixed;
         right: 20px;
@@ -3595,14 +3653,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transform: scaleX(0);
         }
       }
-    `];oo([g()],Br.prototype,"items",2);Br=oo([b("d-toast-stack")],Br);var Ra=Object.defineProperty,Ta=Object.getOwnPropertyDescriptor,Gt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ta(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ra(e,t,r),r};let We=class extends m{constructor(){super(...arguments),this.content="",this.placement="top",this.maxWidth=240,this.arrow=!1,this.disabled=!1}render(){return l`
+    `];lo([b()],Tr.prototype,"items",2);Tr=lo([f("d-toast-stack")],Tr);var Ka=Object.defineProperty,Na=Object.getOwnPropertyDescriptor,Gt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Na(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ka(e,t,r),r};let Xe=class extends x{constructor(){super(...arguments),this.content="",this.placement="top",this.maxWidth=240,this.arrow=!1,this.disabled=!1}render(){return l`
       <slot></slot>
       ${this.content&&!this.disabled?l`<span
             class=${`bubble ${this.placement}`}
             role="tooltip"
             style=${`--tooltip-max:${this.maxWidth}px`}
           >${this.content}</span>`:d}
-    `}};We.styles=[f,v`
+    `}};Xe.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -3701,7 +3759,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition-duration: 0.01ms;
         }
       }
-    `];Gt([n()],We.prototype,"content",2);Gt([n({type:String,reflect:!0})],We.prototype,"placement",2);Gt([n({type:Number,attribute:"max-width"})],We.prototype,"maxWidth",2);Gt([n({type:Boolean,reflect:!0})],We.prototype,"arrow",2);Gt([n({type:Boolean,reflect:!0})],We.prototype,"disabled",2);We=Gt([b("d-tooltip")],We);var Fa=Object.defineProperty,Ka=Object.getOwnPropertyDescriptor,so=o=>{throw TypeError(o)},Qt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ka(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Fa(e,t,r),r},no=(o,e,t)=>e.has(o)||so("Cannot "+t),Ri=(o,e,t)=>(no(o,e,"read from private field"),t?t.call(o):e.get(o)),Na=(o,e,t)=>e.has(o)?so("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),Ia=(o,e,t,i)=>(no(o,e,"write to private field"),e.set(o,t),t),nr;let Xe=class extends m{constructor(){super(...arguments),this.items=[],this.value="",this.variant="line",this.addable=!1,this.indicator={left:0,width:0},Na(this,nr)}connectedCallback(){super.connectedCallback(),typeof ResizeObserver<"u"&&(Ia(this,nr,new ResizeObserver(()=>this.measure())),Ri(this,nr).observe(this))}disconnectedCallback(){super.disconnectedCallback(),Ri(this,nr)?.disconnect()}updated(){this.measure()}measure(){this.variant==="line"&&requestAnimationFrame(()=>{const e=this.renderRoot.querySelector('.tab[aria-selected="true"]');if(!e)return;const t=e.offsetLeft,i=e.offsetWidth;(t!==this.indicator.left||i!==this.indicator.width)&&(this.indicator={left:t,width:i})})}choose(e){e.disabled||e.id===this.value||(this.value=e.id,this.emit("d-change",{value:e.id}))}close(e,t){t.stopPropagation();const i=new CustomEvent("d-close",{detail:{value:e.id},bubbles:!0,composed:!0,cancelable:!0});if(!this.dispatchEvent(i))return;const r=this.items.findIndex(a=>a.id===e.id);if(this.items=this.items.filter(a=>a.id!==e.id),this.value===e.id){const a=this.items[Math.min(r,this.items.length-1)];this.value=a?.id??"",this.emit("d-change",{value:this.value})}}add(){const e=new CustomEvent("d-add",{bubbles:!0,composed:!0,cancelable:!0});if(!this.dispatchEvent(e))return;const t={id:`tab-${Date.now()}`,label:"New tab",closable:!0};this.items=[...this.items,t],this.value=t.id,this.emit("d-change",{value:t.id})}onKey(e){const t=this.items.filter(s=>!s.disabled),i=t.findIndex(s=>s.id===this.value);let r=i;if(e.key==="ArrowRight")r=(i+1)%t.length;else if(e.key==="ArrowLeft")r=(i-1+t.length)%t.length;else if(e.key==="Home")r=0;else if(e.key==="End")r=t.length-1;else return;e.preventDefault();const a=t[r];a&&(this.choose(a),this.renderRoot.querySelectorAll(".tab")[r]?.focus())}render(){const e=this.variant==="editable",t=this.addable||e;return l`
+    `];Gt([n()],Xe.prototype,"content",2);Gt([n({type:String,reflect:!0})],Xe.prototype,"placement",2);Gt([n({type:Number,attribute:"max-width"})],Xe.prototype,"maxWidth",2);Gt([n({type:Boolean,reflect:!0})],Xe.prototype,"arrow",2);Gt([n({type:Boolean,reflect:!0})],Xe.prototype,"disabled",2);Xe=Gt([f("d-tooltip")],Xe);var Ia=Object.defineProperty,qa=Object.getOwnPropertyDescriptor,po=o=>{throw TypeError(o)},Qt=(o,e,t,i)=>{for(var r=i>1?void 0:i?qa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ia(e,t,r),r},uo=(o,e,t)=>e.has(o)||po("Cannot "+t),Ni=(o,e,t)=>(uo(o,e,"read from private field"),t?t.call(o):e.get(o)),Ha=(o,e,t)=>e.has(o)?po("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),Ua=(o,e,t,i)=>(uo(o,e,"write to private field"),e.set(o,t),t),dr;let Ge=class extends x{constructor(){super(...arguments),this.items=[],this.value="",this.variant="line",this.addable=!1,this.indicator={left:0,width:0},Ha(this,dr)}connectedCallback(){super.connectedCallback(),typeof ResizeObserver<"u"&&(Ua(this,dr,new ResizeObserver(()=>this.measure())),Ni(this,dr).observe(this))}disconnectedCallback(){super.disconnectedCallback(),Ni(this,dr)?.disconnect()}updated(){this.measure()}measure(){this.variant==="line"&&requestAnimationFrame(()=>{const e=this.renderRoot.querySelector('.tab[aria-selected="true"]');if(!e)return;const t=e.offsetLeft,i=e.offsetWidth;(t!==this.indicator.left||i!==this.indicator.width)&&(this.indicator={left:t,width:i})})}choose(e){e.disabled||e.id===this.value||(this.value=e.id,this.emit("d-change",{value:e.id}))}close(e,t){t.stopPropagation();const i=new CustomEvent("d-close",{detail:{value:e.id},bubbles:!0,composed:!0,cancelable:!0});if(!this.dispatchEvent(i))return;const r=this.items.findIndex(a=>a.id===e.id);if(this.items=this.items.filter(a=>a.id!==e.id),this.value===e.id){const a=this.items[Math.min(r,this.items.length-1)];this.value=a?.id??"",this.emit("d-change",{value:this.value})}}add(){const e=new CustomEvent("d-add",{bubbles:!0,composed:!0,cancelable:!0});if(!this.dispatchEvent(e))return;const t={id:`tab-${Date.now()}`,label:"New tab",closable:!0};this.items=[...this.items,t],this.value=t.id,this.emit("d-change",{value:t.id})}onKey(e){const t=this.items.filter(s=>!s.disabled),i=t.findIndex(s=>s.id===this.value);let r=i;if(e.key==="ArrowRight")r=(i+1)%t.length;else if(e.key==="ArrowLeft")r=(i-1+t.length)%t.length;else if(e.key==="Home")r=0;else if(e.key==="End")r=t.length-1;else return;e.preventDefault();const a=t[r];a&&(this.choose(a),this.renderRoot.querySelectorAll(".tab")[r]?.focus())}render(){const e=this.variant==="editable",t=this.addable||e;return l`
       <div
         class=${`tabs ${this.variant==="line"?"":"card"}`}
         role="tablist"
@@ -3740,7 +3798,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           style=${`transform:translateX(${this.indicator.left}px);width:${this.indicator.width}px`}
         ></span>
       </div>
-    `}};nr=new WeakMap;Xe.styles=[f,v`
+    `}};dr=new WeakMap;Ge.styles=[m,v`
       :host {
         display: block;
       }
@@ -3874,7 +3932,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         width: 12px;
         height: 12px;
       }
-    `];Qt([n({attribute:!1})],Xe.prototype,"items",2);Qt([n()],Xe.prototype,"value",2);Qt([n({type:String,reflect:!0})],Xe.prototype,"variant",2);Qt([n({type:Boolean,reflect:!0})],Xe.prototype,"addable",2);Qt([g()],Xe.prototype,"indicator",2);Xe=Qt([b("d-tabs")],Xe);var qa=Object.defineProperty,Ha=Object.getOwnPropertyDescriptor,Vr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ha(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&qa(e,t,r),r};let Nt=class extends m{constructor(){super(...arguments),this.total=1,this.value=1,this.siblings=1}pages(){const e=Math.max(1,this.total),t=Math.min(Math.max(1,this.value),e);if(e<=7)return Array.from({length:e},(s,c)=>c+1);const i=Math.max(2,t-this.siblings),r=Math.min(e-1,t+this.siblings),a=[1];i>2&&a.push("gap-start");for(let s=i;s<=r;s+=1)a.push(s);return r<e-1&&a.push("gap-end"),a.push(e),a}go(e){const t=Math.min(Math.max(1,e),this.total);t!==this.value&&(this.value=t,this.emit("d-change",{page:t}))}render(){return l`
+    `];Qt([n({attribute:!1})],Ge.prototype,"items",2);Qt([n()],Ge.prototype,"value",2);Qt([n({type:String,reflect:!0})],Ge.prototype,"variant",2);Qt([n({type:Boolean,reflect:!0})],Ge.prototype,"addable",2);Qt([b()],Ge.prototype,"indicator",2);Ge=Qt([f("d-tabs")],Ge);var Va=Object.defineProperty,Ya=Object.getOwnPropertyDescriptor,Xr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ya(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Va(e,t,r),r};let Nt=class extends x{constructor(){super(...arguments),this.total=1,this.value=1,this.siblings=1}pages(){const e=Math.max(1,this.total),t=Math.min(Math.max(1,this.value),e);if(e<=7)return Array.from({length:e},(s,c)=>c+1);const i=Math.max(2,t-this.siblings),r=Math.min(e-1,t+this.siblings),a=[1];i>2&&a.push("gap-start");for(let s=i;s<=r;s+=1)a.push(s);return r<e-1&&a.push("gap-end"),a.push(e),a}go(e){const t=Math.min(Math.max(1,e),this.total);t!==this.value&&(this.value=t,this.emit("d-change",{page:t}))}render(){return l`
       <nav aria-label="Pagination" part="nav">
         <button type="button" aria-label="Previous page" ?disabled=${this.value<=1} @click=${()=>this.go(this.value-1)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -3895,7 +3953,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           </svg>
         </button>
       </nav>
-    `}};Nt.styles=[f,v`
+    `}};Nt.styles=[m,v`
       :host {
         display: inline-block;
       }
@@ -3941,10 +3999,10 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         color: var(--ui-color-text-subtle);
         font-size: 12px;
       }
-    `];Vr([n({type:Number})],Nt.prototype,"total",2);Vr([n({type:Number})],Nt.prototype,"value",2);Vr([n({type:Number})],Nt.prototype,"siblings",2);Nt=Vr([b("d-pagination")],Nt);var Ua=Object.defineProperty,Va=Object.getOwnPropertyDescriptor,Yr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Va(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ua(e,t,r),r};let It=class extends m{constructor(){super(...arguments),this.tone="neutral",this.variant="soft",this.dot=!1}render(){return l`<span class=${`badge ${this.tone}`} part="badge">
+    `];Xr([n({type:Number})],Nt.prototype,"total",2);Xr([n({type:Number})],Nt.prototype,"value",2);Xr([n({type:Number})],Nt.prototype,"siblings",2);Nt=Xr([f("d-pagination")],Nt);var Wa=Object.defineProperty,Xa=Object.getOwnPropertyDescriptor,Gr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Xa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Wa(e,t,r),r};let It=class extends x{constructor(){super(...arguments),this.tone="neutral",this.variant="soft",this.dot=!1}render(){return l`<span class=${`badge ${this.tone}`} part="badge">
       ${this.dot?l`<span class="dot" aria-hidden="true"></span>`:d}
       <slot></slot>
-    </span>`}};It.styles=[f,v`
+    </span>`}};It.styles=[m,v`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -4053,7 +4111,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-color: var(--ui-color-border);
         color: var(--ui-color-text-muted);
       }
-    `];Yr([n()],It.prototype,"tone",2);Yr([n({reflect:!0})],It.prototype,"variant",2);Yr([n({type:Boolean})],It.prototype,"dot",2);It=Yr([b("d-badge")],It);var Ya=Object.defineProperty,Wa=Object.getOwnPropertyDescriptor,Zt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Wa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ya(e,t,r),r};const Xa={indigo:"var(--ui-palette-indigo-500)",teal:"var(--ui-palette-teal-500)",violet:"var(--ui-palette-violet-500)",orange:"var(--ui-palette-orange-500)",pink:"var(--ui-palette-pink-500)"},Ti=["indigo","teal","violet","orange","pink"];let Ge=class extends m{constructor(){super(...arguments),this.name="",this.src="",this.size=32,this.status="",this.shape="circle"}initials(){const e=this.name.trim().split(/\s+/).filter(Boolean);return e.length?e.length===1?[...e[0]].slice(0,2).join("").toUpperCase():`${[...e[0]][0]}${[...e[e.length-1]][0]}`.toUpperCase():"?"}tint(){const e=[...this.name].reduce((i,r)=>i+(r.codePointAt(0)??0),0),t=Ti[e%Ti.length];return Xa[t]}render(){const e=this.tint();return l`
+    `];Gr([n()],It.prototype,"tone",2);Gr([n({reflect:!0})],It.prototype,"variant",2);Gr([n({type:Boolean})],It.prototype,"dot",2);It=Gr([f("d-badge")],It);var Ga=Object.defineProperty,Qa=Object.getOwnPropertyDescriptor,Zt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Qa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ga(e,t,r),r};const Za={indigo:"var(--ui-palette-indigo-500)",teal:"var(--ui-palette-teal-500)",violet:"var(--ui-palette-violet-500)",orange:"var(--ui-palette-orange-500)",pink:"var(--ui-palette-pink-500)"},Ii=["indigo","teal","violet","orange","pink"];let Qe=class extends x{constructor(){super(...arguments),this.name="",this.src="",this.size=32,this.status="",this.shape="circle"}initials(){const e=this.name.trim().split(/\s+/).filter(Boolean);return e.length?e.length===1?[...e[0]].slice(0,2).join("").toUpperCase():`${[...e[0]][0]}${[...e[e.length-1]][0]}`.toUpperCase():"?"}tint(){const e=[...this.name].reduce((i,r)=>i+(r.codePointAt(0)??0),0),t=Ii[e%Ii.length];return Za[t]}render(){const e=this.tint();return l`
       <span
         class="avatar"
         role="img"
@@ -4063,7 +4121,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         ${this.src?l`<img src=${this.src} alt="" />`:this.initials()}
         ${this.status?l`<span class=${`status ${this.status==="online"?"":this.status}`} aria-hidden="true"></span>`:""}
       </span>
-    `}};Ge.styles=[f,v`
+    `}};Qe.styles=[m,v`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -4114,7 +4172,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .status.offline {
         background: var(--ui-color-text-subtle);
       }
-    `];Zt([n()],Ge.prototype,"name",2);Zt([n()],Ge.prototype,"src",2);Zt([n({type:Number})],Ge.prototype,"size",2);Zt([n()],Ge.prototype,"status",2);Zt([n({reflect:!0})],Ge.prototype,"shape",2);Ge=Zt([b("d-avatar")],Ge);var Ga=Object.defineProperty,Qa=Object.getOwnPropertyDescriptor,wr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Qa(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ga(e,t,r),r};let xt=class extends m{constructor(){super(...arguments),this.items=[],this.current=0,this.orientation="horizontal",this.clickable=!1}select(e,t){!this.clickable||t.disabled||e===this.current||(this.current=e,this.emit("d-change",{index:e,id:t.id}))}onKey(e,t){const i=e.key==="ArrowRight"||e.key==="ArrowDown",r=e.key==="ArrowLeft"||e.key==="ArrowUp";if(!i&&!r&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();let a=t;e.key==="Home"?a=0:e.key==="End"?a=this.items.length-1:a=(t+(i?1:-1)+this.items.length)%this.items.length,this.renderRoot.querySelectorAll(".button")[a]?.focus();const s=this.items[a];this.clickable&&s&&!s.disabled&&this.select(a,s)}render(){return l`
+    `];Zt([n()],Qe.prototype,"name",2);Zt([n()],Qe.prototype,"src",2);Zt([n({type:Number})],Qe.prototype,"size",2);Zt([n()],Qe.prototype,"status",2);Zt([n({reflect:!0})],Qe.prototype,"shape",2);Qe=Zt([f("d-avatar")],Qe);var Ja=Object.defineProperty,es=Object.getOwnPropertyDescriptor,kr=(o,e,t,i)=>{for(var r=i>1?void 0:i?es(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ja(e,t,r),r};let yt=class extends x{constructor(){super(...arguments),this.items=[],this.current=0,this.orientation="horizontal",this.clickable=!1}select(e,t){!this.clickable||t.disabled||e===this.current||(this.current=e,this.emit("d-change",{index:e,id:t.id}))}onKey(e,t){const i=e.key==="ArrowRight"||e.key==="ArrowDown",r=e.key==="ArrowLeft"||e.key==="ArrowUp";if(!i&&!r&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();let a=t;e.key==="Home"?a=0:e.key==="End"?a=this.items.length-1:a=(t+(i?1:-1)+this.items.length)%this.items.length,this.renderRoot.querySelectorAll(".button")[a]?.focus();const s=this.items[a];this.clickable&&s&&!s.disabled&&this.select(a,s)}render(){return l`
       <ol part="list">
         ${this.items.map((e,t)=>{const i=t<this.current?"done":t===this.current?"current":"upcoming";return l`<li data-state=${i} data-disabled=${e.disabled?"true":"false"}>
             <span class="line" aria-hidden="true"></span>
@@ -4137,7 +4195,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             ${t<this.items.length-1?l`<span class="connector" aria-hidden="true"></span>`:d}
           </li>`})}
       </ol>
-    `}};xt.styles=[f,v`
+    `}};yt.styles=[m,v`
       :host {
         display: block;
       }
@@ -4270,7 +4328,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         width: 13px;
         height: 13px;
       }
-    `];wr([n({attribute:!1})],xt.prototype,"items",2);wr([n({type:Number})],xt.prototype,"current",2);wr([n({reflect:!0})],xt.prototype,"orientation",2);wr([n({type:Boolean,reflect:!0})],xt.prototype,"clickable",2);xt=wr([b("d-steps")],xt);var Za=Object.defineProperty,Ja=Object.getOwnPropertyDescriptor,Wr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ja(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Za(e,t,r),r};let qt=class extends m{constructor(){super(...arguments),this.items=[],this.maxItems=0,this.expanded=!1}renderLink(e,t){const i=l`
+    `];kr([n({attribute:!1})],yt.prototype,"items",2);kr([n({type:Number})],yt.prototype,"current",2);kr([n({reflect:!0})],yt.prototype,"orientation",2);kr([n({type:Boolean,reflect:!0})],yt.prototype,"clickable",2);yt=kr([f("d-steps")],yt);var ts=Object.defineProperty,rs=Object.getOwnPropertyDescriptor,Qr=(o,e,t,i)=>{for(var r=i>1?void 0:i?rs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ts(e,t,r),r};let qt=class extends x{constructor(){super(...arguments),this.items=[],this.maxItems=0,this.expanded=!1}renderLink(e,t){const i=l`
       ${e.icon?l`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${e.icon}"></path></svg>`:""}
       <span>${e.label}</span>
     `;return t?l`<span class="current" aria-current="page">${i}</span>`:l`<a href=${e.href??"#"} @click=${r=>{e.href||r.preventDefault(),this.emit("d-navigate",{id:e.id,label:e.label})}}>${i}</a>`}separator(){return l`<span class="sep" aria-hidden="true">
@@ -4305,7 +4363,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </li>`})}
         </ol>
       </nav>
-    `}};qt.styles=[f,v`
+    `}};qt.styles=[m,v`
       :host {
         display: block;
       }
@@ -4407,7 +4465,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .menu button:hover {
         background: color-mix(in srgb, var(--ui-color-text) 5%, transparent);
       }
-    `];Wr([n({attribute:!1})],qt.prototype,"items",2);Wr([n({type:Number,attribute:"max-items"})],qt.prototype,"maxItems",2);Wr([g()],qt.prototype,"expanded",2);qt=Wr([b("d-breadcrumbs")],qt);var es=Object.defineProperty,ts=Object.getOwnPropertyDescriptor,we=(o,e,t,i)=>{for(var r=i>1?void 0:i?ts(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&es(e,t,r),r};let W=class extends m{constructor(){super(...arguments),this.value=40,this.min=0,this.max=100,this.step=1,this.disabled=!1,this.label="",this.showValue=!1,this.unit="",this.ticks=!1}percent(){return this.max===this.min?0:(this.value-this.min)/(this.max-this.min)*100}applyValue(e){this.value=Number(e),this.emit("d-input",{value:this.value}),this.emit("d-change",{value:this.value})}render(){return l`
+    `];Qr([n({attribute:!1})],qt.prototype,"items",2);Qr([n({type:Number,attribute:"max-items"})],qt.prototype,"maxItems",2);Qr([b()],qt.prototype,"expanded",2);qt=Qr([f("d-breadcrumbs")],qt);var is=Object.defineProperty,os=Object.getOwnPropertyDescriptor,we=(o,e,t,i)=>{for(var r=i>1?void 0:i?os(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&is(e,t,r),r};let Y=class extends x{constructor(){super(...arguments),this.value=40,this.min=0,this.max=100,this.step=1,this.disabled=!1,this.label="",this.showValue=!1,this.unit="",this.ticks=!1}percent(){return this.max===this.min?0:(this.value-this.min)/(this.max-this.min)*100}applyValue(e){this.value=Number(e),this.emit("d-input",{value:this.value}),this.emit("d-change",{value:this.value})}render(){return l`
       <div part="slider" style=${`--d-slider-pct:${this.percent()}%`}>
         ${this.label||this.showValue?l`<div class="head">
               <span>${this.label}</span>
@@ -4428,7 +4486,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         </div>
         ${this.ticks?l`<div class="ticks"><span>${this.min}</span><span>${Math.round((this.min+this.max)/2)}</span><span>${this.max}</span></div>`:""}
       </div>
-    `}};W.styles=[f,v`
+    `}};Y.styles=[m,v`
       :host {
         display: block;
         --d-slider-pct: 0%;
@@ -4534,7 +4592,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         color: var(--ui-color-text-subtle);
         font-variant-numeric: tabular-nums;
       }
-    `];we([n({type:Number})],W.prototype,"value",2);we([n({type:Number})],W.prototype,"min",2);we([n({type:Number})],W.prototype,"max",2);we([n({type:Number})],W.prototype,"step",2);we([n({type:Boolean,reflect:!0})],W.prototype,"disabled",2);we([n()],W.prototype,"label",2);we([n({type:Boolean,reflect:!0,attribute:"show-value"})],W.prototype,"showValue",2);we([n()],W.prototype,"unit",2);we([n({type:Boolean,reflect:!0})],W.prototype,"ticks",2);W=we([b("d-slider")],W);var rs=Object.defineProperty,is=Object.getOwnPropertyDescriptor,G=(o,e,t,i)=>{for(var r=i>1?void 0:i?is(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&rs(e,t,r),r};const sr=o=>{const e=o.getFullYear(),t=String(o.getMonth()+1).padStart(2,"0"),i=String(o.getDate()).padStart(2,"0");return`${e}-${t}-${i}`},ei=o=>{const e=/^(\d{4})-(\d{2})-(\d{2})$/.exec(o);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):null},os=(o,e)=>o.getFullYear()===e.getFullYear()&&o.getMonth()===e.getMonth()&&o.getDate()===e.getDate();let T=class extends m{constructor(){super(...arguments),this.open=!1,this.value="",this.label="",this.placeholder="Select date",this.min="",this.max="",this.disabled=!1,this.locale="en-US",this.events=[],this.view=new Date,this.focusIso="",this.onDocPointer=e=>{this.open&&!e.composedPath().includes(this)&&this.close()},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close(!0))}}updated(e){if(e.has("open"))if(this.open){const t=ei(this.value)??new Date;this.view=new Date(t.getFullYear(),t.getMonth(),1),this.focusIso=sr(t),document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey),requestAnimationFrame(()=>this.focusDate(this.focusIso))}else document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}close(e=!1){this.open&&(this.open=!1,this.emit("d-open-change",{open:!1}),e&&this.renderRoot.querySelector(".trigger")?.focus())}focusDate(e){this.renderRoot.querySelector(`[data-date="${e}"]`)?.focus()}choose(e){const t=sr(e);this.isDisabled(e)||(this.value=t,this.emit("d-change",{value:t,date:e}),this.close(!0))}isDisabled(e){const t=sr(e);return!!(this.min&&t<this.min||this.max&&t>this.max)}shiftMonth(e){this.view=new Date(this.view.getFullYear(),this.view.getMonth()+e,1)}onGridKey(e){const t=ei(this.focusIso)??new Date;let i=t;if(e.key==="ArrowLeft")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);else if(e.key==="ArrowRight")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);else if(e.key==="ArrowUp")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-7);else if(e.key==="ArrowDown")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7);else if(e.key==="Home")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-t.getDay());else if(e.key==="End")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+(6-t.getDay()));else if(e.key==="PageUp"||e.key==="PageDown"){const r=e.key==="PageUp"?-1:1;i=new Date(t.getFullYear(),t.getMonth()+r,t.getDate()),this.shiftMonth(r)}else if(e.key==="Enter"||e.key===" "){e.preventDefault(),this.choose(t);return}else return;e.preventDefault(),this.focusIso=sr(i),(i.getMonth()!==this.view.getMonth()||i.getFullYear()!==this.view.getFullYear())&&(this.view=new Date(i.getFullYear(),i.getMonth(),1)),requestAnimationFrame(()=>this.focusDate(this.focusIso))}cells(){const e=new Date(this.view.getFullYear(),this.view.getMonth(),1),t=new Date(e.getFullYear(),e.getMonth(),1-e.getDay());return Array.from({length:42}).map((i,r)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+r))}eventsFor(e){return this.events.filter(t=>t.date===e).slice(0,3)}display(){const e=ei(this.value);return e?new Intl.DateTimeFormat(this.locale,{year:"numeric",month:"short",day:"numeric"}).format(e):""}render(){const e=new Date,t=this.cells(),i=Array.from({length:7}).map((s,c)=>new Intl.DateTimeFormat(this.locale,{weekday:"narrow"}).format(new Date(2024,0,7+c))),r=new Intl.DateTimeFormat(this.locale,{month:"long",year:"numeric"}).format(this.view),a=Array.from({length:Math.ceil(t.length/7)},(s,c)=>t.slice(c*7,c*7+7));return l`
+    `];we([n({type:Number})],Y.prototype,"value",2);we([n({type:Number})],Y.prototype,"min",2);we([n({type:Number})],Y.prototype,"max",2);we([n({type:Number})],Y.prototype,"step",2);we([n({type:Boolean,reflect:!0})],Y.prototype,"disabled",2);we([n()],Y.prototype,"label",2);we([n({type:Boolean,reflect:!0,attribute:"show-value"})],Y.prototype,"showValue",2);we([n()],Y.prototype,"unit",2);we([n({type:Boolean,reflect:!0})],Y.prototype,"ticks",2);Y=we([f("d-slider")],Y);var as=Object.defineProperty,ss=Object.getOwnPropertyDescriptor,X=(o,e,t,i)=>{for(var r=i>1?void 0:i?ss(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&as(e,t,r),r};const lr=o=>{const e=o.getFullYear(),t=String(o.getMonth()+1).padStart(2,"0"),i=String(o.getDate()).padStart(2,"0");return`${e}-${t}-${i}`},ii=o=>{const e=/^(\d{4})-(\d{2})-(\d{2})$/.exec(o);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):null},ns=(o,e)=>o.getFullYear()===e.getFullYear()&&o.getMonth()===e.getMonth()&&o.getDate()===e.getDate();let B=class extends x{constructor(){super(...arguments),this.open=!1,this.value="",this.label="",this.placeholder="Select date",this.min="",this.max="",this.disabled=!1,this.locale="en-US",this.events=[],this.view=new Date,this.focusIso="",this.onDocPointer=e=>{this.open&&!e.composedPath().includes(this)&&this.close()},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close(!0))}}updated(e){if(e.has("open"))if(this.open){const t=ii(this.value)??new Date;this.view=new Date(t.getFullYear(),t.getMonth(),1),this.focusIso=lr(t),document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey),requestAnimationFrame(()=>this.focusDate(this.focusIso))}else document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}close(e=!1){this.open&&(this.open=!1,this.emit("d-open-change",{open:!1}),e&&this.renderRoot.querySelector(".trigger")?.focus())}focusDate(e){this.renderRoot.querySelector(`[data-date="${e}"]`)?.focus()}choose(e){const t=lr(e);this.isDisabled(e)||(this.value=t,this.emit("d-change",{value:t,date:e}),this.close(!0))}isDisabled(e){const t=lr(e);return!!(this.min&&t<this.min||this.max&&t>this.max)}shiftMonth(e){this.view=new Date(this.view.getFullYear(),this.view.getMonth()+e,1)}onGridKey(e){const t=ii(this.focusIso)??new Date;let i=t;if(e.key==="ArrowLeft")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);else if(e.key==="ArrowRight")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);else if(e.key==="ArrowUp")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-7);else if(e.key==="ArrowDown")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+7);else if(e.key==="Home")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()-t.getDay());else if(e.key==="End")i=new Date(t.getFullYear(),t.getMonth(),t.getDate()+(6-t.getDay()));else if(e.key==="PageUp"||e.key==="PageDown"){const r=e.key==="PageUp"?-1:1;i=new Date(t.getFullYear(),t.getMonth()+r,t.getDate()),this.shiftMonth(r)}else if(e.key==="Enter"||e.key===" "){e.preventDefault(),this.choose(t);return}else return;e.preventDefault(),this.focusIso=lr(i),(i.getMonth()!==this.view.getMonth()||i.getFullYear()!==this.view.getFullYear())&&(this.view=new Date(i.getFullYear(),i.getMonth(),1)),requestAnimationFrame(()=>this.focusDate(this.focusIso))}cells(){const e=new Date(this.view.getFullYear(),this.view.getMonth(),1),t=new Date(e.getFullYear(),e.getMonth(),1-e.getDay());return Array.from({length:42}).map((i,r)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+r))}eventsFor(e){return this.events.filter(t=>t.date===e).slice(0,3)}display(){const e=ii(this.value);return e?new Intl.DateTimeFormat(this.locale,{year:"numeric",month:"short",day:"numeric"}).format(e):""}render(){const e=new Date,t=this.cells(),i=Array.from({length:7}).map((s,c)=>new Intl.DateTimeFormat(this.locale,{weekday:"narrow"}).format(new Date(2024,0,7+c))),r=new Intl.DateTimeFormat(this.locale,{month:"long",year:"numeric"}).format(this.view),a=Array.from({length:Math.ceil(t.length/7)},(s,c)=>t.slice(c*7,c*7+7));return l`
       <button
         class="trigger"
         type="button"
@@ -4567,13 +4625,13 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         </div>
         <div class="grid" role="grid" aria-label=${this.label||"Calendar"} @keydown=${this.onGridKey}>
           ${a.map(s=>l`<div class="row" role="row">
-              ${s.map(c=>{const p=sr(c),h=c.getMonth()!==this.view.getMonth();return l`<button
+              ${s.map(c=>{const p=lr(c),h=c.getMonth()!==this.view.getMonth();return l`<button
                   class="day"
                   type="button"
                   role="gridcell"
                   data-date=${p}
                   data-outside=${h?"true":"false"}
-                  data-today=${os(c,e)?"true":"false"}
+                  data-today=${ns(c,e)?"true":"false"}
                   aria-selected=${p===this.value?"true":"false"}
                   tabindex=${p===this.focusIso?0:-1}
                   ?disabled=${this.isDisabled(c)}
@@ -4581,7 +4639,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 >
                   ${c.getDate()}
                   ${this.eventsFor(p).length?l`<span class="event-dots" aria-hidden="true">
-                        ${this.eventsFor(p).map(k=>l`<span class=${`event-dot tone-${k.tone??"indigo"}`}></span>`)}
+                        ${this.eventsFor(p).map($=>l`<span class=${`event-dot tone-${$.tone??"indigo"}`}></span>`)}
                       </span>`:""}
                 </button>`})}
             </div>`)}
@@ -4591,7 +4649,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <button type="button" @click=${()=>this.close(!0)}>${this.locale.startsWith("zh")?"关闭":"Close"}</button>
         </div>
       </div>
-    `}};T.styles=[f,v`
+    `}};B.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -4808,7 +4866,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         background: color-mix(in srgb, var(--ui-color-text) 6%, transparent);
         color: var(--ui-color-text);
       }
-    `];G([n({type:Boolean,reflect:!0})],T.prototype,"open",2);G([n()],T.prototype,"value",2);G([n()],T.prototype,"label",2);G([n()],T.prototype,"placeholder",2);G([n()],T.prototype,"min",2);G([n()],T.prototype,"max",2);G([n({type:Boolean,reflect:!0})],T.prototype,"disabled",2);G([n()],T.prototype,"locale",2);G([n({attribute:!1})],T.prototype,"events",2);G([g()],T.prototype,"view",2);G([g()],T.prototype,"focusIso",2);T=G([b("d-date-picker")],T);var as=Object.defineProperty,ss=Object.getOwnPropertyDescriptor,lo=o=>{throw TypeError(o)},se=(o,e,t,i)=>{for(var r=i>1?void 0:i?ss(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&as(e,t,r),r},co=(o,e,t)=>e.has(o)||lo("Cannot "+t),R=(o,e,t)=>(co(o,e,"read from private field"),t?t.call(o):e.get(o)),jr=(o,e,t)=>e.has(o)?lo("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),po=(o,e,t,i)=>(co(o,e,"write to private field"),e.set(o,t),t),ns=(o,e,t,i)=>({set _(r){po(o,e,r)},get _(){return R(o,e,i)}}),lr,Ie,ht,ni;const Fi=o=>o<1024?`${o} B`:o<1024*1024?`${(o/1024).toFixed(1)} KB`:`${(o/(1024*1024)).toFixed(1)} MB`;let q=class extends m{constructor(){super(...arguments),this.multiple=!0,this.accept="",this.maxSize=0,this.disabled=!1,this.label="Drag files here, or click to browse",this.hint="PNG, JPG or PDF up to 10 MB",this.autoUpload=!0,this.variant="list",this.files=[],this.dragging=!1,jr(this,lr,null),jr(this,Ie,new Map),jr(this,ht,new Map),jr(this,ni,1)}disconnectedCallback(){super.disconnectedCallback(),R(this,Ie).forEach(e=>window.clearInterval(e)),R(this,Ie).clear(),R(this,ht).forEach(e=>URL.revokeObjectURL(e)),R(this,ht).clear()}pick(){this.disabled||(R(this,lr)??po(this,lr,this.renderRoot.querySelector("input")),R(this,lr)?.click())}add(e){if(this.disabled)return;const t=Array.from(e),i=(this.multiple?t:t.slice(0,1)).map(r=>{const a=`file-${ns(this,ni)._++}`,s=this.maxSize>0&&r.size>this.maxSize;let c;r.type.startsWith("image/")&&(c=URL.createObjectURL(r),R(this,ht).set(a,c));const p={id:a,name:r.name,size:r.size,progress:s?0:4,status:s?"error":"uploading",error:s?`Larger than ${Fi(this.maxSize)}`:void 0,preview:c,type:r.type};return!s&&this.autoUpload&&this.simulate(a),p});this.files=this.multiple?[...this.files,...i]:i,this.emitFiles()}simulate(e){const t=window.setInterval(()=>{const i=this.files.find(a=>a.id===e);if(!i){window.clearInterval(t);return}const r=Math.min(100,i.progress+9+Math.random()*12);this.files=this.files.map(a=>a.id===e?{...a,progress:r,status:r>=100?"done":"uploading"}:a),r>=100&&(window.clearInterval(t),R(this,Ie).delete(e),this.emitFiles())},140);R(this,Ie).set(e,t)}emitFiles(){this.emit("d-files",{files:this.files.map(({id:e,name:t,size:i,progress:r,status:a})=>({id:e,name:t,size:i,progress:r,status:a}))})}removeFile(e){const t=R(this,Ie).get(e);t&&window.clearInterval(t),R(this,Ie).delete(e);const i=R(this,ht).get(e);i&&URL.revokeObjectURL(i),R(this,ht).delete(e),this.files=this.files.filter(r=>r.id!==e),this.emitFiles()}onDrop(e){e.preventDefault(),this.dragging=!1,e.dataTransfer?.files?.length&&this.add(e.dataTransfer.files)}render(){return l`
+    `];X([n({type:Boolean,reflect:!0})],B.prototype,"open",2);X([n()],B.prototype,"value",2);X([n()],B.prototype,"label",2);X([n()],B.prototype,"placeholder",2);X([n()],B.prototype,"min",2);X([n()],B.prototype,"max",2);X([n({type:Boolean,reflect:!0})],B.prototype,"disabled",2);X([n()],B.prototype,"locale",2);X([n({attribute:!1})],B.prototype,"events",2);X([b()],B.prototype,"view",2);X([b()],B.prototype,"focusIso",2);B=X([f("d-date-picker")],B);var ls=Object.defineProperty,ds=Object.getOwnPropertyDescriptor,ho=o=>{throw TypeError(o)},se=(o,e,t,i)=>{for(var r=i>1?void 0:i?ds(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ls(e,t,r),r},go=(o,e,t)=>e.has(o)||ho("Cannot "+t),L=(o,e,t)=>(go(o,e,"read from private field"),t?t.call(o):e.get(o)),Pr=(o,e,t)=>e.has(o)?ho("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),vo=(o,e,t,i)=>(go(o,e,"write to private field"),e.set(o,t),t),cs=(o,e,t,i)=>({set _(r){vo(o,e,r)},get _(){return L(o,e,i)}}),cr,qe,gt,ci;const qi=o=>o<1024?`${o} B`:o<1024*1024?`${(o/1024).toFixed(1)} KB`:`${(o/(1024*1024)).toFixed(1)} MB`;let I=class extends x{constructor(){super(...arguments),this.multiple=!0,this.accept="",this.maxSize=0,this.disabled=!1,this.label="Drag files here, or click to browse",this.hint="PNG, JPG or PDF up to 10 MB",this.autoUpload=!0,this.variant="list",this.files=[],this.dragging=!1,Pr(this,cr,null),Pr(this,qe,new Map),Pr(this,gt,new Map),Pr(this,ci,1)}disconnectedCallback(){super.disconnectedCallback(),L(this,qe).forEach(e=>window.clearInterval(e)),L(this,qe).clear(),L(this,gt).forEach(e=>URL.revokeObjectURL(e)),L(this,gt).clear()}pick(){this.disabled||(L(this,cr)??vo(this,cr,this.renderRoot.querySelector("input")),L(this,cr)?.click())}add(e){if(this.disabled)return;const t=Array.from(e),i=(this.multiple?t:t.slice(0,1)).map(r=>{const a=`file-${cs(this,ci)._++}`,s=this.maxSize>0&&r.size>this.maxSize;let c;r.type.startsWith("image/")&&(c=URL.createObjectURL(r),L(this,gt).set(a,c));const p={id:a,name:r.name,size:r.size,progress:s?0:4,status:s?"error":"uploading",error:s?`Larger than ${qi(this.maxSize)}`:void 0,preview:c,type:r.type};return!s&&this.autoUpload&&this.simulate(a),p});this.files=this.multiple?[...this.files,...i]:i,this.emitFiles()}simulate(e){const t=window.setInterval(()=>{const i=this.files.find(a=>a.id===e);if(!i){window.clearInterval(t);return}const r=Math.min(100,i.progress+9+Math.random()*12);this.files=this.files.map(a=>a.id===e?{...a,progress:r,status:r>=100?"done":"uploading"}:a),r>=100&&(window.clearInterval(t),L(this,qe).delete(e),this.emitFiles())},140);L(this,qe).set(e,t)}emitFiles(){this.emit("d-files",{files:this.files.map(({id:e,name:t,size:i,progress:r,status:a})=>({id:e,name:t,size:i,progress:r,status:a}))})}removeFile(e){const t=L(this,qe).get(e);t&&window.clearInterval(t),L(this,qe).delete(e);const i=L(this,gt).get(e);i&&URL.revokeObjectURL(i),L(this,gt).delete(e),this.files=this.files.filter(r=>r.id!==e),this.emitFiles()}onDrop(e){e.preventDefault(),this.dragging=!1,e.dataTransfer?.files?.length&&this.add(e.dataTransfer.files)}render(){return l`
       <div class=${this.variant==="picture"?"picture-root":""}>
         <button
           class=${`zone ${this.dragging?"dragging":""} ${this.variant==="picture"?"picture":""}`}
@@ -4854,7 +4912,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                         <span class="file-body">
                           <span class="file-head">
                             <span class="name">${e.name}</span>
-                            <span class="size">${Fi(e.size)}</span>
+                            <span class="size">${qi(e.size)}</span>
                           </span>
                           ${e.status==="error"?l`<span class="error-text">${e.error}</span>`:e.status==="uploading"?l`<span class="track"><span style=${`width:${Math.round(e.progress)}%`}></span></span>`:""}
                         </span>
@@ -4864,7 +4922,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                       </div>`)}
             </div>`:d}
       </div>
-    `}};lr=new WeakMap;Ie=new WeakMap;ht=new WeakMap;ni=new WeakMap;q.styles=[f,v`
+    `}};cr=new WeakMap;qe=new WeakMap;gt=new WeakMap;ci=new WeakMap;I.styles=[m,v`
       :host {
         display: block;
       }
@@ -5138,7 +5196,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         line-height: 13px;
         text-align: center;
       }
-    `];se([n({type:Boolean,reflect:!0})],q.prototype,"multiple",2);se([n()],q.prototype,"accept",2);se([n({type:Number,attribute:"max-size"})],q.prototype,"maxSize",2);se([n({type:Boolean,reflect:!0})],q.prototype,"disabled",2);se([n()],q.prototype,"label",2);se([n()],q.prototype,"hint",2);se([n({type:Boolean,reflect:!0,attribute:"auto-upload"})],q.prototype,"autoUpload",2);se([n({type:String,reflect:!0})],q.prototype,"variant",2);se([n({attribute:!1})],q.prototype,"files",2);se([g()],q.prototype,"dragging",2);q=se([b("d-upload")],q);var ls=Object.defineProperty,ds=Object.getOwnPropertyDescriptor,_e=(o,e,t,i)=>{for(var r=i>1?void 0:i?ds(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ls(e,t,r),r};const cs="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z";let te=class extends m{constructor(){super(...arguments),this.value=0,this.max=5,this.readonly=!1,this.disabled=!1,this.size=18,this.label="",this.showValue=!1,this.hover=0}set(e){if(this.readonly||this.disabled)return;const t=Math.max(0,Math.min(this.max,e));t!==this.value&&(this.value=t,this.emit("d-change",{value:t}))}onKey(e){if(this.readonly||this.disabled)return;let t=this.value;if(e.key==="ArrowRight"||e.key==="ArrowUp")t+=1;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")t-=1;else if(e.key==="Home")t=0;else if(e.key==="End")t=this.max;else return;e.preventDefault(),this.set(t);const i=Math.max(0,Math.min(this.max-1,(t||1)-1));this.updateComplete.then(()=>this.renderRoot.querySelectorAll("button")[i]?.focus())}render(){const e=this.hover||this.value,t=Math.max(0,Math.min(this.max-1,Math.min(this.value,this.max)-1));return l`
+    `];se([n({type:Boolean,reflect:!0})],I.prototype,"multiple",2);se([n()],I.prototype,"accept",2);se([n({type:Number,attribute:"max-size"})],I.prototype,"maxSize",2);se([n({type:Boolean,reflect:!0})],I.prototype,"disabled",2);se([n()],I.prototype,"label",2);se([n()],I.prototype,"hint",2);se([n({type:Boolean,reflect:!0,attribute:"auto-upload"})],I.prototype,"autoUpload",2);se([n({type:String,reflect:!0})],I.prototype,"variant",2);se([n({attribute:!1})],I.prototype,"files",2);se([b()],I.prototype,"dragging",2);I=se([f("d-upload")],I);var ps=Object.defineProperty,us=Object.getOwnPropertyDescriptor,Be=(o,e,t,i)=>{for(var r=i>1?void 0:i?us(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ps(e,t,r),r};const hs="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z";let te=class extends x{constructor(){super(...arguments),this.value=0,this.max=5,this.readonly=!1,this.disabled=!1,this.size=18,this.label="",this.showValue=!1,this.hover=0}set(e){if(this.readonly||this.disabled)return;const t=Math.max(0,Math.min(this.max,e));t!==this.value&&(this.value=t,this.emit("d-change",{value:t}))}onKey(e){if(this.readonly||this.disabled)return;let t=this.value;if(e.key==="ArrowRight"||e.key==="ArrowUp")t+=1;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")t-=1;else if(e.key==="Home")t=0;else if(e.key==="End")t=this.max;else return;e.preventDefault(),this.set(t);const i=Math.max(0,Math.min(this.max-1,(t||1)-1));this.updateComplete.then(()=>this.renderRoot.querySelectorAll("button")[i]?.focus())}render(){const e=this.hover||this.value,t=Math.max(0,Math.min(this.max-1,Math.min(this.value,this.max)-1));return l`
       <div
         class="group"
         role="radiogroup"
@@ -5158,11 +5216,11 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             @mouseenter=${()=>{!this.readonly&&!this.disabled&&(this.hover=r+1)}}
             @click=${()=>this.set(r+1)}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d=${cs}></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d=${hs}></path></svg>
           </button>`)}
         ${this.showValue?l`<span class="label">${this.value.toFixed(1)}</span>`:""}
       </div>
-    `}};te.styles=[f,v`
+    `}};te.styles=[m,v`
       :host {
         display: inline-block;
       }
@@ -5216,7 +5274,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       button:not(.on) path {
         fill: transparent;
       }
-    `];_e([n({type:Number})],te.prototype,"value",2);_e([n({type:Number})],te.prototype,"max",2);_e([n({type:Boolean,reflect:!0})],te.prototype,"readonly",2);_e([n({type:Boolean,reflect:!0})],te.prototype,"disabled",2);_e([n({type:Number})],te.prototype,"size",2);_e([n()],te.prototype,"label",2);_e([n({type:Boolean,reflect:!0,attribute:"show-value"})],te.prototype,"showValue",2);_e([g()],te.prototype,"hover",2);te=_e([b("d-rating")],te);var ps=Object.defineProperty,us=Object.getOwnPropertyDescriptor,Re=(o,e,t,i)=>{for(var r=i>1?void 0:i?us(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ps(e,t,r),r};let re=class extends m{constructor(){super(...arguments),this.value=0,this.max=100,this.variant="line",this.tone="accent",this.label="",this.showValue=!1,this.indeterminate=!1,this.size=56}get percent(){return this.max<=0?0:Math.min(100,Math.max(0,this.value/this.max*100))}render(){const e=this.percent,t=20,i=2*Math.PI*t,r=i-e/100*i;return this.variant==="ring"?l`
+    `];Be([n({type:Number})],te.prototype,"value",2);Be([n({type:Number})],te.prototype,"max",2);Be([n({type:Boolean,reflect:!0})],te.prototype,"readonly",2);Be([n({type:Boolean,reflect:!0})],te.prototype,"disabled",2);Be([n({type:Number})],te.prototype,"size",2);Be([n()],te.prototype,"label",2);Be([n({type:Boolean,reflect:!0,attribute:"show-value"})],te.prototype,"showValue",2);Be([b()],te.prototype,"hover",2);te=Be([f("d-rating")],te);var gs=Object.defineProperty,vs=Object.getOwnPropertyDescriptor,Re=(o,e,t,i)=>{for(var r=i>1?void 0:i?vs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&gs(e,t,r),r};let re=class extends x{constructor(){super(...arguments),this.value=0,this.max=100,this.variant="line",this.tone="accent",this.label="",this.showValue=!1,this.indeterminate=!1,this.size=56}get percent(){return this.max<=0?0:Math.min(100,Math.max(0,this.value/this.max*100))}render(){const e=this.percent,t=20,i=2*Math.PI*t,r=i-e/100*i;return this.variant==="ring"?l`
         <div class=${`ring ${this.tone}`} part="progress">
           <div class="ring-wrap" style=${`width:${this.size}px;height:${this.size}px`}>
             <svg width=${this.size} height=${this.size} viewBox="0 0 48 48" role="progressbar" aria-valuemin="0" aria-valuemax=${this.max} aria-valuenow=${this.indeterminate?void 0:this.value}>
@@ -5260,7 +5318,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <div class="bar" style=${`width:${this.indeterminate?36:e}%`}></div>
         </div>
       </div>
-    `}};re.styles=[f,v`
+    `}};re.styles=[m,v`
       :host {
         display: block;
       }
@@ -5379,7 +5437,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transform: none;
         }
       }
-    `];Re([n({type:Number})],re.prototype,"value",2);Re([n({type:Number})],re.prototype,"max",2);Re([n({reflect:!0})],re.prototype,"variant",2);Re([n({reflect:!0})],re.prototype,"tone",2);Re([n()],re.prototype,"label",2);Re([n({type:Boolean,reflect:!0,attribute:"show-value"})],re.prototype,"showValue",2);Re([n({type:Boolean,reflect:!0})],re.prototype,"indeterminate",2);Re([n({type:Number})],re.prototype,"size",2);re=Re([b("d-progress")],re);var hs=Object.defineProperty,vs=Object.getOwnPropertyDescriptor,Dt=(o,e,t,i)=>{for(var r=i>1?void 0:i?vs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&hs(e,t,r),r};let Se=class extends m{constructor(){super(...arguments),this.variant="text",this.width="100%",this.height="",this.lines=1,this.size=40,this.animated=!0}dims(){if(this.variant==="circle")return`width:${this.size}px;height:${this.size}px`;const e=this.height||(this.variant==="text"?"12px":"88px");return`width:${this.width};height:${e}`}render(){return this.variant==="card"?l`
+    `];Re([n({type:Number})],re.prototype,"value",2);Re([n({type:Number})],re.prototype,"max",2);Re([n({reflect:!0})],re.prototype,"variant",2);Re([n({reflect:!0})],re.prototype,"tone",2);Re([n()],re.prototype,"label",2);Re([n({type:Boolean,reflect:!0,attribute:"show-value"})],re.prototype,"showValue",2);Re([n({type:Boolean,reflect:!0})],re.prototype,"indeterminate",2);Re([n({type:Number})],re.prototype,"size",2);re=Re([f("d-progress")],re);var bs=Object.defineProperty,fs=Object.getOwnPropertyDescriptor,St=(o,e,t,i)=>{for(var r=i>1?void 0:i?fs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&bs(e,t,r),r};let Se=class extends x{constructor(){super(...arguments),this.variant="text",this.width="100%",this.height="",this.lines=1,this.size=40,this.animated=!0}dims(){if(this.variant==="circle")return`width:${this.size}px;height:${this.size}px`;const e=this.height||(this.variant==="text"?"12px":"88px");return`width:${this.width};height:${e}`}render(){return this.variant==="card"?l`
         <div class="card" aria-hidden="true">
           <span class="base circle ${this.animated?"animated":""}" style="width:44px;height:44px"></span>
           <span class="stack">
@@ -5409,7 +5467,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       class=${`base ${this.variant} ${this.animated?"animated":""}`}
       style=${this.dims()}
       aria-hidden="true"
-    ></span>`}};Se.styles=[f,v`
+    ></span>`}};Se.styles=[m,v`
       :host {
         display: block;
       }
@@ -5483,18 +5541,18 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           opacity: 0;
         }
       }
-    `];Dt([n({reflect:!0})],Se.prototype,"variant",2);Dt([n()],Se.prototype,"width",2);Dt([n()],Se.prototype,"height",2);Dt([n({type:Number})],Se.prototype,"lines",2);Dt([n({type:Number})],Se.prototype,"size",2);Dt([n({type:Boolean,reflect:!0})],Se.prototype,"animated",2);Se=Dt([b("d-skeleton")],Se);var gs=Object.defineProperty,bs=Object.getOwnPropertyDescriptor,Xr=(o,e,t,i)=>{for(var r=i>1?void 0:i?bs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&gs(e,t,r),r};const Ki={inbox:'<path d="M4 13.5 6.2 5.8A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.3L20 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M4 13.5h4l1.4 2h5.2l1.4-2h4"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path><path d="M8.5 11h5"></path>',chart:'<path d="M4 19.5h16"></path><path d="M7 16V10M12 16V5.5M17 16v-4"></path>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path>',filter:'<path d="M4 6h16M7 12h10M10 18h4"></path>'};let Ht=class extends m{constructor(){super(...arguments),this.title="Nothing here yet",this.description="",this.icon="inbox"}render(){return l`
+    `];St([n({reflect:!0})],Se.prototype,"variant",2);St([n()],Se.prototype,"width",2);St([n()],Se.prototype,"height",2);St([n({type:Number})],Se.prototype,"lines",2);St([n({type:Number})],Se.prototype,"size",2);St([n({type:Boolean,reflect:!0})],Se.prototype,"animated",2);Se=St([f("d-skeleton")],Se);var ms=Object.defineProperty,xs=Object.getOwnPropertyDescriptor,Zr=(o,e,t,i)=>{for(var r=i>1?void 0:i?xs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ms(e,t,r),r};const Hi={inbox:'<path d="M4 13.5 6.2 5.8A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.3L20 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M4 13.5h4l1.4 2h5.2l1.4-2h4"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path><path d="M8.5 11h5"></path>',chart:'<path d="M4 19.5h16"></path><path d="M7 16V10M12 16V5.5M17 16v-4"></path>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path>',filter:'<path d="M4 6h16M7 12h10M10 18h4"></path>'};let Ht=class extends x{constructor(){super(...arguments),this.title="Nothing here yet",this.description="",this.icon="inbox"}render(){return l`
       <div class="inner" part="empty" role="status">
         <span class="art" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            ${pe(Ki[this.icon]??Ki.inbox)}
+            ${pe(Hi[this.icon]??Hi.inbox)}
           </svg>
         </span>
         <div class="title">${this.title}</div>
         ${this.description?l`<p class="description">${this.description}</p>`:""}
         <div class="actions"><slot></slot></div>
       </div>
-    `}};Ht.styles=[f,v`
+    `}};Ht.styles=[m,v`
       :host {
         display: flex;
         align-items: center;
@@ -5540,7 +5598,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .actions:empty {
         display: none;
       }
-    `];Xr([n()],Ht.prototype,"title",2);Xr([n()],Ht.prototype,"description",2);Xr([n()],Ht.prototype,"icon",2);Ht=Xr([b("d-empty")],Ht);var fs=Object.defineProperty,ms=Object.getOwnPropertyDescriptor,Jt=(o,e,t,i)=>{for(var r=i>1?void 0:i?ms(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&fs(e,t,r),r};const Ni={info:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path>',success:'<circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12 2.3 2.3 4.7-4.8"></path>',warning:'<path d="M12 4.2 21 19.5H3z"></path><path d="M12 9.5v4.2M12 16.8h.01"></path>',danger:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.7M12 16h.01"></path>'};let Qe=class extends m{constructor(){super(...arguments),this.tone="info",this.title="",this.description="",this.closable=!1,this.open=!0,this.close=()=>{this.open=!1,this.emit("d-close",{})}}render(){return l`
+    `];Zr([n()],Ht.prototype,"title",2);Zr([n()],Ht.prototype,"description",2);Zr([n()],Ht.prototype,"icon",2);Ht=Zr([f("d-empty")],Ht);var ys=Object.defineProperty,ws=Object.getOwnPropertyDescriptor,Jt=(o,e,t,i)=>{for(var r=i>1?void 0:i?ws(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ys(e,t,r),r};const Ui={info:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path>',success:'<circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12 2.3 2.3 4.7-4.8"></path>',warning:'<path d="M12 4.2 21 19.5H3z"></path><path d="M12 9.5v4.2M12 16.8h.01"></path>',danger:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.7M12 16h.01"></path>'};let Ze=class extends x{constructor(){super(...arguments),this.tone="info",this.title="",this.description="",this.closable=!1,this.open=!0,this.close=()=>{this.open=!1,this.emit("d-close",{})}}render(){return l`
       <div
         class=${`alert ${this.tone}`}
         part="alert"
@@ -5548,7 +5606,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       >
         <span class="icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            ${pe(Ni[this.tone]??Ni.info)}
+            ${pe(Ui[this.tone]??Ui.info)}
           </svg>
         </span>
         <div class="body">
@@ -5560,7 +5618,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
             </button>`:d}
       </div>
-    `}};Qe.styles=[f,v`
+    `}};Ze.styles=[m,v`
       :host {
         display: block;
       }
@@ -5651,7 +5709,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         background: color-mix(in srgb, var(--ui-color-text) 7%, transparent);
         color: var(--ui-color-text);
       }
-    `];Jt([n({reflect:!0})],Qe.prototype,"tone",2);Jt([n()],Qe.prototype,"title",2);Jt([n()],Qe.prototype,"description",2);Jt([n({type:Boolean,reflect:!0})],Qe.prototype,"closable",2);Jt([n({type:Boolean,reflect:!0})],Qe.prototype,"open",2);Qe=Jt([b("d-alert")],Qe);var xs=Object.defineProperty,ys=Object.getOwnPropertyDescriptor,ot=(o,e,t,i)=>{for(var r=i>1?void 0:i?ys(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&xs(e,t,r),r};let he=class extends m{constructor(){super(...arguments),this.label="",this.value="",this.prefix="",this.suffix="",this.trend="flat",this.trendValue="",this.precision=0}formatted(){const e=typeof this.value=="number"?this.value:Number(this.value);return typeof this.value=="number"||this.value!==""&&Number.isFinite(e)?e.toLocaleString("en-US",{minimumFractionDigits:this.precision,maximumFractionDigits:this.precision}):String(this.value)}render(){return l`
+    `];Jt([n({reflect:!0})],Ze.prototype,"tone",2);Jt([n()],Ze.prototype,"title",2);Jt([n()],Ze.prototype,"description",2);Jt([n({type:Boolean,reflect:!0})],Ze.prototype,"closable",2);Jt([n({type:Boolean,reflect:!0})],Ze.prototype,"open",2);Ze=Jt([f("d-alert")],Ze);var $s=Object.defineProperty,ks=Object.getOwnPropertyDescriptor,at=(o,e,t,i)=>{for(var r=i>1?void 0:i?ks(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&$s(e,t,r),r};let he=class extends x{constructor(){super(...arguments),this.label="",this.value="",this.prefix="",this.suffix="",this.trend="flat",this.trendValue="",this.precision=0}formatted(){const e=typeof this.value=="number"?this.value:Number(this.value);return typeof this.value=="number"||this.value!==""&&Number.isFinite(e)?e.toLocaleString("en-US",{minimumFractionDigits:this.precision,maximumFractionDigits:this.precision}):String(this.value)}render(){return l`
       <div part="statistic">
         <div class="label">${this.label}</div>
         <div class="value">
@@ -5665,7 +5723,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <span class="trend-copy">vs. last period</span>
             </div>`:d}
       </div>
-    `}};he.styles=[f,v`
+    `}};he.styles=[m,v`
       :host {
         display: block;
       }
@@ -5717,14 +5775,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .trend-copy {
         color: var(--ui-color-text-subtle);
       }
-    `];ot([n()],he.prototype,"label",2);ot([n()],he.prototype,"value",2);ot([n()],he.prototype,"prefix",2);ot([n()],he.prototype,"suffix",2);ot([n({reflect:!0})],he.prototype,"trend",2);ot([n({attribute:"trend-value"})],he.prototype,"trendValue",2);ot([n({type:Number})],he.prototype,"precision",2);he=ot([b("d-statistic")],he);var ws=Object.defineProperty,$s=Object.getOwnPropertyDescriptor,Gr=(o,e,t,i)=>{for(var r=i>1?void 0:i?$s(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ws(e,t,r),r};let Ut=class extends m{constructor(){super(...arguments),this.items=[],this.columns=2,this.bordered=!1}render(){return l`
+    `];at([n()],he.prototype,"label",2);at([n()],he.prototype,"value",2);at([n()],he.prototype,"prefix",2);at([n()],he.prototype,"suffix",2);at([n({reflect:!0})],he.prototype,"trend",2);at([n({attribute:"trend-value"})],he.prototype,"trendValue",2);at([n({type:Number})],he.prototype,"precision",2);he=at([f("d-statistic")],he);var zs=Object.defineProperty,Cs=Object.getOwnPropertyDescriptor,Jr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Cs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&zs(e,t,r),r};let Ut=class extends x{constructor(){super(...arguments),this.items=[],this.columns=2,this.bordered=!1}render(){return l`
       <dl part="list" style=${`--d-dl-columns:${this.columns}`}>
         ${this.items.map(e=>l`<div class="item" data-span=${e.span??1}>
             <dt>${e.label}</dt>
             <dd>${e.value}</dd>
           </div>`)}
       </dl>
-    `}};Ut.styles=[f,v`
+    `}};Ut.styles=[m,v`
       :host {
         display: block;
       }
@@ -5793,7 +5851,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           gap: 3px;
         }
       }
-    `];Gr([n({attribute:!1})],Ut.prototype,"items",2);Gr([n({type:Number})],Ut.prototype,"columns",2);Gr([n({type:Boolean,reflect:!0})],Ut.prototype,"bordered",2);Ut=Gr([b("d-description-list")],Ut);var ks=Object.defineProperty,zs=Object.getOwnPropertyDescriptor,yi=(o,e,t,i)=>{for(var r=i>1?void 0:i?zs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&ks(e,t,r),r};let br=class extends m{constructor(){super(...arguments),this.items=[],this.dense=!1}render(){return l`
+    `];Jr([n({attribute:!1})],Ut.prototype,"items",2);Jr([n({type:Number})],Ut.prototype,"columns",2);Jr([n({type:Boolean,reflect:!0})],Ut.prototype,"bordered",2);Ut=Jr([f("d-description-list")],Ut);var Ms=Object.defineProperty,Ds=Object.getOwnPropertyDescriptor,ki=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ds(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ms(e,t,r),r};let mr=class extends x{constructor(){super(...arguments),this.items=[],this.dense=!1}render(){return l`
       <ul part="timeline">
         ${this.items.map(e=>l`<li data-tone=${e.tone??"neutral"}>
             <span class="dot" aria-hidden="true"></span>
@@ -5806,7 +5864,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </div>
           </li>`)}
       </ul>
-    `}};br.styles=[f,v`
+    `}};mr.styles=[m,v`
       :host {
         display: block;
       }
@@ -5893,7 +5951,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([dense]) li {
         padding-bottom: var(--ui-space-3);
       }
-    `];yi([n({attribute:!1})],br.prototype,"items",2);yi([n({type:Boolean,reflect:!0})],br.prototype,"dense",2);br=yi([b("d-timeline")],br);var Cs=Object.defineProperty,Ms=Object.getOwnPropertyDescriptor,$r=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ms(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Cs(e,t,r),r};let yt=class extends m{constructor(){super(...arguments),this.open=!1,this.placement="bottom",this.title="",this.label="",this.onDocPointer=e=>{this.open&&(e.composedPath().includes(this)||this.close())},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close())},this.close=()=>{this.open&&(this.open=!1,this.emit("d-open-change",{open:!1}))},this.toggle=()=>{this.open=!this.open,this.emit("d-open-change",{open:this.open})},this.onFocusOut=e=>{if(!this.open)return;const t=e.relatedTarget;(!t||!this.contains(t))&&this.close()}}updated(e){e.has("open")&&(this.open?(document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey)):(document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}render(){return l`
+    `];ki([n({attribute:!1})],mr.prototype,"items",2);ki([n({type:Boolean,reflect:!0})],mr.prototype,"dense",2);mr=ki([f("d-timeline")],mr);var Ss=Object.defineProperty,Es=Object.getOwnPropertyDescriptor,zr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Es(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ss(e,t,r),r};let wt=class extends x{constructor(){super(...arguments),this.open=!1,this.placement="bottom",this.title="",this.label="",this.onDocPointer=e=>{this.open&&(e.composedPath().includes(this)||this.close())},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close())},this.close=()=>{this.open&&(this.open=!1,this.emit("d-open-change",{open:!1}))},this.toggle=()=>{this.open=!this.open,this.emit("d-open-change",{open:this.open})},this.onFocusOut=e=>{if(!this.open)return;const t=e.relatedTarget;(!t||!this.contains(t))&&this.close()}}updated(e){e.has("open")&&(this.open?(document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey)):(document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}render(){return l`
       <span class="trigger" @click=${this.toggle} @focusout=${this.onFocusOut}>
         <slot name="trigger"></slot>
       </span>
@@ -5901,7 +5959,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         ${this.title?l`<div class="title">${this.title}</div>`:d}
         <div class="body"><slot></slot></div>
       </div>
-    `}};yt.styles=[f,v`
+    `}};wt.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -5971,7 +6029,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         line-height: 18px;
         color: var(--ui-color-text-muted);
       }
-    `];$r([n({type:Boolean,reflect:!0})],yt.prototype,"open",2);$r([n({reflect:!0})],yt.prototype,"placement",2);$r([n()],yt.prototype,"title",2);$r([n()],yt.prototype,"label",2);yt=$r([b("d-popover")],yt);var Ds=Object.defineProperty,Ss=Object.getOwnPropertyDescriptor,St=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ss(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ds(e,t,r),r};let je=class extends m{constructor(){super(...arguments),this.open=!1,this.triggerIsNested=!1,this.nestedTrigger=null,this.onTriggerSlotChange=e=>{const t=e.target.assignedElements({flatten:!0}).map(i=>this.focusTarget(i)).find(Boolean)??null;this.nestedTrigger=t,this.triggerIsNested=!!t,t&&(t.setAttribute("aria-haspopup","menu"),t.setAttribute("aria-expanded",this.open?"true":"false"))},this.items=[],this.align="start",this.label="Menu",this.active=-1,this.onDocPointer=e=>{this.open&&!e.composedPath().includes(this)&&this.close()},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close(!0))}}focusTarget(e){return e instanceof HTMLElement&&e.matches("button, a[href], input, select, textarea, [tabindex]")?e:e.shadowRoot?.querySelector("button, a[href], input, select, textarea, [tabindex]")??null}updated(e){e.has("open")&&(this.nestedTrigger&&this.nestedTrigger.setAttribute("aria-expanded",this.open?"true":"false"),this.open?(document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey),this.active=this.items.findIndex(t=>!t.separator&&!t.disabled),requestAnimationFrame(()=>{this.renderRoot.querySelectorAll(".item")[Math.max(0,this.active)]?.focus()})):(document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey),this.active=-1))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}close(e=!1){this.open&&(this.open=!1,this.emit("d-close",{}),e&&(this.nestedTrigger??this.renderRoot.querySelector("[data-trigger]"))?.focus())}choose(e){e.separator||e.disabled||(this.emit("d-select",{id:e.id,item:e}),this.close())}move(e){const t=this.items.map((r,a)=>({item:r,index:a})).filter(({item:r})=>!r.separator&&!r.disabled);if(!t.length)return;const i=(t.findIndex(({index:r})=>r===this.active)+e+t.length)%t.length;this.active=t[i].index,this.renderRoot.querySelectorAll(".item")[this.active]?.focus()}onMenuKey(e){if(e.key==="ArrowDown")e.preventDefault(),this.move(1);else if(e.key==="ArrowUp")e.preventDefault(),this.move(-1);else if(e.key==="Home")e.preventDefault(),this.active=this.items.findIndex(t=>!t.separator&&!t.disabled),this.renderRoot.querySelectorAll(".item")[this.active]?.focus();else if(e.key==="End"){e.preventDefault();const t=this.items.map((i,r)=>({item:i,index:r})).filter(({item:i})=>!i.separator&&!i.disabled);this.active=t[t.length-1]?.index??-1,this.renderRoot.querySelectorAll(".item")[this.active]?.focus()}else e.key==="Tab"&&this.close()}render(){return l`
+    `];zr([n({type:Boolean,reflect:!0})],wt.prototype,"open",2);zr([n({reflect:!0})],wt.prototype,"placement",2);zr([n()],wt.prototype,"title",2);zr([n()],wt.prototype,"label",2);wt=zr([f("d-popover")],wt);var As=Object.defineProperty,js=Object.getOwnPropertyDescriptor,Et=(o,e,t,i)=>{for(var r=i>1?void 0:i?js(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&As(e,t,r),r};let Ee=class extends x{constructor(){super(...arguments),this.open=!1,this.triggerIsNested=!1,this.nestedTrigger=null,this.onTriggerSlotChange=e=>{const t=e.target.assignedElements({flatten:!0}).map(i=>this.focusTarget(i)).find(Boolean)??null;this.nestedTrigger=t,this.triggerIsNested=!!t,t&&(t.setAttribute("aria-haspopup","menu"),t.setAttribute("aria-expanded",this.open?"true":"false"))},this.items=[],this.align="start",this.label="Menu",this.active=-1,this.onDocPointer=e=>{this.open&&!e.composedPath().includes(this)&&this.close()},this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close(!0))}}focusTarget(e){return e instanceof HTMLElement&&e.matches("button, a[href], input, select, textarea, [tabindex]")?e:e.shadowRoot?.querySelector("button, a[href], input, select, textarea, [tabindex]")??null}updated(e){e.has("open")&&(this.nestedTrigger&&this.nestedTrigger.setAttribute("aria-expanded",this.open?"true":"false"),this.open?(document.addEventListener("pointerdown",this.onDocPointer,!0),document.addEventListener("keydown",this.onDocKey),this.active=this.items.findIndex(t=>!t.separator&&!t.disabled),requestAnimationFrame(()=>{this.renderRoot.querySelectorAll(".item")[Math.max(0,this.active)]?.focus()})):(document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey),this.active=-1))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocPointer,!0),document.removeEventListener("keydown",this.onDocKey)}close(e=!1){this.open&&(this.open=!1,this.emit("d-close",{}),e&&(this.nestedTrigger??this.renderRoot.querySelector("[data-trigger]"))?.focus())}choose(e){e.separator||e.disabled||(this.emit("d-select",{id:e.id,item:e}),this.close())}move(e){const t=this.items.map((r,a)=>({item:r,index:a})).filter(({item:r})=>!r.separator&&!r.disabled);if(!t.length)return;const i=(t.findIndex(({index:r})=>r===this.active)+e+t.length)%t.length;this.active=t[i].index,this.renderRoot.querySelectorAll(".item")[this.active]?.focus()}onMenuKey(e){if(e.key==="ArrowDown")e.preventDefault(),this.move(1);else if(e.key==="ArrowUp")e.preventDefault(),this.move(-1);else if(e.key==="Home")e.preventDefault(),this.active=this.items.findIndex(t=>!t.separator&&!t.disabled),this.renderRoot.querySelectorAll(".item")[this.active]?.focus();else if(e.key==="End"){e.preventDefault();const t=this.items.map((i,r)=>({item:i,index:r})).filter(({item:i})=>!i.separator&&!i.disabled);this.active=t[t.length-1]?.index??-1,this.renderRoot.querySelectorAll(".item")[this.active]?.focus()}else e.key==="Tab"&&this.close()}render(){return l`
       <span class="trigger" data-trigger role=${this.triggerIsNested?d:"button"} tabindex=${this.triggerIsNested?d:"0"} aria-haspopup=${this.triggerIsNested?d:"menu"} aria-expanded=${this.triggerIsNested?d:this.open?"true":"false"} @click=${()=>{this.open=!this.open,this.emit("d-open-change",{open:this.open})}} @keydown=${e=>{(e.key==="ArrowDown"||!this.triggerIsNested&&(e.key==="Enter"||e.key===" "))&&(e.preventDefault(),this.open=!0)}}>
         <slot name="trigger" @slotchange=${this.onTriggerSlotChange}></slot>
       </span>
@@ -5990,7 +6048,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 ${e.shortcut?l`<kbd>${e.shortcut}</kbd>`:d}
               </button>`)}
       </div>
-    `}};je.styles=[f,v`
+    `}};Ee.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -6084,7 +6142,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         margin: 4px 6px;
         background: var(--ui-color-border-subtle);
       }
-    `];St([n({type:Boolean,reflect:!0})],je.prototype,"open",2);St([g()],je.prototype,"triggerIsNested",2);St([n({attribute:!1})],je.prototype,"items",2);St([n({reflect:!0})],je.prototype,"align",2);St([n()],je.prototype,"label",2);St([g()],je.prototype,"active",2);je=St([b("d-dropdown")],je);var js=Object.defineProperty,As=Object.getOwnPropertyDescriptor,ne=(o,e,t,i)=>{for(var r=i>1?void 0:i?As(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&js(e,t,r),r};let H=class extends m{constructor(){super(...arguments),this.items=[],this.expandedKeys=[],this.selectedKey="",this.checkable=!1,this.checkedKeys=[],this.draggable=!1,this.expanded=new Set,this.checked=new Set,this.dragId="",this.dropTarget={id:"",position:"after"}}willUpdate(e){e.has("expandedKeys")&&(this.expanded=new Set(this.expandedKeys)),e.has("checkedKeys")&&(this.checked=new Set(this.checkedKeys))}parentMap(e=this.items,t,i=new Map){return e.forEach(r=>{i.set(r.id,t),r.children?.length&&this.parentMap(r.children,r.id,i)}),i}descendantIds(e){const t=[],i=r=>r.forEach(a=>{t.push(a.id),a.children?.length&&i(a.children)});return e.children?.length&&i(e.children),t}findNode(e,t=this.items){for(const i of t){if(i.id===e)return i;const r=i.children?.length?this.findNode(e,i.children):void 0;if(r)return r}}isIndeterminate(e){return!this.checkable||!e.children?.length||this.checked.has(e.id)?!1:this.descendantIds(e).some(t=>this.checked.has(t))}check(e,t){const i=new Set(this.checked);[e.id,...this.descendantIds(e)].forEach(s=>t?i.add(s):i.delete(s));const r=this.parentMap();let a=r.get(e.id);for(;a;){const s=this.findNode(a);s?.children?.length&&s.children.every(c=>i.has(c.id))?i.add(a):a&&i.delete(a),a=r.get(a)}this.checked=i,this.checkedKeys=[...i],this.emit("d-check",{keys:this.checkedKeys,id:e.id,checked:t,node:e})}cloneTree(e){return e.map(t=>({...t,children:t.children?this.cloneTree(t.children):void 0}))}drop(e,t,i){if(!e||e===t)return;const r=this.findNode(e),a=this.findNode(t);if(!r||!a||this.descendantIds(r).includes(t))return;const s=this.cloneTree(this.items),c=h=>{const k=h.findIndex(u=>u.id===e);return k>=0?(h.splice(k,1),!0):h.some(u=>u.children?.length?c(u.children):!1)};c(s);const p=h=>{const k=h.findIndex(u=>u.id===t);return k>=0?(h.splice(i==="before"?k:k+1,0,r),!0):h.some(u=>u.children?.length?p(u.children):!1)};p(s),this.items=s,this.emit("d-drop",{dragId:e,targetId:t,position:i})}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({node:s,depth:r,parent:a}),s.children?.length&&this.expanded.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.items,0),e}toggle(e){const t=new Set(this.expanded);t.has(e)?t.delete(e):t.add(e),this.expanded=t,this.emit("d-expand",{keys:[...t]})}select(e){e.disabled||(this.selectedKey=e.id,this.emit("d-select",{id:e.id,node:e}))}focusRow(e){requestAnimationFrame(()=>{this.renderRoot.querySelector(`[data-id="${e}"]`)?.focus()})}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].node.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].node.id)):e.key==="ArrowRight"?(e.preventDefault(),r.node.children?.length&&!this.expanded.has(r.node.id)?this.toggle(r.node.id):r.node.children?.length&&this.focusRow(r.node.children[0].id)):e.key==="ArrowLeft"?(e.preventDefault(),r.node.children?.length&&this.expanded.has(r.node.id)?this.toggle(r.node.id):r.parent&&this.focusRow(r.parent)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.select(r.node))}render(){const e=this.flatten();return l`
+    `];Et([n({type:Boolean,reflect:!0})],Ee.prototype,"open",2);Et([b()],Ee.prototype,"triggerIsNested",2);Et([n({attribute:!1})],Ee.prototype,"items",2);Et([n({reflect:!0})],Ee.prototype,"align",2);Et([n()],Ee.prototype,"label",2);Et([b()],Ee.prototype,"active",2);Ee=Et([f("d-dropdown")],Ee);var Ps=Object.defineProperty,Os=Object.getOwnPropertyDescriptor,ne=(o,e,t,i)=>{for(var r=i>1?void 0:i?Os(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ps(e,t,r),r};let q=class extends x{constructor(){super(...arguments),this.items=[],this.expandedKeys=[],this.selectedKey="",this.checkable=!1,this.checkedKeys=[],this.draggable=!1,this.expanded=new Set,this.checked=new Set,this.dragId="",this.dropTarget={id:"",position:"after"}}willUpdate(e){e.has("expandedKeys")&&(this.expanded=new Set(this.expandedKeys)),e.has("checkedKeys")&&(this.checked=new Set(this.checkedKeys))}parentMap(e=this.items,t,i=new Map){return e.forEach(r=>{i.set(r.id,t),r.children?.length&&this.parentMap(r.children,r.id,i)}),i}descendantIds(e){const t=[],i=r=>r.forEach(a=>{t.push(a.id),a.children?.length&&i(a.children)});return e.children?.length&&i(e.children),t}findNode(e,t=this.items){for(const i of t){if(i.id===e)return i;const r=i.children?.length?this.findNode(e,i.children):void 0;if(r)return r}}isIndeterminate(e){return!this.checkable||!e.children?.length||this.checked.has(e.id)?!1:this.descendantIds(e).some(t=>this.checked.has(t))}check(e,t){const i=new Set(this.checked);[e.id,...this.descendantIds(e)].forEach(s=>t?i.add(s):i.delete(s));const r=this.parentMap();let a=r.get(e.id);for(;a;){const s=this.findNode(a);s?.children?.length&&s.children.every(c=>i.has(c.id))?i.add(a):a&&i.delete(a),a=r.get(a)}this.checked=i,this.checkedKeys=[...i],this.emit("d-check",{keys:this.checkedKeys,id:e.id,checked:t,node:e})}cloneTree(e){return e.map(t=>({...t,children:t.children?this.cloneTree(t.children):void 0}))}drop(e,t,i){if(!e||e===t)return;const r=this.findNode(e),a=this.findNode(t);if(!r||!a||this.descendantIds(r).includes(t))return;const s=this.cloneTree(this.items),c=h=>{const $=h.findIndex(u=>u.id===e);return $>=0?(h.splice($,1),!0):h.some(u=>u.children?.length?c(u.children):!1)};c(s);const p=h=>{const $=h.findIndex(u=>u.id===t);return $>=0?(h.splice(i==="before"?$:$+1,0,r),!0):h.some(u=>u.children?.length?p(u.children):!1)};p(s),this.items=s,this.emit("d-drop",{dragId:e,targetId:t,position:i})}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({node:s,depth:r,parent:a}),s.children?.length&&this.expanded.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.items,0),e}toggle(e){const t=new Set(this.expanded);t.has(e)?t.delete(e):t.add(e),this.expanded=t,this.emit("d-expand",{keys:[...t]})}select(e){e.disabled||(this.selectedKey=e.id,this.emit("d-select",{id:e.id,node:e}))}focusRow(e){requestAnimationFrame(()=>{this.renderRoot.querySelector(`[data-id="${e}"]`)?.focus()})}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].node.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].node.id)):e.key==="ArrowRight"?(e.preventDefault(),r.node.children?.length&&!this.expanded.has(r.node.id)?this.toggle(r.node.id):r.node.children?.length&&this.focusRow(r.node.children[0].id)):e.key==="ArrowLeft"?(e.preventDefault(),r.node.children?.length&&this.expanded.has(r.node.id)?this.toggle(r.node.id):r.parent&&this.focusRow(r.parent)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.select(r.node))}render(){const e=this.flatten();return l`
       <div class="tree" role="tree" aria-label="Tree" part="tree">
         ${e.map(({node:t,depth:i},r)=>{const a=!!t.children?.length,s=this.expanded.has(t.id);return l`<div
             class="row"
@@ -6134,7 +6192,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             ${t.badge?l`<span class="badge">${t.badge}</span>`:d}
           </div>`})}
       </div>
-    `}};H.styles=[f,v`
+    `}};q.styles=[m,v`
       :host {
         display: block;
       }
@@ -6233,7 +6291,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .row[data-drop='after'] {
         box-shadow: inset 0 -2px 0 var(--ui-color-primary);
       }
-    `];ne([n({attribute:!1})],H.prototype,"items",2);ne([n({attribute:!1})],H.prototype,"expandedKeys",2);ne([n({attribute:"selected-key"})],H.prototype,"selectedKey",2);ne([n({type:Boolean,reflect:!0})],H.prototype,"checkable",2);ne([n({attribute:!1})],H.prototype,"checkedKeys",2);ne([n({type:Boolean,reflect:!0})],H.prototype,"draggable",2);ne([g()],H.prototype,"expanded",2);ne([g()],H.prototype,"checked",2);ne([g()],H.prototype,"dragId",2);ne([g()],H.prototype,"dropTarget",2);H=ne([b("d-tree")],H);var Ps=Object.defineProperty,Es=Object.getOwnPropertyDescriptor,at=(o,e,t,i)=>{for(var r=i>1?void 0:i?Es(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ps(e,t,r),r};const ze=640,Ce=260,S={top:16,right:16,bottom:28,left:42},Os=(o,e,t,i,r)=>{const a=u=>[o+t*Math.cos(u),e+t*Math.sin(u)],[s,c]=a(i),[p,h]=a(r),k=r-i>Math.PI?1:0;return`M ${s} ${c} A ${t} ${t} 0 ${k} 1 ${p} ${h}`};let ve=class extends m{constructor(){super(...arguments),this.type="line",this.series=[],this.categories=[],this.title="",this.subtitle="",this.showLegend=!0,this.showGrid=!0}niceMax(e){const t=Math.max(1,...e),i=Math.pow(10,Math.floor(Math.log10(t)));return Math.ceil(t/i)*i}esc(e){const t={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};return String(e).replace(/[&<>"']/g,i=>t[i])}linePath(e,t){const i=ze-S.left-S.right,r=Ce-S.top-S.bottom;return e.map((a,s)=>{const c=S.left+(e.length===1?i/2:s/(e.length-1)*i),p=S.top+r-a/t*r;return`${s===0?"M":"L"} ${c.toFixed(2)} ${p.toFixed(2)}`}).join(" ")}areaPath(e,t){const i=ze-S.left-S.right,r=Ce-S.top-S.bottom,a=S.top+r,s=e.map((c,p)=>{const h=S.left+(e.length===1?i/2:p/(e.length-1)*i),k=S.top+r-c/t*r;return`${h.toFixed(2)} ${k.toFixed(2)}`});return`M ${S.left} ${a} L ${s.join(" L ")} L ${S.left+i} ${a} Z`}pie(){const e=this.series[0]?.values??[],t=e.reduce((p,h)=>p+h,0);if(!t)return{slices:[],total:0};const i=ze/2,r=Ce/2,a=92,s=58;let c=-Math.PI/2;return{slices:e.map((p,h)=>{const k=p/t*Math.PI*2,u=c,z=c+k;return c=z,{d:[Os(i,r,a,u,z),`L ${i+s*Math.cos(z)} ${r+s*Math.sin(z)}`,`A ${s} ${s} 0 ${k>Math.PI?1:0} 0 ${i+s*Math.cos(u)} ${r+s*Math.sin(u)}`,"Z"].join(" "),index:h}}),total:t}}render(){const e=this.series.flatMap(u=>u.values),t=this.niceMax(e),i=ze-S.left-S.right,r=Ce-S.top-S.bottom,a=[0,.25,.5,.75,1],s=this.showGrid?a.map(u=>{const z=S.top+r-u*r;return`<g><line class="grid-line" x1="${S.left}" y1="${z}" x2="${ze-S.right}" y2="${z}"></line><text class="axis-label" x="${S.left-8}" y="${z+3}" text-anchor="end">${Math.round(t*u)}</text></g>`}).join(""):"",c=this.categories.map((u,z)=>`<text class="axis-label" x="${S.left+(this.categories.length===1?i/2:z/(this.categories.length-1)*i)}" y="${Ce-6}" text-anchor="middle">${this.esc(u)}</text>`).join("");let p=d,h="",k=`${this.title||"Chart"} ${this.type} chart`;if(!this.series.length||!e.length)p=l`<div class="empty">No data for this period</div>`;else if(this.type==="pie"){const{slices:u,total:z}=this.pie();k=`${this.title||"Chart"} donut chart`,h=`${u.map(({d:j,index:C})=>`<path class="slice s${C%6}" d="${j}"></path>`).join("")}<circle class="donut-hole" cx="${ze/2}" cy="${Ce/2}" r="58"></circle><text class="donut-label" x="${ze/2}" y="${Ce/2+2}">${z.toLocaleString("en-US")}</text><text class="donut-sub" x="${ze/2}" y="${Ce/2+18}">${this.esc(this.subtitle||"total")}</text>`}else if(this.type==="bar"){const u=i/Math.max(1,this.categories.length),z=Math.max(4,Math.min(26,(u-8)/Math.max(1,this.series.length))),j=this.series.map((C,L)=>C.values.map(($,P)=>{const O=S.left+P*u+(u-z*this.series.length)/2+L*z,E=$/t*r;return`<rect class="bar s${L%6}" x="${O}" y="${S.top+r-E}" width="${Math.max(2,z-2)}" height="${E}" rx="2"></rect>`}).join("")).join("");k=`${this.title||"Chart"} bar chart`,h=`${s}${j}${c}`}else{const u=this.type==="area"?this.series.map((C,L)=>`<path class="area s${L%6}" d="${this.areaPath(C.values,t)}"></path>`).join(""):"",z=this.series.map((C,L)=>`<path class="line s${L%6}" d="${this.linePath(C.values,t)}"></path>`).join(""),j=this.series.map((C,L)=>C.values.map(($,P)=>{const O=S.left+(C.values.length===1?i/2:P/(C.values.length-1)*i),E=S.top+r-$/t*r;return`<circle class="dot s${L%6}" cx="${O}" cy="${E}" r="2.6"></circle>`}).join("")).join("");h=`${s}${u}${z}${j}${c}`}return h&&(p=l`<svg viewBox=${`0 0 ${ze} ${Ce}`} role="img" aria-label=${k}>${pe(h)}</svg>`),l`
+    `];ne([n({attribute:!1})],q.prototype,"items",2);ne([n({attribute:!1})],q.prototype,"expandedKeys",2);ne([n({attribute:"selected-key"})],q.prototype,"selectedKey",2);ne([n({type:Boolean,reflect:!0})],q.prototype,"checkable",2);ne([n({attribute:!1})],q.prototype,"checkedKeys",2);ne([n({type:Boolean,reflect:!0})],q.prototype,"draggable",2);ne([b()],q.prototype,"expanded",2);ne([b()],q.prototype,"checked",2);ne([b()],q.prototype,"dragId",2);ne([b()],q.prototype,"dropTarget",2);q=ne([f("d-tree")],q);var Ls=Object.defineProperty,Bs=Object.getOwnPropertyDescriptor,st=(o,e,t,i)=>{for(var r=i>1?void 0:i?Bs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ls(e,t,r),r};const ze=640,Ce=260,S={top:16,right:16,bottom:28,left:42},Rs=(o,e,t,i,r)=>{const a=u=>[o+t*Math.cos(u),e+t*Math.sin(u)],[s,c]=a(i),[p,h]=a(r),$=r-i>Math.PI?1:0;return`M ${s} ${c} A ${t} ${t} 0 ${$} 1 ${p} ${h}`};let ge=class extends x{constructor(){super(...arguments),this.type="line",this.series=[],this.categories=[],this.title="",this.subtitle="",this.showLegend=!0,this.showGrid=!0}niceMax(e){const t=Math.max(1,...e),i=Math.pow(10,Math.floor(Math.log10(t)));return Math.ceil(t/i)*i}esc(e){const t={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};return String(e).replace(/[&<>"']/g,i=>t[i])}linePath(e,t){const i=ze-S.left-S.right,r=Ce-S.top-S.bottom;return e.map((a,s)=>{const c=S.left+(e.length===1?i/2:s/(e.length-1)*i),p=S.top+r-a/t*r;return`${s===0?"M":"L"} ${c.toFixed(2)} ${p.toFixed(2)}`}).join(" ")}areaPath(e,t){const i=ze-S.left-S.right,r=Ce-S.top-S.bottom,a=S.top+r,s=e.map((c,p)=>{const h=S.left+(e.length===1?i/2:p/(e.length-1)*i),$=S.top+r-c/t*r;return`${h.toFixed(2)} ${$.toFixed(2)}`});return`M ${S.left} ${a} L ${s.join(" L ")} L ${S.left+i} ${a} Z`}pie(){const e=this.series[0]?.values??[],t=e.reduce((p,h)=>p+h,0);if(!t)return{slices:[],total:0};const i=ze/2,r=Ce/2,a=92,s=58;let c=-Math.PI/2;return{slices:e.map((p,h)=>{const $=p/t*Math.PI*2,u=c,C=c+$;return c=C,{d:[Rs(i,r,a,u,C),`L ${i+s*Math.cos(C)} ${r+s*Math.sin(C)}`,`A ${s} ${s} 0 ${$>Math.PI?1:0} 0 ${i+s*Math.cos(u)} ${r+s*Math.sin(u)}`,"Z"].join(" "),index:h}}),total:t}}render(){const e=this.series.flatMap(u=>u.values),t=this.niceMax(e),i=ze-S.left-S.right,r=Ce-S.top-S.bottom,a=[0,.25,.5,.75,1],s=this.showGrid?a.map(u=>{const C=S.top+r-u*r;return`<g><line class="grid-line" x1="${S.left}" y1="${C}" x2="${ze-S.right}" y2="${C}"></line><text class="axis-label" x="${S.left-8}" y="${C+3}" text-anchor="end">${Math.round(t*u)}</text></g>`}).join(""):"",c=this.categories.map((u,C)=>`<text class="axis-label" x="${S.left+(this.categories.length===1?i/2:C/(this.categories.length-1)*i)}" y="${Ce-6}" text-anchor="middle">${this.esc(u)}</text>`).join("");let p=d,h="",$=`${this.title||"Chart"} ${this.type} chart`;if(!this.series.length||!e.length)p=l`<div class="empty">No data for this period</div>`;else if(this.type==="pie"){const{slices:u,total:C}=this.pie();$=`${this.title||"Chart"} donut chart`,h=`${u.map(({d:E,index:z})=>`<path class="slice s${z%6}" d="${E}"></path>`).join("")}<circle class="donut-hole" cx="${ze/2}" cy="${Ce/2}" r="58"></circle><text class="donut-label" x="${ze/2}" y="${Ce/2+2}">${C.toLocaleString("en-US")}</text><text class="donut-sub" x="${ze/2}" y="${Ce/2+18}">${this.esc(this.subtitle||"total")}</text>`}else if(this.type==="bar"){const u=i/Math.max(1,this.categories.length),C=Math.max(4,Math.min(26,(u-8)/Math.max(1,this.series.length))),E=this.series.map((z,j)=>z.values.map((N,Ke)=>{const ke=S.left+Ke*u+(u-C*this.series.length)/2+j*C,k=N/t*r;return`<rect class="bar s${j%6}" x="${ke}" y="${S.top+r-k}" width="${Math.max(2,C-2)}" height="${k}" rx="2"></rect>`}).join("")).join("");$=`${this.title||"Chart"} bar chart`,h=`${s}${E}${c}`}else{const u=this.type==="area"?this.series.map((z,j)=>`<path class="area s${j%6}" d="${this.areaPath(z.values,t)}"></path>`).join(""):"",C=this.series.map((z,j)=>`<path class="line s${j%6}" d="${this.linePath(z.values,t)}"></path>`).join(""),E=this.series.map((z,j)=>z.values.map((N,Ke)=>{const ke=S.left+(z.values.length===1?i/2:Ke/(z.values.length-1)*i),k=S.top+r-N/t*r;return`<circle class="dot s${j%6}" cx="${ke}" cy="${k}" r="2.6"></circle>`}).join("")).join("");h=`${s}${u}${C}${E}${c}`}return h&&(p=l`<svg viewBox=${`0 0 ${ze} ${Ce}`} role="img" aria-label=${$}>${pe(h)}</svg>`),l`
       <div class="card" part="chart">
         ${this.title||this.subtitle?l`<div class="head">
               <span class="title">${this.title}</span>
@@ -6241,9 +6299,9 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </div>`:d}
         <div class="plot">${p}</div>
         ${this.showLegend&&this.series.length?l`<div class="legend">
-              ${this.type==="pie"?this.categories.map((u,z)=>l`<span class=${`legend-item s${z%6}`}>
+              ${this.type==="pie"?this.categories.map((u,C)=>l`<span class=${`legend-item s${C%6}`}>
                       <span class="swatch"></span>${u}
-                    </span>`):this.series.map((u,z)=>l`<span class=${`legend-item s${z%6}`}>
+                    </span>`):this.series.map((u,C)=>l`<span class=${`legend-item s${C%6}`}>
                       <span class="swatch"></span>${u.label}
                     </span>`)}
             </div>`:d}
@@ -6253,14 +6311,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             <tr><th>Category</th>${this.series.map(u=>l`<th>${u.label}</th>`)}</tr>
           </thead>
           <tbody>
-            ${this.categories.map((u,z)=>l`<tr>
+            ${this.categories.map((u,C)=>l`<tr>
                 <td>${u}</td>
-                ${this.series.map(j=>l`<td>${j.values[z]??0}</td>`)}
+                ${this.series.map(E=>l`<td>${E.values[C]??0}</td>`)}
               </tr>`)}
           </tbody>
         </table>
       </div>
-    `}};ve.styles=[f,v`
+    `}};ge.styles=[m,v`
       :host {
         display: block;
       }
@@ -6487,7 +6545,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];at([n({reflect:!0})],ve.prototype,"type",2);at([n({attribute:!1})],ve.prototype,"series",2);at([n({attribute:!1})],ve.prototype,"categories",2);at([n()],ve.prototype,"title",2);at([n()],ve.prototype,"subtitle",2);at([n({type:Boolean,reflect:!0,attribute:"show-legend"})],ve.prototype,"showLegend",2);at([n({type:Boolean,reflect:!0,attribute:"show-grid"})],ve.prototype,"showGrid",2);ve=at([b("d-chart")],ve);var Ls=Object.defineProperty,Bs=Object.getOwnPropertyDescriptor,le=(o,e,t,i)=>{for(var r=i>1?void 0:i?Bs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ls(e,t,r),r};let U=class extends m{constructor(){super(...arguments),this.label="",this.placeholder="Type to search…",this.value="",this.options=[],this.disabled=!1,this.hint="",this.allowFree=!0,this.open=!1,this.activeIndex=0,this.query="",this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onInput=e=>{const t=e.target;this.query=t.value,this.value=t.value,this.activeIndex=0,this.openPanel(),this.emit("d-input",{value:this.value})},this.onKey=e=>{e.key==="ArrowDown"?(e.preventDefault(),this.open?this.move(1):this.openPanel()):e.key==="ArrowUp"?(e.preventDefault(),this.move(-1)):e.key==="Enter"?this.open&&this.filtered[this.activeIndex]?(e.preventDefault(),this.pick(this.filtered[this.activeIndex])):this.allowFree&&this.value&&(this.emit("d-change",{value:this.value}),this.close()):e.key==="Escape"&&this.close()}}get normalized(){return this.options.map(e=>typeof e=="string"?{value:e,label:e}:{value:e.value,label:e.label??e.value})}get filtered(){const e=this.query.trim().toLowerCase();return e?this.normalized.filter(t=>t.label.toLowerCase().includes(e)||t.value.toLowerCase().includes(e)):this.normalized}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,document.addEventListener("pointerdown",this.onDocumentPointer))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer))}pick(e){this.value=e.value,this.query="",this.open=!1,this.emit("d-input",{value:this.value}),this.emit("d-change",{value:this.value}),this.renderRoot.querySelector("input")?.focus()}move(e){const t=this.filtered.length;t&&(this.activeIndex=(this.activeIndex+e+t)%t)}highlight(e){const t=this.query.trim();if(!t)return e;const i=e.toLowerCase().indexOf(t.toLowerCase());return i<0?e:l`${e.slice(0,i)}<mark>${e.slice(i,i+t.length)}</mark>${e.slice(i+t.length)}`}render(){const e=this.filtered;return l`
+    `];st([n({reflect:!0})],ge.prototype,"type",2);st([n({attribute:!1})],ge.prototype,"series",2);st([n({attribute:!1})],ge.prototype,"categories",2);st([n()],ge.prototype,"title",2);st([n()],ge.prototype,"subtitle",2);st([n({type:Boolean,reflect:!0,attribute:"show-legend"})],ge.prototype,"showLegend",2);st([n({type:Boolean,reflect:!0,attribute:"show-grid"})],ge.prototype,"showGrid",2);ge=st([f("d-chart")],ge);var _s=Object.defineProperty,Ts=Object.getOwnPropertyDescriptor,le=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ts(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&_s(e,t,r),r};let H=class extends x{constructor(){super(...arguments),this.label="",this.placeholder="Type to search…",this.value="",this.options=[],this.disabled=!1,this.hint="",this.allowFree=!0,this.open=!1,this.activeIndex=0,this.query="",this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onInput=e=>{const t=e.target;this.query=t.value,this.value=t.value,this.activeIndex=0,this.openPanel(),this.emit("d-input",{value:this.value})},this.onKey=e=>{e.key==="ArrowDown"?(e.preventDefault(),this.open?this.move(1):this.openPanel()):e.key==="ArrowUp"?(e.preventDefault(),this.move(-1)):e.key==="Enter"?this.open&&this.filtered[this.activeIndex]?(e.preventDefault(),this.pick(this.filtered[this.activeIndex])):this.allowFree&&this.value&&(this.emit("d-change",{value:this.value}),this.close()):e.key==="Escape"&&this.close()}}get normalized(){return this.options.map(e=>typeof e=="string"?{value:e,label:e}:{value:e.value,label:e.label??e.value})}get filtered(){const e=this.query.trim().toLowerCase();return e?this.normalized.filter(t=>t.label.toLowerCase().includes(e)||t.value.toLowerCase().includes(e)):this.normalized}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,document.addEventListener("pointerdown",this.onDocumentPointer))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer))}pick(e){this.value=e.value,this.query="",this.open=!1,this.emit("d-input",{value:this.value}),this.emit("d-change",{value:this.value}),this.renderRoot.querySelector("input")?.focus()}move(e){const t=this.filtered.length;t&&(this.activeIndex=(this.activeIndex+e+t)%t)}highlight(e){const t=this.query.trim();if(!t)return e;const i=e.toLowerCase().indexOf(t.toLowerCase());return i<0?e:l`${e.slice(0,i)}<mark>${e.slice(i,i+t.length)}</mark>${e.slice(i+t.length)}`}render(){const e=this.filtered;return l`
       ${this.label?l`<span class="label">${this.label}</span>`:d}
       <div class="field" part="field">
         <span class="icon">
@@ -6524,7 +6582,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                   >${this.highlight(t.label)}</button>`):l`<div class="empty">No matches</div>`}
           </div>`:d}
       ${this.hint?l`<div class="hint">${this.hint}</div>`:d}
-    `}};U.styles=[f,v`
+    `}};H.styles=[m,v`
       :host {
         position: relative;
         display: block;
@@ -6645,7 +6703,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];le([n()],U.prototype,"label",2);le([n()],U.prototype,"placeholder",2);le([n()],U.prototype,"value",2);le([n({attribute:!1})],U.prototype,"options",2);le([n({type:Boolean,reflect:!0})],U.prototype,"disabled",2);le([n()],U.prototype,"hint",2);le([n({type:Boolean,attribute:"allow-free"})],U.prototype,"allowFree",2);le([g()],U.prototype,"open",2);le([g()],U.prototype,"activeIndex",2);le([g()],U.prototype,"query",2);U=le([b("d-autocomplete")],U);var _s=Object.defineProperty,Rs=Object.getOwnPropertyDescriptor,Q=(o,e,t,i)=>{for(var r=i>1?void 0:i?Rs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&_s(e,t,r),r};let F=class extends m{constructor(){super(...arguments),this.label="",this.value=0,this.min=-1/0,this.max=1/0,this.step=1,this.precision=0,this.unit="",this.hint="",this.disabled=!1,this.invalid=!1,this.draft="",this.onInput=e=>{this.draft=e.target.value,this.emit("d-input",{value:Number(this.draft)})},this.onBlur=()=>{if(this.draft.trim()===""){this.commit(0);return}const e=Number(this.draft);this.commit(Number.isFinite(e)?e:this.value)},this.onKey=e=>{e.key==="ArrowUp"?(e.preventDefault(),this.stepBy(1)):e.key==="ArrowDown"?(e.preventDefault(),this.stepBy(-1)):e.key==="PageUp"?(e.preventDefault(),this.stepBy(10)):e.key==="PageDown"?(e.preventDefault(),this.stepBy(-10)):e.key==="Home"?(e.preventDefault(),this.commit(this.min===-1/0?0:this.min)):e.key==="End"?(e.preventDefault(),this.commit(this.max===1/0?0:this.max)):e.key==="Enter"&&this.onBlur()}}willUpdate(e){e.has("value")&&(this.draft=this.format(this.value))}format(e){return Number.isFinite(e)?e.toFixed(Math.max(0,this.precision)):""}clamp(e){const t=Math.min(this.max,Math.max(this.min,e)),i=10**Math.max(0,this.precision);return Math.round(t*i)/i}commit(e,t=!1){const i=this.clamp(e);this.value=i,this.draft=this.format(i),t||this.emit("d-change",{value:i})}stepBy(e){this.disabled||this.commit((Number(this.draft)||0)+e*this.step)}render(){const e=this.value<=this.min,t=this.value>=this.max;return l`
+    `];le([n()],H.prototype,"label",2);le([n()],H.prototype,"placeholder",2);le([n()],H.prototype,"value",2);le([n({attribute:!1})],H.prototype,"options",2);le([n({type:Boolean,reflect:!0})],H.prototype,"disabled",2);le([n()],H.prototype,"hint",2);le([n({type:Boolean,attribute:"allow-free"})],H.prototype,"allowFree",2);le([b()],H.prototype,"open",2);le([b()],H.prototype,"activeIndex",2);le([b()],H.prototype,"query",2);H=le([f("d-autocomplete")],H);var Fs=Object.defineProperty,Ks=Object.getOwnPropertyDescriptor,G=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ks(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Fs(e,t,r),r};let R=class extends x{constructor(){super(...arguments),this.label="",this.value=0,this.min=-1/0,this.max=1/0,this.step=1,this.precision=0,this.unit="",this.hint="",this.disabled=!1,this.invalid=!1,this.draft="",this.onInput=e=>{this.draft=e.target.value,this.emit("d-input",{value:Number(this.draft)})},this.onBlur=()=>{if(this.draft.trim()===""){this.commit(0);return}const e=Number(this.draft);this.commit(Number.isFinite(e)?e:this.value)},this.onKey=e=>{e.key==="ArrowUp"?(e.preventDefault(),this.stepBy(1)):e.key==="ArrowDown"?(e.preventDefault(),this.stepBy(-1)):e.key==="PageUp"?(e.preventDefault(),this.stepBy(10)):e.key==="PageDown"?(e.preventDefault(),this.stepBy(-10)):e.key==="Home"?(e.preventDefault(),this.commit(this.min===-1/0?0:this.min)):e.key==="End"?(e.preventDefault(),this.commit(this.max===1/0?0:this.max)):e.key==="Enter"&&this.onBlur()}}willUpdate(e){e.has("value")&&(this.draft=this.format(this.value))}format(e){return Number.isFinite(e)?e.toFixed(Math.max(0,this.precision)):""}clamp(e){const t=Math.min(this.max,Math.max(this.min,e)),i=10**Math.max(0,this.precision);return Math.round(t*i)/i}commit(e,t=!1){const i=this.clamp(e);this.value=i,this.draft=this.format(i),t||this.emit("d-change",{value:i})}stepBy(e){this.disabled||this.commit((Number(this.draft)||0)+e*this.step)}render(){const e=this.value<=this.min,t=this.value>=this.max;return l`
       ${this.label?l`<span class="label">${this.label}</span>`:d}
       <div class="field" part="field">
         <button type="button" aria-label="Decrease" ?disabled=${this.disabled||e} @click=${()=>this.stepBy(-1)}>
@@ -6673,7 +6731,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         ${this.unit?l`<span class="unit">${this.unit}</span>`:d}
       </div>
       ${this.hint?l`<div class="hint">${this.hint}</div>`:d}
-    `}};F.styles=[f,v`
+    `}};R.styles=[m,v`
       :host {
         display: inline-block;
         min-width: 0;
@@ -6773,7 +6831,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([invalid]) .hint {
         color: var(--ui-color-danger);
       }
-    `];Q([n()],F.prototype,"label",2);Q([n({type:Number})],F.prototype,"value",2);Q([n({type:Number})],F.prototype,"min",2);Q([n({type:Number})],F.prototype,"max",2);Q([n({type:Number})],F.prototype,"step",2);Q([n({type:Number})],F.prototype,"precision",2);Q([n()],F.prototype,"unit",2);Q([n()],F.prototype,"hint",2);Q([n({type:Boolean,reflect:!0})],F.prototype,"disabled",2);Q([n({type:Boolean,reflect:!0})],F.prototype,"invalid",2);Q([g()],F.prototype,"draft",2);F=Q([b("d-input-number")],F);var Ts=Object.defineProperty,Fs=Object.getOwnPropertyDescriptor,Te=(o,e,t,i)=>{for(var r=i>1?void 0:i?Fs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ts(e,t,r),r};let ie=class extends m{constructor(){super(...arguments),this.label="",this.placeholder="Select a path…",this.options=[],this.value=[],this.separator=" / ",this.disabled=!1,this.open=!1,this.active=[],this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,this.active=[...this.value],document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{const e=this.active.length?this.active.length-1:0;this.renderRoot.querySelector(`.column[data-col="${e}"] .option[aria-selected="true"], .column[data-col="${e}"] .option`)?.focus()}))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}choose(e,t){if(!e.disabled){if(this.active=[...this.active.slice(0,t),e.value],e.children?.length){requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t+1}"] .option`)?.focus()});return}this.value=[...this.active],this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.emit("d-change",{value:this.value,options:this.resolve(this.value)}),this.renderRoot.querySelector(".trigger")?.focus()}}resolve(e){const t=[];let i=this.options;return e.forEach(r=>{const a=i.find(s=>s.value===r);a&&(t.push(a),i=a.children??[])}),t}onColumnKey(e,t,i){const r=Array.from(this.renderRoot.querySelectorAll(`.column[data-col="${t}"] .option`)),a=r.indexOf(e.target);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const s=Math.max(0,Math.min(r.length-1,a+(e.key==="ArrowDown"?1:-1)));r[s]?.focus()}else if(e.key==="ArrowRight"){const s=i[a];s?.children?.length&&(e.preventDefault(),this.active=[...this.active.slice(0,t),s.value],requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t+1}"] .option`)?.focus()}))}else if(e.key==="ArrowLeft"&&t>0)e.preventDefault(),requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t-1}"] .option[aria-selected="true"]`)?.focus()});else if(e.key==="Enter"||e.key===" "){e.preventDefault();const s=i[a];s&&this.choose(s,t)}else e.key==="Escape"&&this.close()}render(){const e=this.resolve(this.value),t=[this.options];return this.active.forEach((i,r)=>{const a=t[r]?.find(s=>s.value===i);a?.children?.length&&t.push(a.children)}),l`
+    `];G([n()],R.prototype,"label",2);G([n({type:Number})],R.prototype,"value",2);G([n({type:Number})],R.prototype,"min",2);G([n({type:Number})],R.prototype,"max",2);G([n({type:Number})],R.prototype,"step",2);G([n({type:Number})],R.prototype,"precision",2);G([n()],R.prototype,"unit",2);G([n()],R.prototype,"hint",2);G([n({type:Boolean,reflect:!0})],R.prototype,"disabled",2);G([n({type:Boolean,reflect:!0})],R.prototype,"invalid",2);G([b()],R.prototype,"draft",2);R=G([f("d-input-number")],R);var Ns=Object.defineProperty,Is=Object.getOwnPropertyDescriptor,_e=(o,e,t,i)=>{for(var r=i>1?void 0:i?Is(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ns(e,t,r),r};let ie=class extends x{constructor(){super(...arguments),this.label="",this.placeholder="Select a path…",this.options=[],this.value=[],this.separator=" / ",this.disabled=!1,this.open=!1,this.active=[],this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,this.active=[...this.value],document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{const e=this.active.length?this.active.length-1:0;this.renderRoot.querySelector(`.column[data-col="${e}"] .option[aria-selected="true"], .column[data-col="${e}"] .option`)?.focus()}))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}choose(e,t){if(!e.disabled){if(this.active=[...this.active.slice(0,t),e.value],e.children?.length){requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t+1}"] .option`)?.focus()});return}this.value=[...this.active],this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.emit("d-change",{value:this.value,options:this.resolve(this.value)}),this.renderRoot.querySelector(".trigger")?.focus()}}resolve(e){const t=[];let i=this.options;return e.forEach(r=>{const a=i.find(s=>s.value===r);a&&(t.push(a),i=a.children??[])}),t}onColumnKey(e,t,i){const r=Array.from(this.renderRoot.querySelectorAll(`.column[data-col="${t}"] .option`)),a=r.indexOf(e.target);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const s=Math.max(0,Math.min(r.length-1,a+(e.key==="ArrowDown"?1:-1)));r[s]?.focus()}else if(e.key==="ArrowRight"){const s=i[a];s?.children?.length&&(e.preventDefault(),this.active=[...this.active.slice(0,t),s.value],requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t+1}"] .option`)?.focus()}))}else if(e.key==="ArrowLeft"&&t>0)e.preventDefault(),requestAnimationFrame(()=>{this.renderRoot.querySelector(`.column[data-col="${t-1}"] .option[aria-selected="true"]`)?.focus()});else if(e.key==="Enter"||e.key===" "){e.preventDefault();const s=i[a];s&&this.choose(s,t)}else e.key==="Escape"&&this.close()}render(){const e=this.resolve(this.value),t=[this.options];return this.active.forEach((i,r)=>{const a=t[r]?.find(s=>s.value===i);a?.children?.length&&t.push(a.children)}),l`
       ${this.label?l`<span class="label">${this.label}</span>`:d}
       <button
         class="trigger"
@@ -6787,7 +6845,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <span class="value ${e.length?"":"placeholder"}">
           ${e.length?e.map(i=>i.label).join(this.separator):this.placeholder}
         </span>
-        <span class="chevron">${pe(fi(12))}</span>
+        <span class="chevron">${pe(yi(12))}</span>
       </button>
       ${this.open?l`<div class="panel" role="tree" part="panel">
             ${t.map((i,r)=>l`<div class="column" data-col=${r} role="group">
@@ -6806,7 +6864,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                   </button>`)}
               </div>`)}
           </div>`:d}
-    `}};ie.styles=[f,v`
+    `}};ie.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -6939,7 +6997,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];Te([n()],ie.prototype,"label",2);Te([n()],ie.prototype,"placeholder",2);Te([n({attribute:!1})],ie.prototype,"options",2);Te([n({attribute:!1})],ie.prototype,"value",2);Te([n()],ie.prototype,"separator",2);Te([n({type:Boolean,reflect:!0})],ie.prototype,"disabled",2);Te([g()],ie.prototype,"open",2);Te([g()],ie.prototype,"active",2);ie=Te([b("d-cascader")],ie);var Ks=Object.defineProperty,Ns=Object.getOwnPropertyDescriptor,st=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ns(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ks(e,t,r),r};let ge=class extends m{constructor(){super(...arguments),this.label="",this.placeholder="Select a node…",this.options=[],this.value="",this.disabled=!1,this.open=!1,this.expanded=new Set,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({node:s,depth:r,parent:a}),s.children?.length&&this.expanded.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.options,0),e}findLabel(e,t){for(const i of e){if(i.id===t)return i;if(i.children){const r=this.findLabel(i.children,t);if(r)return r}}}expandAncestors(e){const t=[],i=(r,a)=>{for(const s of r){if(s.id===e)return t.push(...a),!0;if(s.children?.length&&i(s.children,[...a,s.id]))return!0}return!1};i(this.options,[]),this.expanded=new Set([...this.expanded,...t])}openPanel(){this.disabled||(this.open=!0,this.expandAncestors(this.value),document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{this.renderRoot.querySelector(`.row[data-id="${this.value}"]`)?.focus()}))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}toggle(e){const t=new Set(this.expanded);t.has(e)?t.delete(e):t.add(e),this.expanded=t}select(e){e.disabled||(this.value=e.id,this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.emit("d-change",{value:e.id,node:e}),this.renderRoot.querySelector(".trigger")?.focus())}focusRow(e){requestAnimationFrame(()=>{this.renderRoot.querySelector(`.row[data-id="${e}"]`)?.focus()})}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].node.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].node.id)):e.key==="ArrowRight"?(e.preventDefault(),r.node.children?.length&&!this.expanded.has(r.node.id)?this.toggle(r.node.id):r.node.children?.length&&this.focusRow(r.node.children[0].id)):e.key==="ArrowLeft"?(e.preventDefault(),r.node.children?.length&&this.expanded.has(r.node.id)?this.toggle(r.node.id):r.parent&&this.focusRow(r.parent)):e.key==="Enter"||e.key===" "?(e.preventDefault(),this.select(r.node)):e.key==="Escape"&&this.close()}render(){const e=this.flatten(),t=this.findLabel(this.options,this.value);return l`
+    `];_e([n()],ie.prototype,"label",2);_e([n()],ie.prototype,"placeholder",2);_e([n({attribute:!1})],ie.prototype,"options",2);_e([n({attribute:!1})],ie.prototype,"value",2);_e([n()],ie.prototype,"separator",2);_e([n({type:Boolean,reflect:!0})],ie.prototype,"disabled",2);_e([b()],ie.prototype,"open",2);_e([b()],ie.prototype,"active",2);ie=_e([f("d-cascader")],ie);var qs=Object.defineProperty,Hs=Object.getOwnPropertyDescriptor,nt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Hs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&qs(e,t,r),r};let ve=class extends x{constructor(){super(...arguments),this.label="",this.placeholder="Select a node…",this.options=[],this.value="",this.disabled=!1,this.open=!1,this.expanded=new Set,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({node:s,depth:r,parent:a}),s.children?.length&&this.expanded.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.options,0),e}findLabel(e,t){for(const i of e){if(i.id===t)return i;if(i.children){const r=this.findLabel(i.children,t);if(r)return r}}}expandAncestors(e){const t=[],i=(r,a)=>{for(const s of r){if(s.id===e)return t.push(...a),!0;if(s.children?.length&&i(s.children,[...a,s.id]))return!0}return!1};i(this.options,[]),this.expanded=new Set([...this.expanded,...t])}openPanel(){this.disabled||(this.open=!0,this.expandAncestors(this.value),document.addEventListener("pointerdown",this.onDocumentPointer),requestAnimationFrame(()=>{this.renderRoot.querySelector(`.row[data-id="${this.value}"]`)?.focus()}))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}toggle(e){const t=new Set(this.expanded);t.has(e)?t.delete(e):t.add(e),this.expanded=t}select(e){e.disabled||(this.value=e.id,this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.emit("d-change",{value:e.id,node:e}),this.renderRoot.querySelector(".trigger")?.focus())}focusRow(e){requestAnimationFrame(()=>{this.renderRoot.querySelector(`.row[data-id="${e}"]`)?.focus()})}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].node.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].node.id)):e.key==="ArrowRight"?(e.preventDefault(),r.node.children?.length&&!this.expanded.has(r.node.id)?this.toggle(r.node.id):r.node.children?.length&&this.focusRow(r.node.children[0].id)):e.key==="ArrowLeft"?(e.preventDefault(),r.node.children?.length&&this.expanded.has(r.node.id)?this.toggle(r.node.id):r.parent&&this.focusRow(r.parent)):e.key==="Enter"||e.key===" "?(e.preventDefault(),this.select(r.node)):e.key==="Escape"&&this.close()}render(){const e=this.flatten(),t=this.findLabel(this.options,this.value);return l`
       ${this.label?l`<span class="label">${this.label}</span>`:d}
       <button
         class="trigger"
@@ -6951,7 +7009,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         @click=${()=>this.open?this.close():this.openPanel()}
       >
         <span class="value ${t?"":"placeholder"}">${t?.label??this.placeholder}</span>
-        <span class="chevron">${pe(fi(12))}</span>
+        <span class="chevron">${pe(yi(12))}</span>
       </button>
       ${this.open?l`<div class="panel" role="tree" part="panel">
             ${e.map(({node:i,depth:r},a)=>{const s=!!i.children?.length,c=this.expanded.has(i.id);return l`<div
@@ -6979,7 +7037,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 ${this.value===i.id?l`<span class="check">✓</span>`:d}
               </div>`})}
           </div>`:d}
-    `}};ge.styles=[f,v`
+    `}};ve.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -7128,7 +7186,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];st([n()],ge.prototype,"label",2);st([n()],ge.prototype,"placeholder",2);st([n({attribute:!1})],ge.prototype,"options",2);st([n()],ge.prototype,"value",2);st([n({type:Boolean,reflect:!0})],ge.prototype,"disabled",2);st([g()],ge.prototype,"open",2);st([g()],ge.prototype,"expanded",2);ge=st([b("d-tree-select")],ge);var Is=Object.defineProperty,qs=Object.getOwnPropertyDescriptor,jt=(o,e,t,i)=>{for(var r=i>1?void 0:i?qs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Is(e,t,r),r};const Hs=["#5b4bdc","#7367f0","#8f55ea","#ee3d88","#cf470f","#f7bc1f","#0d8672","#0b669e"];let Ae=class extends m{constructor(){super(...arguments),this.label="",this.value="#5b4bdc",this.presets=Hs,this.disabled=!1,this.open=!1,this.draft="",this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onHex=e=>{const t=e.target;this.draft=t.value,/^#[0-9a-f]{6}$/i.test(t.value)&&this.pick(t.value)}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,this.draft=this.value,document.addEventListener("pointerdown",this.onDocumentPointer))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}pick(e){this.value=e,this.draft=e,this.emit("d-change",{value:e})}render(){return l`
+    `];nt([n()],ve.prototype,"label",2);nt([n()],ve.prototype,"placeholder",2);nt([n({attribute:!1})],ve.prototype,"options",2);nt([n()],ve.prototype,"value",2);nt([n({type:Boolean,reflect:!0})],ve.prototype,"disabled",2);nt([b()],ve.prototype,"open",2);nt([b()],ve.prototype,"expanded",2);ve=nt([f("d-tree-select")],ve);var Us=Object.defineProperty,Vs=Object.getOwnPropertyDescriptor,At=(o,e,t,i)=>{for(var r=i>1?void 0:i?Vs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Us(e,t,r),r};const Ys=["#5b4bdc","#7367f0","#8f55ea","#ee3d88","#cf470f","#f7bc1f","#0d8672","#0b669e"];let Ae=class extends x{constructor(){super(...arguments),this.label="",this.value="#5b4bdc",this.presets=Ys,this.disabled=!1,this.open=!1,this.draft="",this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onHex=e=>{const t=e.target;this.draft=t.value,/^#[0-9a-f]{6}$/i.test(t.value)&&this.pick(t.value)}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer)}openPanel(){this.disabled||(this.open=!0,this.draft=this.value,document.addEventListener("pointerdown",this.onDocumentPointer))}close(){this.open&&(this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),this.renderRoot.querySelector(".trigger")?.focus())}pick(e){this.value=e,this.draft=e,this.emit("d-change",{value:e})}render(){return l`
       ${this.label?l`<span class="label">${this.label}</span>`:d}
       <button
         class="trigger"
@@ -7159,7 +7217,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <input type="text" aria-label="Hex value" .value=${this.draft} maxlength="7" @input=${this.onHex} />
             </div>
           </div>`:d}
-    `}};Ae.styles=[f,v`
+    `}};Ae.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -7301,7 +7359,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];jt([n()],Ae.prototype,"label",2);jt([n()],Ae.prototype,"value",2);jt([n({attribute:!1})],Ae.prototype,"presets",2);jt([n({type:Boolean,reflect:!0})],Ae.prototype,"disabled",2);jt([g()],Ae.prototype,"open",2);jt([g()],Ae.prototype,"draft",2);Ae=jt([b("d-color-picker")],Ae);var Us=Object.defineProperty,Vs=Object.getOwnPropertyDescriptor,Z=(o,e,t,i)=>{for(var r=i>1?void 0:i?Vs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Us(e,t,r),r};let Ys=0,K=class extends m{constructor(){super(...arguments),this.label="",this.placeholder="Write a comment… use @ to mention",this.value="",this.options=[],this.rows=3,this.maxLength=0,this.disabled=!1,this.open=!1,this.query="",this.start=-1,this.activeIndex=0,this.listId=`d-mentions-list-${++Ys}`,this.onInput=e=>{const t=e.target;this.value=t.value;const i=t.selectionStart??t.value.length,r=t.value.slice(0,i),a=/@([\p{L}\p{N}._-]*)$/u.exec(r);a?(this.open=!0,this.start=i-a[0].length,this.query=a[1],this.activeIndex=0):this.open=!1,this.emit("d-input",{value:this.value})},this.onKey=e=>{if(!this.open)return;const t=this.filtered;if(e.key==="ArrowDown")e.preventDefault(),this.activeIndex=(this.activeIndex+1)%Math.max(1,t.length);else if(e.key==="ArrowUp")e.preventDefault(),this.activeIndex=(this.activeIndex-1+t.length)%Math.max(1,t.length);else if(e.key==="Enter"){e.preventDefault();const i=t[this.activeIndex];i&&this.choose(i)}else e.key==="Escape"&&(this.open=!1)}}get filtered(){const e=this.query.toLowerCase();return this.options.filter(t=>!e||t.label.toLowerCase().includes(e)||t.value.toLowerCase().includes(e))}choose(e){if(this.start<0)return;const t=this.value.slice(0,this.start),i=this.value.slice(this.start+1+this.query.length),r=`@${e.label} `;this.value=`${t}${r}${i}`,this.open=!1,this.start=-1;const a=t.length+r.length;requestAnimationFrame(()=>{const s=this.renderRoot.querySelector("textarea");s&&(s.focus(),s.setSelectionRange(a,a))}),this.emit("d-change",{value:this.value,mention:e})}render(){const e=this.filtered;return l`
+    `];At([n()],Ae.prototype,"label",2);At([n()],Ae.prototype,"value",2);At([n({attribute:!1})],Ae.prototype,"presets",2);At([n({type:Boolean,reflect:!0})],Ae.prototype,"disabled",2);At([b()],Ae.prototype,"open",2);At([b()],Ae.prototype,"draft",2);Ae=At([f("d-color-picker")],Ae);var Ws=Object.defineProperty,Xs=Object.getOwnPropertyDescriptor,Q=(o,e,t,i)=>{for(var r=i>1?void 0:i?Xs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ws(e,t,r),r};let Gs=0,_=class extends x{constructor(){super(...arguments),this.label="",this.placeholder="Write a comment… use @ to mention",this.value="",this.options=[],this.rows=3,this.maxLength=0,this.disabled=!1,this.open=!1,this.query="",this.start=-1,this.activeIndex=0,this.listId=`d-mentions-list-${++Gs}`,this.onInput=e=>{const t=e.target;this.value=t.value;const i=t.selectionStart??t.value.length,r=t.value.slice(0,i),a=/@([\p{L}\p{N}._-]*)$/u.exec(r);a?(this.open=!0,this.start=i-a[0].length,this.query=a[1],this.activeIndex=0):this.open=!1,this.emit("d-input",{value:this.value})},this.onKey=e=>{if(!this.open)return;const t=this.filtered;if(e.key==="ArrowDown")e.preventDefault(),this.activeIndex=(this.activeIndex+1)%Math.max(1,t.length);else if(e.key==="ArrowUp")e.preventDefault(),this.activeIndex=(this.activeIndex-1+t.length)%Math.max(1,t.length);else if(e.key==="Enter"){e.preventDefault();const i=t[this.activeIndex];i&&this.choose(i)}else e.key==="Escape"&&(this.open=!1)}}get filtered(){const e=this.query.toLowerCase();return this.options.filter(t=>!e||t.label.toLowerCase().includes(e)||t.value.toLowerCase().includes(e))}choose(e){if(this.start<0)return;const t=this.value.slice(0,this.start),i=this.value.slice(this.start+1+this.query.length),r=`@${e.label} `;this.value=`${t}${r}${i}`,this.open=!1,this.start=-1;const a=t.length+r.length;requestAnimationFrame(()=>{const s=this.renderRoot.querySelector("textarea");s&&(s.focus(),s.setSelectionRange(a,a))}),this.emit("d-change",{value:this.value,mention:e})}render(){const e=this.filtered;return l`
       ${this.label||this.maxLength?l`<span class="label">
             <span>${this.label}</span>
             ${this.maxLength?l`<span class="count">${this.value.length}/${this.maxLength}</span>`:d}
@@ -7336,7 +7394,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                   </button>`):l`<div class="option">No matches</div>`}
           </div>`:d}
       <div class="hint">Type @ to mention a teammate</div>
-    `}};K.styles=[f,v`
+    `}};_.styles=[m,v`
       :host {
         position: relative;
         display: block;
@@ -7469,9 +7527,9 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];Z([n()],K.prototype,"label",2);Z([n()],K.prototype,"placeholder",2);Z([n()],K.prototype,"value",2);Z([n({attribute:!1})],K.prototype,"options",2);Z([n({type:Number})],K.prototype,"rows",2);Z([n({type:Number,attribute:"max-length"})],K.prototype,"maxLength",2);Z([n({type:Boolean,reflect:!0})],K.prototype,"disabled",2);Z([g()],K.prototype,"open",2);Z([g()],K.prototype,"query",2);Z([g()],K.prototype,"start",2);Z([g()],K.prototype,"activeIndex",2);K=Z([b("d-mentions")],K);var Ws=Object.defineProperty,Xs=Object.getOwnPropertyDescriptor,de=(o,e,t,i)=>{for(var r=i>1?void 0:i?Xs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Ws(e,t,r),r};let Vt=class extends m{constructor(){super(...arguments),this.layout="vertical",this.labelWidth=120,this.gap=20}render(){return l`<form part="form" style=${`--form-gap:${this.gap}px`} @submit=${e=>e.preventDefault()}>
+    `];Q([n()],_.prototype,"label",2);Q([n()],_.prototype,"placeholder",2);Q([n()],_.prototype,"value",2);Q([n({attribute:!1})],_.prototype,"options",2);Q([n({type:Number})],_.prototype,"rows",2);Q([n({type:Number,attribute:"max-length"})],_.prototype,"maxLength",2);Q([n({type:Boolean,reflect:!0})],_.prototype,"disabled",2);Q([b()],_.prototype,"open",2);Q([b()],_.prototype,"query",2);Q([b()],_.prototype,"start",2);Q([b()],_.prototype,"activeIndex",2);_=Q([f("d-mentions")],_);var Qs=Object.defineProperty,Zs=Object.getOwnPropertyDescriptor,de=(o,e,t,i)=>{for(var r=i>1?void 0:i?Zs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Qs(e,t,r),r};let Vt=class extends x{constructor(){super(...arguments),this.layout="vertical",this.labelWidth=120,this.gap=20}render(){return l`<form part="form" style=${`--form-gap:${this.gap}px`} @submit=${e=>e.preventDefault()}>
       <slot></slot>
-    </form>`}};Vt.styles=[f,v`
+    </form>`}};Vt.styles=[m,v`
       :host {
         display: block;
       }
@@ -7486,7 +7544,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       ::slotted(d-form-item) {
         min-width: 0;
       }
-    `];de([n({reflect:!0})],Vt.prototype,"layout",2);de([n({type:Number,attribute:"label-width"})],Vt.prototype,"labelWidth",2);de([n({type:Number})],Vt.prototype,"gap",2);Vt=de([b("d-form")],Vt);let Pe=class extends m{constructor(){super(...arguments),this.label="",this.hint="",this.error="",this.required=!1,this.layout="vertical",this.labelWidth=120,this.labelled=new WeakSet}syncLabels(){const e=this.renderRoot.querySelector("slot");if(e){for(const t of e.assignedElements({flatten:!0}))if(t instanceof HTMLElement&&t.matches("input, select, textarea, d-input, d-input-number, d-select, d-date-picker, d-mentions, d-cascader, d-tree-select, d-color-picker")){if(!this.label.trim()){this.labelled.has(t)&&(t.removeAttribute("aria-label"),this.labelled.delete(t));continue}!this.labelled.has(t)&&(t.hasAttribute("aria-label")||t.hasAttribute("aria-labelledby"))||(t.setAttribute("aria-label",this.label),this.labelled.add(t))}}}updated(e){e.has("label")&&this.syncLabels()}render(){return l`<div
+    `];de([n({reflect:!0})],Vt.prototype,"layout",2);de([n({type:Number,attribute:"label-width"})],Vt.prototype,"labelWidth",2);de([n({type:Number})],Vt.prototype,"gap",2);Vt=de([f("d-form")],Vt);let je=class extends x{constructor(){super(...arguments),this.label="",this.hint="",this.error="",this.required=!1,this.layout="vertical",this.labelWidth=120,this.labelled=new WeakSet}syncLabels(){const e=this.renderRoot.querySelector("slot");if(e){for(const t of e.assignedElements({flatten:!0}))if(t instanceof HTMLElement&&t.matches("input, select, textarea, d-input, d-input-number, d-select, d-date-picker, d-mentions, d-cascader, d-tree-select, d-color-picker")){if(!this.label.trim()){this.labelled.has(t)&&(t.removeAttribute("aria-label"),this.labelled.delete(t));continue}!this.labelled.has(t)&&(t.hasAttribute("aria-label")||t.hasAttribute("aria-labelledby"))||(t.setAttribute("aria-label",this.label),this.labelled.add(t))}}}updated(e){e.has("label")&&this.syncLabels()}render(){return l`<div
       class=${`item ${this.layout==="horizontal"?"horizontal":""}`}
       style=${`--label-width:${this.labelWidth}px`}
     >
@@ -7498,7 +7556,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <slot @slotchange=${this.syncLabels}></slot>
         ${this.error?l`<div class="help error" role="alert">${this.error}</div>`:this.hint?l`<div class="help">${this.hint}</div>`:d}
       </div>
-    </div>`}};Pe.styles=[f,v`
+    </div>`}};je.styles=[m,v`
       :host {
         display: block;
         min-width: 0;
@@ -7546,35 +7604,69 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         content: '! ';
         font-weight: 700;
       }
-    `];de([n()],Pe.prototype,"label",2);de([n()],Pe.prototype,"hint",2);de([n()],Pe.prototype,"error",2);de([n({type:Boolean,reflect:!0})],Pe.prototype,"required",2);de([n({reflect:!0})],Pe.prototype,"layout",2);de([n({type:Number,attribute:"label-width"})],Pe.prototype,"labelWidth",2);Pe=de([b("d-form-item")],Pe);var Gs=Object.defineProperty,Qs=Object.getOwnPropertyDescriptor,At=(o,e,t,i)=>{for(var r=i>1?void 0:i?Qs(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Gs(e,t,r),r};let Ee=class extends m{constructor(){super(...arguments),this.items=[],this.loading=!1,this.loadable=!1,this.loadText="Load more",this.emptyText="No items yet",this.loadingMore=!1}initials(e){return e.split(/\s+/).slice(0,2).map(t=>t.slice(0,1).toUpperCase()).join("")}render(){return l`
+    `];de([n()],je.prototype,"label",2);de([n()],je.prototype,"hint",2);de([n()],je.prototype,"error",2);de([n({type:Boolean,reflect:!0})],je.prototype,"required",2);de([n({reflect:!0})],je.prototype,"layout",2);de([n({type:Number,attribute:"label-width"})],je.prototype,"labelWidth",2);je=de([f("d-form-item")],je);var Js=Object.defineProperty,en=Object.getOwnPropertyDescriptor,Z=(o,e,t,i)=>{for(var r=i>1?void 0:i?en(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Js(e,t,r),r};let tn=0,T=class extends x{constructor(){super(...arguments),this.items=[],this.loading=!1,this.loadable=!1,this.loadText="Load more",this.emptyText="No items yet",this.loadingMore=!1,this.expandable=!1,this.internalExpanded=[],this.controlId=`d-list-${++tn}`}isExpanded(e){return new Set((this.expandedKeys??this.internalExpanded).map(String)).has(e)}toggleExpanded(e){const t=String(e.id),i=new Set((this.expandedKeys??this.internalExpanded).map(String)),r=i.has(t);r?i.delete(t):i.add(t);const a=[...i];this.expandedKeys||(this.internalExpanded=a),this.emit("d-expand",{key:e.id,expanded:!r,expandedKeys:a})}canExpand(e){return this.expandable&&(this.rowExpandable?this.rowExpandable(e):!0)}initials(e){return e.split(/\s+/).slice(0,2).map(t=>t.slice(0,1).toUpperCase()).join("")}render(){return l`
       <div class="card" part="card">
         ${this.loading?Array.from({length:4}).map(()=>l`<div class="skeleton">
                 <span class="circle"></span>
                 <span class="lines"><span class="line" style="width:52%"></span><span class="line short"></span></span>
               </div>`):d}
         ${!this.loading&&this.items.length===0?l`<div class="empty">${this.emptyText}</div>`:d}
-        ${this.loading?d:this.items.map((e,t)=>l`<div class="row" part="item" data-index=${t}>
-                ${e.avatar?l`<span class="avatar">${this.initials(e.avatar)}</span>`:d}
-                <span class="body">
-                  <span class="title">${e.title}</span>
-                  ${e.description?l`<span class="desc">${e.description}</span>`:d}
-                </span>
-                ${e.meta?l`<span class="meta">${e.meta}</span>`:d}
-                ${e.actions?.length?l`<span class="actions">
-                      ${e.actions.map(i=>l`<button
-                          class=${i.danger?"danger":""}
+        ${this.loading?d:this.items.map((e,t)=>{const i=String(e.id),r=this.isExpanded(i),a=this.canExpand(e),s=`${this.controlId}-${t}`;return l`<div class="item" data-index=${t}>
+                <div class="row" part="item">
+                  ${e.avatar?l`<span class="avatar">${this.initials(e.avatar)}</span>`:d}
+                  <span class="body">
+                    <span class="title">${e.title}</span>
+                    ${e.description?l`<span class="desc">${e.description}</span>`:d}
+                  </span>
+                  ${e.meta?l`<span class="meta">${e.meta}</span>`:d}
+                  ${e.actions?.length?l`<span class="actions">
+                        ${e.actions.map(c=>l`<button
+                            class=${c.danger?"danger":""}
+                            type="button"
+                            @click=${()=>this.emit("d-action",{id:e.id,action:c})}
+                          >${c.label}</button>`)}
+                      </span>`:d}
+                  ${this.expandable?a?l`<button
                           type="button"
-                          @click=${()=>this.emit("d-action",{id:e.id,action:i})}
-                        >${i.label}</button>`)}
-                    </span>`:d}
-              </div>`)}
+                          class="expand-toggle"
+                          aria-label=${`${r?"Collapse":"Expand"} details for ${e.title}`}
+                          aria-expanded=${r?"true":"false"}
+                          aria-controls=${s}
+                          title=${r?"Collapse details":"Expand details"}
+                          @click=${()=>this.toggleExpanded(e)}
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                        </button>`:l`<button
+                          type="button"
+                          class="expand-toggle"
+                          disabled
+                          aria-label=${`No details for ${e.title}`}
+                          aria-disabled="true"
+                          title="No details"
+                        >
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                        </button>`:d}
+                </div>
+                ${a?l`<div
+                      class=${`detail ${r?"open":""}`}
+                      id=${s}
+                      role="region"
+                      aria-label=${`Details for ${e.title}`}
+                      aria-hidden=${r?d:"true"}
+                      ?inert=${!r}
+                    >
+                      <div class="detail-inner">
+                        <div class="detail-body">${this.expandRender?this.expandRender(e):""}</div>
+                      </div>
+                    </div>`:d}
+              </div>`})}
         ${this.loadable&&!this.loading?l`<div class="more">
               <button type="button" ?disabled=${this.loadingMore} @click=${()=>this.emit("d-load-more",{})}>
                 ${this.loadingMore?"Loading…":this.loadText}
               </button>
             </div>`:d}
       </div>
-    `}};Ee.styles=[f,v`
+    `}};T.styles=[m,v`
       :host {
         display: block;
       }
@@ -7593,11 +7685,60 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-bottom: 1px solid var(--ui-color-separator);
         transition: background-color var(--ui-duration-fast) var(--ui-ease-standard);
       }
-      .row:last-child {
+      .item:last-child .row {
         border-bottom: 0;
       }
       .row:hover {
         background: color-mix(in srgb, var(--ui-color-text) 2.5%, transparent);
+      }
+      .expand-toggle {
+        display: inline-grid;
+        place-items: center;
+        width: 22px;
+        height: 22px;
+        flex: none;
+        border-radius: 5px;
+        color: var(--ui-color-text-subtle);
+        transition:
+          color var(--ui-duration-fast) var(--ui-ease-standard),
+          background-color var(--ui-duration-fast) var(--ui-ease-standard);
+      }
+      .expand-toggle:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--ui-color-text) 7%, transparent);
+        color: var(--ui-color-text);
+      }
+      .expand-toggle:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .expand-toggle svg {
+        width: 11px;
+        height: 11px;
+        transition: transform var(--ui-duration-fast) var(--ui-ease-standard);
+      }
+      .expand-toggle[aria-expanded='true'] svg {
+        transform: rotate(90deg);
+      }
+      .detail {
+        display: grid;
+        grid-template-rows: 0fr;
+        background: var(--ui-color-surface-muted);
+        transition: grid-template-rows var(--ui-duration-slow) var(--ui-ease-standard);
+      }
+      .detail.open {
+        grid-template-rows: 1fr;
+      }
+      .detail-inner {
+        overflow: hidden;
+      }
+      .detail-body {
+        margin: 0 var(--ui-space-4) 10px;
+        padding: 10px 12px;
+        border-radius: var(--ui-radius-md);
+        background: var(--ui-color-surface);
+        color: var(--ui-color-text-muted);
+        font-size: 12px;
+        line-height: 1.55;
       }
       .avatar {
         display: inline-flex;
@@ -7742,8 +7883,11 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         .line {
           animation: none;
         }
+        .detail {
+          transition: none;
+        }
       }
-    `];At([n({attribute:!1})],Ee.prototype,"items",2);At([n({type:Boolean,reflect:!0})],Ee.prototype,"loading",2);At([n({type:Boolean,reflect:!0})],Ee.prototype,"loadable",2);At([n({attribute:"load-text"})],Ee.prototype,"loadText",2);At([n({attribute:"empty-text"})],Ee.prototype,"emptyText",2);At([n({type:Boolean,attribute:"loading-more"})],Ee.prototype,"loadingMore",2);Ee=At([b("d-list")],Ee);var Zs=Object.defineProperty,Js=Object.getOwnPropertyDescriptor,kr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Js(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Zs(e,t,r),r};let wt=class extends m{constructor(){super(...arguments),this.items=[],this.activeKeys=[],this.accordion=!1,this.active=new Set}willUpdate(e){e.has("activeKeys")&&(this.active=new Set(this.activeKeys))}toggle(e){if(e.disabled)return;const t=new Set(this.active);t.has(e.id)?t.delete(e.id):(this.accordion&&t.clear(),t.add(e.id)),this.active=t,this.activeKeys=[...t],this.emit("d-change",{activeKeys:this.activeKeys})}onKey(e,t){const i=Array.from(this.renderRoot.querySelectorAll(".head:not(:disabled)")),r=i.indexOf(e.target);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(i.length-1,r+(e.key==="ArrowDown"?1:-1)));i[a]?.focus()}else if(e.key==="Home"||e.key==="End")e.preventDefault(),i[e.key==="Home"?0:i.length-1]?.focus();else if(e.key==="Enter"||e.key===" "){e.preventDefault();const a=this.items[t];a&&this.toggle(a)}}render(){return l`
+    `];Z([n({attribute:!1})],T.prototype,"items",2);Z([n({type:Boolean,reflect:!0})],T.prototype,"loading",2);Z([n({type:Boolean,reflect:!0})],T.prototype,"loadable",2);Z([n({attribute:"load-text"})],T.prototype,"loadText",2);Z([n({attribute:"empty-text"})],T.prototype,"emptyText",2);Z([n({type:Boolean,attribute:"loading-more"})],T.prototype,"loadingMore",2);Z([n({type:Boolean,reflect:!0})],T.prototype,"expandable",2);Z([n({attribute:!1})],T.prototype,"expandedKeys",2);Z([n({attribute:!1})],T.prototype,"expandRender",2);Z([n({attribute:!1})],T.prototype,"rowExpandable",2);Z([b()],T.prototype,"internalExpanded",2);T=Z([f("d-list")],T);var rn=Object.defineProperty,on=Object.getOwnPropertyDescriptor,Cr=(o,e,t,i)=>{for(var r=i>1?void 0:i?on(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&rn(e,t,r),r};let $t=class extends x{constructor(){super(...arguments),this.items=[],this.activeKeys=[],this.accordion=!1,this.active=new Set}willUpdate(e){e.has("activeKeys")&&(this.active=new Set(this.activeKeys))}toggle(e){if(e.disabled)return;const t=new Set(this.active);t.has(e.id)?t.delete(e.id):(this.accordion&&t.clear(),t.add(e.id)),this.active=t,this.activeKeys=[...t],this.emit("d-change",{activeKeys:this.activeKeys})}onKey(e,t){const i=Array.from(this.renderRoot.querySelectorAll(".head:not(:disabled)")),r=i.indexOf(e.target);if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(i.length-1,r+(e.key==="ArrowDown"?1:-1)));i[a]?.focus()}else if(e.key==="Home"||e.key==="End")e.preventDefault(),i[e.key==="Home"?0:i.length-1]?.focus();else if(e.key==="Enter"||e.key===" "){e.preventDefault();const a=this.items[t];a&&this.toggle(a)}}render(){return l`
       <div class="wrap" part="collapse">
         ${this.items.map((e,t)=>{const i=this.active.has(e.id);return l`<div class="item">
             <button
@@ -7767,7 +7911,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             </div>
           </div>`})}
       </div>
-    `}};wt.styles=[f,v`
+    `}};$t.styles=[m,v`
       :host {
         display: block;
       }
@@ -7846,7 +7990,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];kr([n({attribute:!1})],wt.prototype,"items",2);kr([n({attribute:!1})],wt.prototype,"activeKeys",2);kr([n({type:Boolean,reflect:!0})],wt.prototype,"accordion",2);kr([g()],wt.prototype,"active",2);wt=kr([b("d-collapse")],wt);var en=Object.defineProperty,tn=Object.getOwnPropertyDescriptor,Pt=(o,e,t,i)=>{for(var r=i>1?void 0:i?tn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&en(e,t,r),r};const Ii=["var(--ui-color-gradient-brand)","var(--ui-color-gradient-warm)","var(--ui-color-gradient-cool)","var(--ui-color-gradient-mint)"];let Oe=class extends m{constructor(){super(...arguments),this.items=[],this.index=0,this.autoplayInterval=0,this.loop=!0,this.current=0,this.paused=!1,this.pause=()=>{this.paused=!0},this.resume=()=>{this.paused=!1},this.onKey=e=>{e.key==="ArrowRight"?(e.preventDefault(),this.go(this.current+1)):e.key==="ArrowLeft"?(e.preventDefault(),this.go(this.current-1)):e.key==="Home"?(e.preventDefault(),this.go(0)):e.key==="End"&&(e.preventDefault(),this.go(this.items.length-1))}}willUpdate(e){e.has("index")&&(this.current=this.wrap(this.index))}connectedCallback(){super.connectedCallback(),this.addEventListener("pointerenter",this.pause),this.addEventListener("pointerleave",this.resume),this.addEventListener("focusin",this.pause),this.addEventListener("focusout",this.resume),this.restart()}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("pointerenter",this.pause),this.removeEventListener("pointerleave",this.resume),this.removeEventListener("focusin",this.pause),this.removeEventListener("focusout",this.resume),this.timer&&window.clearInterval(this.timer)}updated(){this.restart()}restart(){this.timer&&window.clearInterval(this.timer),!(!this.autoplayInterval||this.items.length<2)&&(window.matchMedia("(prefers-reduced-motion: reduce)").matches||(this.timer=window.setInterval(()=>{this.paused||this.go(this.current+1)},Math.max(1800,this.autoplayInterval))))}wrap(e){const t=this.items.length;return t?this.loop?(e%t+t)%t:Math.max(0,Math.min(t-1,e)):0}go(e){if(!this.items.length)return;const t=this.wrap(e);t!==this.current&&(this.current=t,this.index=t,this.emit("d-change",{index:t,item:this.items[t]}))}render(){return l`
+    `];Cr([n({attribute:!1})],$t.prototype,"items",2);Cr([n({attribute:!1})],$t.prototype,"activeKeys",2);Cr([n({type:Boolean,reflect:!0})],$t.prototype,"accordion",2);Cr([b()],$t.prototype,"active",2);$t=Cr([f("d-collapse")],$t);var an=Object.defineProperty,sn=Object.getOwnPropertyDescriptor,jt=(o,e,t,i)=>{for(var r=i>1?void 0:i?sn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&an(e,t,r),r};const Vi=["var(--ui-color-gradient-brand)","var(--ui-color-gradient-warm)","var(--ui-color-gradient-cool)","var(--ui-color-gradient-mint)"];let Pe=class extends x{constructor(){super(...arguments),this.items=[],this.index=0,this.autoplayInterval=0,this.loop=!0,this.current=0,this.paused=!1,this.pause=()=>{this.paused=!0},this.resume=()=>{this.paused=!1},this.onKey=e=>{e.key==="ArrowRight"?(e.preventDefault(),this.go(this.current+1)):e.key==="ArrowLeft"?(e.preventDefault(),this.go(this.current-1)):e.key==="Home"?(e.preventDefault(),this.go(0)):e.key==="End"&&(e.preventDefault(),this.go(this.items.length-1))}}willUpdate(e){e.has("index")&&(this.current=this.wrap(this.index))}connectedCallback(){super.connectedCallback(),this.addEventListener("pointerenter",this.pause),this.addEventListener("pointerleave",this.resume),this.addEventListener("focusin",this.pause),this.addEventListener("focusout",this.resume),this.restart()}disconnectedCallback(){super.disconnectedCallback(),this.removeEventListener("pointerenter",this.pause),this.removeEventListener("pointerleave",this.resume),this.removeEventListener("focusin",this.pause),this.removeEventListener("focusout",this.resume),this.timer&&window.clearInterval(this.timer)}updated(){this.restart()}restart(){this.timer&&window.clearInterval(this.timer),!(!this.autoplayInterval||this.items.length<2)&&(window.matchMedia("(prefers-reduced-motion: reduce)").matches||(this.timer=window.setInterval(()=>{this.paused||this.go(this.current+1)},Math.max(1800,this.autoplayInterval))))}wrap(e){const t=this.items.length;return t?this.loop?(e%t+t)%t:Math.max(0,Math.min(t-1,e)):0}go(e){if(!this.items.length)return;const t=this.wrap(e);t!==this.current&&(this.current=t,this.index=t,this.emit("d-change",{index:t,item:this.items[t]}))}render(){return l`
       <div class="frame" part="carousel" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured" @keydown=${this.onKey}>
         <div class="viewport">
           <div class="track" style=${`transform:translateX(-${this.current*100}%)`}>
@@ -7855,7 +7999,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 role="group"
                 aria-roledescription="slide"
                 aria-label=${`${t+1} of ${this.items.length}`}
-                style=${`--tone:${Ii[t%Ii.length]}`}
+                style=${`--tone:${Vi[t%Vi.length]}`}
               >
                 <div class="copy">
                   ${e.eyebrow?l`<span class="eyebrow">${e.eyebrow}</span>`:d}
@@ -7882,7 +8026,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             ></button>`)}
         </div>
       </div>
-    `}};Oe.styles=[f,v`
+    `}};Pe.styles=[m,v`
       :host {
         display: block;
       }
@@ -8007,7 +8151,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: none;
         }
       }
-    `];Pt([n({attribute:!1})],Oe.prototype,"items",2);Pt([n({type:Number})],Oe.prototype,"index",2);Pt([n({type:Number,attribute:"autoplay-interval"})],Oe.prototype,"autoplayInterval",2);Pt([n({type:Boolean,reflect:!0})],Oe.prototype,"loop",2);Pt([g()],Oe.prototype,"current",2);Pt([g()],Oe.prototype,"paused",2);Oe=Pt([b("d-carousel")],Oe);var rn=Object.defineProperty,on=Object.getOwnPropertyDescriptor,Fe=(o,e,t,i)=>{for(var r=i>1?void 0:i?on(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&rn(e,t,r),r};let oe=class extends m{constructor(){super(...arguments),this.src="",this.alt="",this.width="",this.height="",this.fit="cover",this.preview=!0,this.open=!1,this.loaded=!1,this.onDocumentKey=e=>{e.key==="Escape"&&this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocumentKey)}openPreview(){!this.preview||!this.src||(this.open=!0,document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".close")?.focus()))}close(){this.open&&(this.open=!1,document.removeEventListener("keydown",this.onDocumentKey),this.renderRoot.querySelector(".zoom")?.focus())}render(){return l`
+    `];jt([n({attribute:!1})],Pe.prototype,"items",2);jt([n({type:Number})],Pe.prototype,"index",2);jt([n({type:Number,attribute:"autoplay-interval"})],Pe.prototype,"autoplayInterval",2);jt([n({type:Boolean,reflect:!0})],Pe.prototype,"loop",2);jt([b()],Pe.prototype,"current",2);jt([b()],Pe.prototype,"paused",2);Pe=jt([f("d-carousel")],Pe);var nn=Object.defineProperty,ln=Object.getOwnPropertyDescriptor,Te=(o,e,t,i)=>{for(var r=i>1?void 0:i?ln(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&nn(e,t,r),r};let oe=class extends x{constructor(){super(...arguments),this.src="",this.alt="",this.width="",this.height="",this.fit="cover",this.preview=!0,this.open=!1,this.loaded=!1,this.onDocumentKey=e=>{e.key==="Escape"&&this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocumentKey)}openPreview(){!this.preview||!this.src||(this.open=!0,document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".close")?.focus()))}close(){this.open&&(this.open=!1,document.removeEventListener("keydown",this.onDocumentKey),this.renderRoot.querySelector(".zoom")?.focus())}render(){return l`
       <div class="frame" part="frame" style=${`--w:${this.width||"100%"};--h:${this.height||"auto"};--fit:${this.fit}`}>
         ${this.src?l`<img part="image" src=${this.src} alt=${this.alt} @load=${()=>this.loaded=!0} />`:l`<div class="placeholder">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -8027,7 +8171,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
             </button>
           </div>`:d}
-    `}};oe.styles=[f,v`
+    `}};oe.styles=[m,v`
       :host {
         display: inline-block;
         max-width: 100%;
@@ -8152,14 +8296,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];Fe([n()],oe.prototype,"src",2);Fe([n()],oe.prototype,"alt",2);Fe([n()],oe.prototype,"width",2);Fe([n()],oe.prototype,"height",2);Fe([n()],oe.prototype,"fit",2);Fe([n({type:Boolean,reflect:!0})],oe.prototype,"preview",2);Fe([g()],oe.prototype,"open",2);Fe([g()],oe.prototype,"loaded",2);oe=Fe([b("d-image")],oe);var an=Object.defineProperty,sn=Object.getOwnPropertyDescriptor,er=(o,e,t,i)=>{for(var r=i>1?void 0:i?sn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&an(e,t,r),r};const nn=[{version:1,data:19,ec:7},{version:2,data:34,ec:10},{version:3,data:55,ec:15},{version:4,data:80,ec:20},{version:5,data:108,ec:26}],ln={2:[6,18],3:[6,22],4:[6,26],5:[6,30]},wi=[],li=[];(()=>{let o=1;for(let e=0;e<512;e+=1)wi[e]=o,li[o]=e,o<<=1,o&256&&(o^=285)})();const uo=(o,e)=>o===0||e===0?0:wi[li[o]+li[e]];function dn(o){let e=[1];for(let t=0;t<o;t+=1){const i=new Array(e.length+1).fill(0);e.forEach((r,a)=>{i[a]^=r,i[a+1]^=uo(r,wi[t])}),e=i}return e}function cn(o,e){const t=dn(e),i=new Array(e).fill(0);return o.forEach(r=>{const a=r^i[0];i.shift(),i.push(0);for(let s=0;s<e;s+=1)i[s]^=uo(t[s+1],a)}),i}function pn(o){const e=8|o;let t=e<<10;for(let i=14;i>=10;i-=1)t>>i&1&&(t^=1335<<i-10);return(e<<10|t)^21522}function un(o){const e=Array.from(new TextEncoder().encode(o)),t=nn.find(x=>e.length+2<=x.data);if(!t)return null;const{version:i,data:r,ec:a}=t,s=[],c=(x,M)=>{for(let D=M-1;D>=0;D-=1)s.push(x>>D&1)};for(c(4,4),c(e.length,8),e.forEach(x=>c(x,8)),c(0,Math.min(4,r*8-s.length));s.length%8!==0;)s.push(0);const p=[];for(let x=0;x<s.length;x+=8){let M=0;for(let D=0;D<8;D+=1)M=M<<1|(s[x+D]??0);p.push(M)}let h=!0;for(;p.length<r;)p.push(h?236:17),h=!h;const k=[...p,...cn(p,a)],u=i*4+17,z=Array.from({length:u},()=>new Array(u).fill(null)),j=Array.from({length:u},()=>new Array(u).fill(!1)),C=(x,M,D)=>{x<0||M<0||x>=u||M>=u||(z[x][M]=D,j[x][M]=!0)};for(const[x,M]of[[0,0],[0,u-7],[u-7,0]])for(let D=-1;D<=7;D+=1)for(let A=-1;A<=7;A+=1){const ke=D>=0&&D<=6&&A>=0&&A<=6&&(D===0||D===6||A===0||A===6||D>=2&&D<=4&&A>=2&&A<=4);C(x+D,M+A,ke)}for(let x=8;x<u-8;x+=1)C(6,x,x%2===0),C(x,6,x%2===0);const L=ln[i];if(L){for(const x of L)for(const M of L)if(!(x===6&&M===6||x===6&&M===u-7||x===u-7&&M===6))for(let D=-2;D<=2;D+=1)for(let A=-2;A<=2;A+=1)C(x+D,M+A,Math.max(Math.abs(D),Math.abs(A))!==1)}for(let x=0;x<6;x+=1)C(8,x,!1),C(x,8,!1);C(8,7,!1),C(8,8,!1),C(7,8,!1);for(let x=0;x<7;x+=1)C(u-1-x,8,!1);for(let x=0;x<8;x+=1)C(8,u-1-x,!1);C(u-8,8,!0);let $=0;const P=()=>{if($>=k.length*8)return!1;const x=(k[$>>3]>>7-($&7)&1)===1;return $+=1,x};let O=!0;for(let x=u-1;x>0;x-=2){x===6&&(x=5);for(let M=0;M<u;M+=1){const D=O?u-1-M:M;for(const A of[x,x-1])if(z[D][A]===null){const ke=P();z[D][A]=(D+A)%2===0?!ke:ke}}O=!O}const E=pn(0);for(let x=0;x<15;x+=1){const M=(E>>x&1)===1;x<6?C(x,8,M):x<8?C(x+1,8,M):C(u-15+x,8,M),x<8?C(8,u-1-x,M):x===8?C(8,7,M):C(8,14-x,M)}return C(u-8,8,!0),{size:u,modules:z.map(x=>x.map(M=>!!M))}}let Ze=class extends m{constructor(){super(...arguments),this.value="",this.size=132,this.label="",this.caption="",this.matrix=null}willUpdate(e){e.has("value")&&(this.matrix=this.value?un(this.value):null)}render(){if(!this.value)return l`<div class="card"><svg viewBox="0 0 21 21" aria-hidden="true"><rect width="21" height="21" fill="none" /></svg></div>`;if(!this.matrix)return l`<div class="error">Text is too long for a 5-version QR code.</div>`;const e=4,t=this.matrix.size+e*2;let i="";return this.matrix.modules.forEach((r,a)=>{r.forEach((s,c)=>{s&&(i+=`M${c+e} ${a+e}h1v1h-1z`)})}),l`
+    `];Te([n()],oe.prototype,"src",2);Te([n()],oe.prototype,"alt",2);Te([n()],oe.prototype,"width",2);Te([n()],oe.prototype,"height",2);Te([n()],oe.prototype,"fit",2);Te([n({type:Boolean,reflect:!0})],oe.prototype,"preview",2);Te([b()],oe.prototype,"open",2);Te([b()],oe.prototype,"loaded",2);oe=Te([f("d-image")],oe);var dn=Object.defineProperty,cn=Object.getOwnPropertyDescriptor,er=(o,e,t,i)=>{for(var r=i>1?void 0:i?cn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&dn(e,t,r),r};const pn=[{version:1,data:19,ec:7},{version:2,data:34,ec:10},{version:3,data:55,ec:15},{version:4,data:80,ec:20},{version:5,data:108,ec:26}],un={2:[6,18],3:[6,22],4:[6,26],5:[6,30]},zi=[],pi=[];(()=>{let o=1;for(let e=0;e<512;e+=1)zi[e]=o,pi[o]=e,o<<=1,o&256&&(o^=285)})();const bo=(o,e)=>o===0||e===0?0:zi[pi[o]+pi[e]];function hn(o){let e=[1];for(let t=0;t<o;t+=1){const i=new Array(e.length+1).fill(0);e.forEach((r,a)=>{i[a]^=r,i[a+1]^=bo(r,zi[t])}),e=i}return e}function gn(o,e){const t=hn(e),i=new Array(e).fill(0);return o.forEach(r=>{const a=r^i[0];i.shift(),i.push(0);for(let s=0;s<e;s+=1)i[s]^=bo(t[s+1],a)}),i}function vn(o){const e=8|o;let t=e<<10;for(let i=14;i>=10;i-=1)t>>i&1&&(t^=1335<<i-10);return(e<<10|t)^21522}function bn(o){const e=Array.from(new TextEncoder().encode(o)),t=pn.find(g=>e.length+2<=g.data);if(!t)return null;const{version:i,data:r,ec:a}=t,s=[],c=(g,M)=>{for(let D=M-1;D>=0;D-=1)s.push(g>>D&1)};for(c(4,4),c(e.length,8),e.forEach(g=>c(g,8)),c(0,Math.min(4,r*8-s.length));s.length%8!==0;)s.push(0);const p=[];for(let g=0;g<s.length;g+=8){let M=0;for(let D=0;D<8;D+=1)M=M<<1|(s[g+D]??0);p.push(M)}let h=!0;for(;p.length<r;)p.push(h?236:17),h=!h;const $=[...p,...gn(p,a)],u=i*4+17,C=Array.from({length:u},()=>new Array(u).fill(null)),E=Array.from({length:u},()=>new Array(u).fill(!1)),z=(g,M,D)=>{g<0||M<0||g>=u||M>=u||(C[g][M]=D,E[g][M]=!0)};for(const[g,M]of[[0,0],[0,u-7],[u-7,0]])for(let D=-1;D<=7;D+=1)for(let A=-1;A<=7;A+=1){const Ne=D>=0&&D<=6&&A>=0&&A<=6&&(D===0||D===6||A===0||A===6||D>=2&&D<=4&&A>=2&&A<=4);z(g+D,M+A,Ne)}for(let g=8;g<u-8;g+=1)z(6,g,g%2===0),z(g,6,g%2===0);const j=un[i];if(j){for(const g of j)for(const M of j)if(!(g===6&&M===6||g===6&&M===u-7||g===u-7&&M===6))for(let D=-2;D<=2;D+=1)for(let A=-2;A<=2;A+=1)z(g+D,M+A,Math.max(Math.abs(D),Math.abs(A))!==1)}for(let g=0;g<6;g+=1)z(8,g,!1),z(g,8,!1);z(8,7,!1),z(8,8,!1),z(7,8,!1);for(let g=0;g<7;g+=1)z(u-1-g,8,!1);for(let g=0;g<8;g+=1)z(8,u-1-g,!1);z(u-8,8,!0);let N=0;const Ke=()=>{if(N>=$.length*8)return!1;const g=($[N>>3]>>7-(N&7)&1)===1;return N+=1,g};let ke=!0;for(let g=u-1;g>0;g-=2){g===6&&(g=5);for(let M=0;M<u;M+=1){const D=ke?u-1-M:M;for(const A of[g,g-1])if(C[D][A]===null){const Ne=Ke();C[D][A]=(D+A)%2===0?!Ne:Ne}}ke=!ke}const k=vn(0);for(let g=0;g<15;g+=1){const M=(k>>g&1)===1;g<6?z(g,8,M):g<8?z(g+1,8,M):z(u-15+g,8,M),g<8?z(8,u-1-g,M):g===8?z(8,7,M):z(8,14-g,M)}return z(u-8,8,!0),{size:u,modules:C.map(g=>g.map(M=>!!M))}}let Je=class extends x{constructor(){super(...arguments),this.value="",this.size=132,this.label="",this.caption="",this.matrix=null}willUpdate(e){e.has("value")&&(this.matrix=this.value?bn(this.value):null)}render(){if(!this.value)return l`<div class="card"><svg viewBox="0 0 21 21" aria-hidden="true"><rect width="21" height="21" fill="none" /></svg></div>`;if(!this.matrix)return l`<div class="error">Text is too long for a 5-version QR code.</div>`;const e=4,t=this.matrix.size+e*2;let i="";return this.matrix.modules.forEach((r,a)=>{r.forEach((s,c)=>{s&&(i+=`M${c+e} ${a+e}h1v1h-1z`)})}),l`
       <div class="card" part="card" style=${`--qr-size:${this.size}px`}>
         <svg viewBox=${`0 0 ${t} ${t}`} role="img" aria-label=${this.label||`QR code for ${this.value}`}>
           <path d=${i} fill="currentColor"></path>
         </svg>
       </div>
       ${this.caption||this.label?l`<span class="label">${this.caption||this.label}</span>`:d}
-    `}};Ze.styles=[f,v`
+    `}};Je.styles=[m,v`
       :host {
         display: inline-flex;
         flex-direction: column;
@@ -8197,7 +8341,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         font-size: 11px;
         text-align: center;
       }
-    `];er([n()],Ze.prototype,"value",2);er([n({type:Number})],Ze.prototype,"size",2);er([n()],Ze.prototype,"label",2);er([n()],Ze.prototype,"caption",2);er([g()],Ze.prototype,"matrix",2);Ze=er([b("d-qrcode")],Ze);var hn=Object.defineProperty,vn=Object.getOwnPropertyDescriptor,ho=o=>{throw TypeError(o)},nt=(o,e,t,i)=>{for(var r=i>1?void 0:i?vn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&hn(e,t,r),r},vo=(o,e,t)=>e.has(o)||ho("Cannot "+t),qi=(o,e,t)=>(vo(o,e,"read from private field"),t?t.call(o):e.get(o)),gn=(o,e,t)=>e.has(o)?ho("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),bn=(o,e,t,i)=>(vo(o,e,"write to private field"),e.set(o,t),t),dr;let be=class extends m{constructor(){super(...arguments),this.text="",this.gap=36,this.rotate=-20,this.opacity=.08,this.fontSize=13,this.rows=0,this.rowCount=6,gn(this,dr)}connectedCallback(){super.connectedCallback(),typeof ResizeObserver<"u"&&(bn(this,dr,new ResizeObserver(e=>{const t=e[0]?.contentRect.height??0,i=Math.max(2,Math.ceil(t/Math.max(24,this.fontSize*3.4)));i!==this.rowCount&&(this.rowCount=i)})),qi(this,dr).observe(this))}disconnectedCallback(){super.disconnectedCallback(),qi(this,dr)?.disconnect()}render(){const e=(this.rows||this.rowCount)*4;return l`
+    `];er([n()],Je.prototype,"value",2);er([n({type:Number})],Je.prototype,"size",2);er([n()],Je.prototype,"label",2);er([n()],Je.prototype,"caption",2);er([b()],Je.prototype,"matrix",2);Je=er([f("d-qrcode")],Je);var fn=Object.defineProperty,mn=Object.getOwnPropertyDescriptor,fo=o=>{throw TypeError(o)},lt=(o,e,t,i)=>{for(var r=i>1?void 0:i?mn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&fn(e,t,r),r},mo=(o,e,t)=>e.has(o)||fo("Cannot "+t),Yi=(o,e,t)=>(mo(o,e,"read from private field"),t?t.call(o):e.get(o)),xn=(o,e,t)=>e.has(o)?fo("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),yn=(o,e,t,i)=>(mo(o,e,"write to private field"),e.set(o,t),t),pr;let be=class extends x{constructor(){super(...arguments),this.text="",this.gap=36,this.rotate=-20,this.opacity=.08,this.fontSize=13,this.rows=0,this.rowCount=6,xn(this,pr)}connectedCallback(){super.connectedCallback(),typeof ResizeObserver<"u"&&(yn(this,pr,new ResizeObserver(e=>{const t=e[0]?.contentRect.height??0,i=Math.max(2,Math.ceil(t/Math.max(24,this.fontSize*3.4)));i!==this.rowCount&&(this.rowCount=i)})),Yi(this,pr).observe(this))}disconnectedCallback(){super.disconnectedCallback(),Yi(this,pr)?.disconnect()}render(){const e=(this.rows||this.rowCount)*4;return l`
       <div class="content" part="content"><slot></slot></div>
       ${this.text?l`<div
             class="mark"
@@ -8206,7 +8350,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           >
             ${Array.from({length:e}).map(()=>l`<span>${this.text}</span>`)}
           </div>`:""}
-    `}};dr=new WeakMap;be.styles=[f,v`
+    `}};pr=new WeakMap;be.styles=[m,v`
       :host {
         position: relative;
         display: block;
@@ -8238,7 +8382,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         letter-spacing: 0.02em;
         white-space: nowrap;
       }
-    `];nt([n()],be.prototype,"text",2);nt([n()],be.prototype,"gap",2);nt([n({type:Number})],be.prototype,"rotate",2);nt([n({type:Number})],be.prototype,"opacity",2);nt([n({type:Number,attribute:"font-size"})],be.prototype,"fontSize",2);nt([n({type:Number})],be.prototype,"rows",2);nt([g()],be.prototype,"rowCount",2);be=nt([b("d-watermark")],be);var fn=Object.defineProperty,mn=Object.getOwnPropertyDescriptor,ce=(o,e,t,i)=>{for(var r=i>1?void 0:i?mn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&fn(e,t,r),r};const pt=o=>{const e=o.getFullYear(),t=String(o.getMonth()+1).padStart(2,"0"),i=String(o.getDate()).padStart(2,"0");return`${e}-${t}-${i}`},Ar=o=>{const e=/^(\d{4})-(\d{2})-(\d{2})/.exec(o);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):new Date},ut=(o,e)=>new Date(o.getFullYear(),o.getMonth(),o.getDate()+e);let V=class extends m{constructor(){super(...arguments),this.value="",this.view="month",this.events=[],this.locale="en-US",this.showViewSwitch=!0,this.monthLabel="Month",this.weekLabel="Week",this.todayLabel="Today",this.cursor=new Date,this.selected="",this.onGridKey=e=>{e.key==="ArrowRight"?(e.preventDefault(),this.move(1)):e.key==="ArrowLeft"?(e.preventDefault(),this.move(-1)):e.key==="ArrowDown"?(e.preventDefault(),this.move(7)):e.key==="ArrowUp"?(e.preventDefault(),this.move(-7)):e.key==="Home"?(e.preventDefault(),this.move(-((Ar(this.selected).getDay()-this.weekStart+7)%7))):e.key==="End"?(e.preventDefault(),this.move(6-(Ar(this.selected).getDay()-this.weekStart+7)%7)):(e.key==="PageUp"||e.key==="PageDown")&&(e.preventDefault(),this.cursor=new Date(this.cursor.getFullYear(),this.cursor.getMonth()+(e.key==="PageDown"?1:-1),this.cursor.getDate()),this.select(pt(this.cursor)))}}willUpdate(e){e.has("value")&&this.value&&(this.selected=this.value,this.cursor=Ar(this.value))}firstUpdated(){if(!this.selected){const e=new Date;this.cursor=e,this.selected=pt(e)}}get weekStart(){return this.locale.startsWith("zh")?1:0}describe(){const e={month:"long",year:"numeric"};if(this.view==="week"){const t=this.weekDays()[0],i=ut(t,6),r=new Intl.DateTimeFormat(this.locale,{month:"short",day:"numeric"});return`${r.format(t)} – ${r.format(i)}, ${i.getFullYear()}`}return new Intl.DateTimeFormat(this.locale,e).format(this.cursor)}weekDays(){const e=(this.cursor.getDay()-this.weekStart+7)%7,t=ut(this.cursor,-e);return Array.from({length:7},(i,r)=>ut(t,r))}monthDays(){const e=new Date(this.cursor.getFullYear(),this.cursor.getMonth(),1),t=(e.getDay()-this.weekStart+7)%7,i=ut(e,-t);return Array.from({length:42},(r,a)=>ut(i,a))}weekdayLabels(){const e=new Date(2024,0,1),t=(e.getDay()-this.weekStart+7)%7;return Array.from({length:7},(i,r)=>new Intl.DateTimeFormat(this.locale,{weekday:"short"}).format(ut(e,r-t)))}eventsOn(e){return this.events.filter(t=>t.date===e)}select(e){this.selected=e,this.value=e,this.emit("d-change",{date:e})}move(e){const t=ut(Ar(this.selected),e);this.cursor=t,this.select(pt(t)),requestAnimationFrame(()=>this.renderRoot.querySelector(`[data-date="${pt(t)}"]`)?.focus())}changeMonth(e){this.cursor=new Date(this.cursor.getFullYear(),this.cursor.getMonth()+e,1),this.emit("d-month-change",{month:`${this.cursor.getFullYear()}-${String(this.cursor.getMonth()+1).padStart(2,"0")}`})}render(){const e=pt(new Date),t=this.monthDays(),i=Array.from({length:Math.ceil(t.length/7)},(a,s)=>t.slice(s*7,s*7+7)),r=this.weekDays();return l`
+    `];lt([n()],be.prototype,"text",2);lt([n()],be.prototype,"gap",2);lt([n({type:Number})],be.prototype,"rotate",2);lt([n({type:Number})],be.prototype,"opacity",2);lt([n({type:Number,attribute:"font-size"})],be.prototype,"fontSize",2);lt([n({type:Number})],be.prototype,"rows",2);lt([b()],be.prototype,"rowCount",2);be=lt([f("d-watermark")],be);var wn=Object.defineProperty,$n=Object.getOwnPropertyDescriptor,ce=(o,e,t,i)=>{for(var r=i>1?void 0:i?$n(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&wn(e,t,r),r};const ut=o=>{const e=o.getFullYear(),t=String(o.getMonth()+1).padStart(2,"0"),i=String(o.getDate()).padStart(2,"0");return`${e}-${t}-${i}`},Or=o=>{const e=/^(\d{4})-(\d{2})-(\d{2})/.exec(o);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):new Date},ht=(o,e)=>new Date(o.getFullYear(),o.getMonth(),o.getDate()+e);let U=class extends x{constructor(){super(...arguments),this.value="",this.view="month",this.events=[],this.locale="en-US",this.showViewSwitch=!0,this.monthLabel="Month",this.weekLabel="Week",this.todayLabel="Today",this.cursor=new Date,this.selected="",this.onGridKey=e=>{e.key==="ArrowRight"?(e.preventDefault(),this.move(1)):e.key==="ArrowLeft"?(e.preventDefault(),this.move(-1)):e.key==="ArrowDown"?(e.preventDefault(),this.move(7)):e.key==="ArrowUp"?(e.preventDefault(),this.move(-7)):e.key==="Home"?(e.preventDefault(),this.move(-((Or(this.selected).getDay()-this.weekStart+7)%7))):e.key==="End"?(e.preventDefault(),this.move(6-(Or(this.selected).getDay()-this.weekStart+7)%7)):(e.key==="PageUp"||e.key==="PageDown")&&(e.preventDefault(),this.cursor=new Date(this.cursor.getFullYear(),this.cursor.getMonth()+(e.key==="PageDown"?1:-1),this.cursor.getDate()),this.select(ut(this.cursor)))}}willUpdate(e){e.has("value")&&this.value&&(this.selected=this.value,this.cursor=Or(this.value))}firstUpdated(){if(!this.selected){const e=new Date;this.cursor=e,this.selected=ut(e)}}get weekStart(){return this.locale.startsWith("zh")?1:0}describe(){const e={month:"long",year:"numeric"};if(this.view==="week"){const t=this.weekDays()[0],i=ht(t,6),r=new Intl.DateTimeFormat(this.locale,{month:"short",day:"numeric"});return`${r.format(t)} – ${r.format(i)}, ${i.getFullYear()}`}return new Intl.DateTimeFormat(this.locale,e).format(this.cursor)}weekDays(){const e=(this.cursor.getDay()-this.weekStart+7)%7,t=ht(this.cursor,-e);return Array.from({length:7},(i,r)=>ht(t,r))}monthDays(){const e=new Date(this.cursor.getFullYear(),this.cursor.getMonth(),1),t=(e.getDay()-this.weekStart+7)%7,i=ht(e,-t);return Array.from({length:42},(r,a)=>ht(i,a))}weekdayLabels(){const e=new Date(2024,0,1),t=(e.getDay()-this.weekStart+7)%7;return Array.from({length:7},(i,r)=>new Intl.DateTimeFormat(this.locale,{weekday:"short"}).format(ht(e,r-t)))}eventsOn(e){return this.events.filter(t=>t.date===e)}select(e){this.selected=e,this.value=e,this.emit("d-change",{date:e})}move(e){const t=ht(Or(this.selected),e);this.cursor=t,this.select(ut(t)),requestAnimationFrame(()=>this.renderRoot.querySelector(`[data-date="${ut(t)}"]`)?.focus())}changeMonth(e){this.cursor=new Date(this.cursor.getFullYear(),this.cursor.getMonth()+e,1),this.emit("d-month-change",{month:`${this.cursor.getFullYear()}-${String(this.cursor.getMonth()+1).padStart(2,"0")}`})}render(){const e=ut(new Date),t=this.monthDays(),i=Array.from({length:Math.ceil(t.length/7)},(a,s)=>t.slice(s*7,s*7+7)),r=this.weekDays();return l`
       <div class="card" part="calendar">
         <div class="head">
           <button class="nav" type="button" aria-label="Previous" @click=${()=>this.view==="week"?this.move(-7):this.changeMonth(-1)}>
@@ -8259,7 +8403,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <div class="weekdays">${this.weekdayLabels().map(a=>l`<span>${a}</span>`)}</div>
               <div class="grid" role="grid" aria-label=${this.describe()} @keydown=${this.onGridKey}>
                 ${i.map(a=>l`<div class="row" role="row">
-                    ${a.map(s=>{const c=pt(s),p=s.getMonth()!==this.cursor.getMonth(),h=this.eventsOn(c);return l`<button
+                    ${a.map(s=>{const c=ut(s),p=s.getMonth()!==this.cursor.getMonth(),h=this.eventsOn(c);return l`<button
                         class="cell"
                         type="button"
                         role="gridcell"
@@ -8272,12 +8416,12 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                         @click=${()=>this.select(c)}
                       >
                         <span class="day">${s.getDate()}</span>
-                        ${h.slice(0,2).map(k=>l`<span class=${`event ${k.tone??""}`} @click=${u=>{u.stopPropagation(),this.emit("d-event",{event:k})}}>${k.title}</span>`)}
+                        ${h.slice(0,2).map($=>l`<span class=${`event ${$.tone??""}`} @click=${u=>{u.stopPropagation(),this.emit("d-event",{event:$})}}>${$.title}</span>`)}
                         ${h.length>2?l`<span class="more">+${h.length-2} more</span>`:d}
                       </button>`})}
                   </div>`)}
               </div>`:l`<div class="week" role="group" aria-label=${this.describe()} @keydown=${this.onGridKey}>
-              ${r.map(a=>{const s=pt(a),c=this.eventsOn(s);return l`<div class="wcol" data-date=${s} data-today=${s===e?"true":"false"}>
+              ${r.map(a=>{const s=ut(a),c=this.eventsOn(s);return l`<div class="wcol" data-date=${s} data-today=${s===e?"true":"false"}>
                   <div class="whead">
                     <span>${new Intl.DateTimeFormat(this.locale,{weekday:"short"}).format(a)}</span>
                     <span>${a.getDate()}</span>
@@ -8288,7 +8432,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 </div>`})}
             </div>`}
       </div>
-    `}};V.styles=[f,v`
+    `}};U.styles=[m,v`
       :host {
         display: block;
       }
@@ -8523,7 +8667,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           min-height: 180px;
         }
       }
-    `];ce([n()],V.prototype,"value",2);ce([n({reflect:!0})],V.prototype,"view",2);ce([n({attribute:!1})],V.prototype,"events",2);ce([n()],V.prototype,"locale",2);ce([n({type:Boolean,attribute:"show-view-switch"})],V.prototype,"showViewSwitch",2);ce([n({attribute:"month-label"})],V.prototype,"monthLabel",2);ce([n({attribute:"week-label"})],V.prototype,"weekLabel",2);ce([n({attribute:"today-label"})],V.prototype,"todayLabel",2);ce([g()],V.prototype,"cursor",2);ce([g()],V.prototype,"selected",2);V=ce([b("d-calendar")],V);var xn=Object.defineProperty,yn=Object.getOwnPropertyDescriptor,tr=(o,e,t,i)=>{for(var r=i>1?void 0:i?yn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&xn(e,t,r),r};const wn={home:'<path d="M3.5 10.5 12 3.5l8.5 7"></path><path d="M5.5 9.5V20h13V9.5"></path>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path>',users:'<circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"></path><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c2 .5 3.2 1.9 3.5 4.2"></path>',chart:'<path d="M4 20V10M10 20V5M16 20v-7M22 20H2"></path>',settings:'<circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path>',help:'<circle cx="12" cy="12" r="9"></circle><path d="M9.7 9.2a2.4 2.4 0 0 1 4.7.6c0 1.6-2.4 1.8-2.4 3.4"></path><path d="M12 17.2h.01"></path>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>'},$n=o=>{const e=o?wn[o]:void 0;return e?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e}</svg>`:'<span class="dot"></span>'};let Je=class extends m{constructor(){super(...arguments),this.items=[],this.selectedKey="",this.openKeys=[],this.collapsed=!1,this.open=new Set}willUpdate(e){e.has("openKeys")&&(this.open=new Set(this.openKeys))}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({item:s,depth:r,parent:a}),s.children?.length&&this.open.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.items,0),e}toggle(e){if(!e.disabled){if(e.children?.length){const t=new Set(this.open);t.has(e.id)?t.delete(e.id):t.add(e.id),this.open=t,this.openKeys=[...t],this.emit("d-open",{openKeys:this.openKeys});return}this.selectedKey=e.id,this.emit("d-select",{id:e.id,item:e})}}focusRow(e){requestAnimationFrame(()=>this.renderRoot.querySelector(`.row[data-id="${e}"]`)?.focus())}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].item.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].item.id)):e.key==="ArrowRight"?r.item.children?.length&&(e.preventDefault(),this.open.has(r.item.id)?this.focusRow(r.item.children[0].id):this.toggle(r.item)):e.key==="ArrowLeft"?(e.preventDefault(),r.item.children?.length&&this.open.has(r.item.id)?this.toggle(r.item):r.parent&&this.focusRow(r.parent)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.toggle(r.item))}render(){const e=this.flatten();return l`
+    `];ce([n()],U.prototype,"value",2);ce([n({reflect:!0})],U.prototype,"view",2);ce([n({attribute:!1})],U.prototype,"events",2);ce([n()],U.prototype,"locale",2);ce([n({type:Boolean,attribute:"show-view-switch"})],U.prototype,"showViewSwitch",2);ce([n({attribute:"month-label"})],U.prototype,"monthLabel",2);ce([n({attribute:"week-label"})],U.prototype,"weekLabel",2);ce([n({attribute:"today-label"})],U.prototype,"todayLabel",2);ce([b()],U.prototype,"cursor",2);ce([b()],U.prototype,"selected",2);U=ce([f("d-calendar")],U);var kn=Object.defineProperty,zn=Object.getOwnPropertyDescriptor,tr=(o,e,t,i)=>{for(var r=i>1?void 0:i?zn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&kn(e,t,r),r};const Cn={home:'<path d="M3.5 10.5 12 3.5l8.5 7"></path><path d="M5.5 9.5V20h13V9.5"></path>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path>',users:'<circle cx="9" cy="8.5" r="3"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"></path><path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c2 .5 3.2 1.9 3.5 4.2"></path>',chart:'<path d="M4 20V10M10 20V5M16 20v-7M22 20H2"></path>',settings:'<circle cx="12" cy="12" r="3"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"></path>',help:'<circle cx="12" cy="12" r="9"></circle><path d="M9.7 9.2a2.4 2.4 0 0 1 4.7.6c0 1.6-2.4 1.8-2.4 3.4"></path><path d="M12 17.2h.01"></path>',grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>'},Mn=o=>{const e=o?Cn[o]:void 0;return e?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e}</svg>`:'<span class="dot"></span>'};let et=class extends x{constructor(){super(...arguments),this.items=[],this.selectedKey="",this.openKeys=[],this.collapsed=!1,this.open=new Set}willUpdate(e){e.has("openKeys")&&(this.open=new Set(this.openKeys))}flatten(){const e=[],t=(i,r,a)=>{i.forEach(s=>{e.push({item:s,depth:r,parent:a}),s.children?.length&&this.open.has(s.id)&&t(s.children,r+1,s.id)})};return t(this.items,0),e}toggle(e){if(!e.disabled){if(e.children?.length){const t=new Set(this.open);t.has(e.id)?t.delete(e.id):t.add(e.id),this.open=t,this.openKeys=[...t],this.emit("d-open",{openKeys:this.openKeys});return}this.selectedKey=e.id,this.emit("d-select",{id:e.id,item:e})}}focusRow(e){requestAnimationFrame(()=>this.renderRoot.querySelector(`.row[data-id="${e}"]`)?.focus())}onKey(e,t,i){const r=t[i];if(r)if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const a=Math.max(0,Math.min(t.length-1,i+(e.key==="ArrowDown"?1:-1)));this.focusRow(t[a].item.id)}else e.key==="Home"||e.key==="End"?(e.preventDefault(),this.focusRow(t[e.key==="Home"?0:t.length-1].item.id)):e.key==="ArrowRight"?r.item.children?.length&&(e.preventDefault(),this.open.has(r.item.id)?this.focusRow(r.item.children[0].id):this.toggle(r.item)):e.key==="ArrowLeft"?(e.preventDefault(),r.item.children?.length&&this.open.has(r.item.id)?this.toggle(r.item):r.parent&&this.focusRow(r.parent)):(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.toggle(r.item))}render(){const e=this.flatten();return l`
       <div class="menu" role="menu" part="menu">
         ${e.map(({item:t,depth:i},r)=>{const a=!!(t.children?.length&&this.open.has(t.id));return l`<button
             class="row"
@@ -8538,7 +8682,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             @click=${()=>this.toggle(t)}
             @keydown=${s=>this.onKey(s,e,r)}
           >
-            <span class="icon" .innerHTML=${$n(t.icon)}></span>
+            <span class="icon" .innerHTML=${Mn(t.icon)}></span>
             <span class="label">${t.label}</span>
             ${t.badge?l`<span class="badge">${t.badge}</span>`:d}
             ${t.children?.length?l`<span class="chevron">
@@ -8546,7 +8690,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
                 </span>`:d}
           </button>`})}
       </div>
-    `}};Je.styles=[f,v`
+    `}};et.styles=[m,v`
       :host {
         display: block;
         width: var(--menu-width, 220px);
@@ -8644,7 +8788,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([collapsed]) .chevron {
         display: none;
       }
-    `];tr([n({attribute:!1})],Je.prototype,"items",2);tr([n({attribute:"selected-key"})],Je.prototype,"selectedKey",2);tr([n({attribute:!1})],Je.prototype,"openKeys",2);tr([n({type:Boolean,reflect:!0})],Je.prototype,"collapsed",2);tr([g()],Je.prototype,"open",2);Je=tr([b("d-menu")],Je);var kn=Object.defineProperty,zn=Object.getOwnPropertyDescriptor,zr=(o,e,t,i)=>{for(var r=i>1?void 0:i?zn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&kn(e,t,r),r};let $t=class extends m{constructor(){super(...arguments),this.items=[],this.root="",this.offset=16,this.active="",this.scroller=window,this.onScroll=()=>this.measure()}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.bind())}disconnectedCallback(){super.disconnectedCallback(),this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll)}updated(e){e.has("root")&&this.bind()}bind(){this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll);const e=this.root?document.querySelector(this.root):null;this.scroller=e??window,this.scroller.addEventListener("scroll",this.onScroll,{passive:!0}),this.measure()}target(e){const t=this.root?document.querySelector(this.root):null;return(t?t.querySelector(`#${CSS.escape(e)}`):document.getElementById(e))??null}measure(){const e=this.root?document.querySelector(this.root):null,t=e?e.getBoundingClientRect().top:0;let i=this.items[0]?.id??"";for(const r of this.items){const a=this.target(r.id);a&&a.getBoundingClientRect().top-t<=this.offset+24&&(i=r.id)}i!==this.active&&(this.active=i,this.emit("d-change",{id:i}))}go(e){const t=this.target(e.id);if(!t)return;const i=this.root?document.querySelector(this.root):null;i?i.scrollTo({top:t.offsetTop-this.offset,behavior:"smooth"}):window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-this.offset,behavior:"smooth"}),this.active=e.id,this.emit("d-change",{id:e.id})}render(){return l`
+    `];tr([n({attribute:!1})],et.prototype,"items",2);tr([n({attribute:"selected-key"})],et.prototype,"selectedKey",2);tr([n({attribute:!1})],et.prototype,"openKeys",2);tr([n({type:Boolean,reflect:!0})],et.prototype,"collapsed",2);tr([b()],et.prototype,"open",2);et=tr([f("d-menu")],et);var Dn=Object.defineProperty,Sn=Object.getOwnPropertyDescriptor,Mr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Sn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Dn(e,t,r),r};let kt=class extends x{constructor(){super(...arguments),this.items=[],this.root="",this.offset=16,this.active="",this.scroller=window,this.onScroll=()=>this.measure()}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.bind())}disconnectedCallback(){super.disconnectedCallback(),this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll)}updated(e){e.has("root")&&this.bind()}bind(){this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll);const e=this.root?document.querySelector(this.root):null;this.scroller=e??window,this.scroller.addEventListener("scroll",this.onScroll,{passive:!0}),this.measure()}target(e){const t=this.root?document.querySelector(this.root):null;return(t?t.querySelector(`#${CSS.escape(e)}`):document.getElementById(e))??null}measure(){const e=this.root?document.querySelector(this.root):null,t=e?e.getBoundingClientRect().top:0;let i=this.items[0]?.id??"";for(const r of this.items){const a=this.target(r.id);a&&a.getBoundingClientRect().top-t<=this.offset+24&&(i=r.id)}i!==this.active&&(this.active=i,this.emit("d-change",{id:i}))}go(e){const t=this.target(e.id);if(!t)return;const i=this.root?document.querySelector(this.root):null;i?i.scrollTo({top:t.offsetTop-this.offset,behavior:"smooth"}):window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-this.offset,behavior:"smooth"}),this.active=e.id,this.emit("d-change",{id:e.id})}render(){return l`
       <nav class="rail" part="anchor" aria-label="On this page">
         ${this.items.map(e=>l`<a
             href=${`#${e.id}`}
@@ -8654,7 +8798,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
             @click=${t=>{t.preventDefault(),this.go(e)}}
           >${e.label}</a>`)}
       </nav>
-    `}};$t.styles=[f,v`
+    `}};kt.styles=[m,v`
       :host {
         display: block;
       }
@@ -8709,7 +8853,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       a:focus-visible {
         outline-offset: 0;
       }
-    `];zr([n({attribute:!1})],$t.prototype,"items",2);zr([n()],$t.prototype,"root",2);zr([n({type:Number})],$t.prototype,"offset",2);zr([g()],$t.prototype,"active",2);$t=zr([b("d-anchor")],$t);var Cn=Object.defineProperty,Mn=Object.getOwnPropertyDescriptor,lt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Mn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Cn(e,t,r),r};let fe=class extends m{constructor(){super(...arguments),this.target="",this.threshold=240,this.right=24,this.bottom=24,this.contained=!1,this.label="Back to top",this.visible=!1,this.scroller=window,this.onScroll=()=>this.measure()}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.bind())}disconnectedCallback(){super.disconnectedCallback(),this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll)}updated(e){e.has("target")&&this.bind(),(e.has("right")||e.has("bottom"))&&(this.style.setProperty("--right",`${this.right}px`),this.style.setProperty("--bottom",`${this.bottom}px`))}bind(){this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll);const e=this.target?document.querySelector(this.target):null;this.scroller=e??window,this.scroller.addEventListener("scroll",this.onScroll,{passive:!0}),this.measure()}measure(){const e=(this.scroller instanceof Window?window.scrollY:this.scroller.scrollTop)>this.threshold;e!==this.visible&&(this.visible=e,this.toggleAttribute("visible",e))}toTop(){this.scroller.scrollTo({top:0,behavior:"smooth"}),this.emit("d-click",{})}render(){return l`
+    `];Mr([n({attribute:!1})],kt.prototype,"items",2);Mr([n()],kt.prototype,"root",2);Mr([n({type:Number})],kt.prototype,"offset",2);Mr([b()],kt.prototype,"active",2);kt=Mr([f("d-anchor")],kt);var En=Object.defineProperty,An=Object.getOwnPropertyDescriptor,dt=(o,e,t,i)=>{for(var r=i>1?void 0:i?An(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&En(e,t,r),r};let fe=class extends x{constructor(){super(...arguments),this.target="",this.threshold=240,this.right=24,this.bottom=24,this.contained=!1,this.label="Back to top",this.visible=!1,this.scroller=window,this.onScroll=()=>this.measure()}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.bind())}disconnectedCallback(){super.disconnectedCallback(),this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll)}updated(e){e.has("target")&&this.bind(),(e.has("right")||e.has("bottom"))&&(this.style.setProperty("--right",`${this.right}px`),this.style.setProperty("--bottom",`${this.bottom}px`))}bind(){this.scroller.removeEventListener("scroll",this.onScroll),window.removeEventListener("scroll",this.onScroll);const e=this.target?document.querySelector(this.target):null;this.scroller=e??window,this.scroller.addEventListener("scroll",this.onScroll,{passive:!0}),this.measure()}measure(){const e=(this.scroller instanceof Window?window.scrollY:this.scroller.scrollTop)>this.threshold;e!==this.visible&&(this.visible=e,this.toggleAttribute("visible",e))}toTop(){this.scroller.scrollTo({top:0,behavior:"smooth"}),this.emit("d-click",{})}render(){return l`
       <button
         type="button"
         part="button"
@@ -8722,7 +8866,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <path d="M12 19V5M6 11l6-6 6 6"></path>
         </svg>
       </button>
-    `}};fe.styles=[f,v`
+    `}};fe.styles=[m,v`
       :host {
         position: fixed;
         right: var(--right, 24px);
@@ -8770,13 +8914,13 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: opacity var(--ui-duration-fast) linear;
         }
       }
-    `];lt([n()],fe.prototype,"target",2);lt([n({type:Number})],fe.prototype,"threshold",2);lt([n({type:Number})],fe.prototype,"right",2);lt([n({type:Number})],fe.prototype,"bottom",2);lt([n({type:Boolean,reflect:!0})],fe.prototype,"contained",2);lt([n()],fe.prototype,"label",2);lt([g()],fe.prototype,"visible",2);fe=lt([b("d-back-top")],fe);var Dn=Object.defineProperty,Sn=Object.getOwnPropertyDescriptor,$e=(o,e,t,i)=>{for(var r=i>1?void 0:i?Sn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Dn(e,t,r),r};const Hi={plus:'<path d="M12 5v14M5 12h14"></path>',chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3.2A2.5 2.5 0 0 1 4 14.5z"></path>',help:'<circle cx="12" cy="12" r="9"></circle><path d="M9.7 9.2a2.4 2.4 0 0 1 4.7.6c0 1.6-2.4 1.8-2.4 3.4"></path><path d="M12 17.2h.01"></path>',up:'<path d="M12 19V5M6 11l6-6 6 6"></path>',spark:'<path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13 4.5 11l5.6-2z"></path>'};let X=class extends m{constructor(){super(...arguments),this.icon="plus",this.label="",this.description="",this.shape="circle",this.tone="default",this.badge=0,this.fixed=!1,this.right=24,this.bottom=24}updated(e){(e.has("right")||e.has("bottom"))&&(this.style.setProperty("--right",`${this.right}px`),this.style.setProperty("--bottom",`${this.bottom}px`))}render(){const e=Hi[this.icon]??Hi.plus,t=this.badge>99?"99+":String(this.badge),i=this.label||this.description||"Quick action";return l`
+    `];dt([n()],fe.prototype,"target",2);dt([n({type:Number})],fe.prototype,"threshold",2);dt([n({type:Number})],fe.prototype,"right",2);dt([n({type:Number})],fe.prototype,"bottom",2);dt([n({type:Boolean,reflect:!0})],fe.prototype,"contained",2);dt([n()],fe.prototype,"label",2);dt([b()],fe.prototype,"visible",2);fe=dt([f("d-back-top")],fe);var jn=Object.defineProperty,Pn=Object.getOwnPropertyDescriptor,$e=(o,e,t,i)=>{for(var r=i>1?void 0:i?Pn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&jn(e,t,r),r};const Wi={plus:'<path d="M12 5v14M5 12h14"></path>',chat:'<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3.2A2.5 2.5 0 0 1 4 14.5z"></path>',help:'<circle cx="12" cy="12" r="9"></circle><path d="M9.7 9.2a2.4 2.4 0 0 1 4.7.6c0 1.6-2.4 1.8-2.4 3.4"></path><path d="M12 17.2h.01"></path>',up:'<path d="M12 19V5M6 11l6-6 6 6"></path>',spark:'<path d="M12 3.5 13.9 9l5.6 2-5.6 2-1.9 5.5L10.1 13 4.5 11l5.6-2z"></path>'};let W=class extends x{constructor(){super(...arguments),this.icon="plus",this.label="",this.description="",this.shape="circle",this.tone="default",this.badge=0,this.fixed=!1,this.right=24,this.bottom=24}updated(e){(e.has("right")||e.has("bottom"))&&(this.style.setProperty("--right",`${this.right}px`),this.style.setProperty("--bottom",`${this.bottom}px`))}render(){const e=Wi[this.icon]??Wi.plus,t=this.badge>99?"99+":String(this.badge),i=this.label||this.description||"Quick action";return l`
       <button type="button" part="button" aria-label=${this.badge?`${i}, ${t}`:i} @click=${()=>this.emit("d-click",{})}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${e}></svg>
         ${this.badge?l`<span class="badge">${t}</span>`:d}
       </button>
       ${this.description?l`<span class="tip" role="tooltip">${this.description}</span>`:d}
-    `}};X.styles=[f,v`
+    `}};W.styles=[m,v`
       :host {
         position: relative;
         display: inline-flex;
@@ -8873,7 +9017,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           transition: color var(--ui-duration-fast) linear, border-color var(--ui-duration-fast) linear;
         }
       }
-    `];$e([n()],X.prototype,"icon",2);$e([n()],X.prototype,"label",2);$e([n()],X.prototype,"description",2);$e([n({reflect:!0})],X.prototype,"shape",2);$e([n({reflect:!0})],X.prototype,"tone",2);$e([n({type:Number})],X.prototype,"badge",2);$e([n({type:Boolean,reflect:!0})],X.prototype,"fixed",2);$e([n({type:Number})],X.prototype,"right",2);$e([n({type:Number})],X.prototype,"bottom",2);X=$e([b("d-float-button")],X);var jn=Object.defineProperty,An=Object.getOwnPropertyDescriptor,Cr=(o,e,t,i)=>{for(var r=i>1?void 0:i?An(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&jn(e,t,r),r};let kt=class extends m{constructor(){super(...arguments),this.offsetTop=0,this.offsetBottom=-1,this.root="",this.stuck=!1}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.observe())}disconnectedCallback(){super.disconnectedCallback(),this.observer?.disconnect()}updated(e){e.has("root")&&this.observe()}observe(){this.observer?.disconnect();const e=this.renderRoot.querySelector(".sentinel");if(!e||typeof IntersectionObserver>"u")return;const t=this.root?document.querySelector(this.root):null;this.observer=new IntersectionObserver(i=>{const r=!i[0]?.isIntersecting;r!==this.stuck&&(this.stuck=r,this.toggleAttribute("stuck",r),this.emit("d-change",{stuck:r}))},{root:t,threshold:0}),this.observer.observe(e)}render(){const e=this.offsetBottom>=0;return l`
+    `];$e([n()],W.prototype,"icon",2);$e([n()],W.prototype,"label",2);$e([n()],W.prototype,"description",2);$e([n({reflect:!0})],W.prototype,"shape",2);$e([n({reflect:!0})],W.prototype,"tone",2);$e([n({type:Number})],W.prototype,"badge",2);$e([n({type:Boolean,reflect:!0})],W.prototype,"fixed",2);$e([n({type:Number})],W.prototype,"right",2);$e([n({type:Number})],W.prototype,"bottom",2);W=$e([f("d-float-button")],W);var On=Object.defineProperty,Ln=Object.getOwnPropertyDescriptor,Dr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ln(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&On(e,t,r),r};let zt=class extends x{constructor(){super(...arguments),this.offsetTop=0,this.offsetBottom=-1,this.root="",this.stuck=!1}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>this.observe())}disconnectedCallback(){super.disconnectedCallback(),this.observer?.disconnect()}updated(e){e.has("root")&&this.observe()}observe(){this.observer?.disconnect();const e=this.renderRoot.querySelector(".sentinel");if(!e||typeof IntersectionObserver>"u")return;const t=this.root?document.querySelector(this.root):null;this.observer=new IntersectionObserver(i=>{const r=!i[0]?.isIntersecting;r!==this.stuck&&(this.stuck=r,this.toggleAttribute("stuck",r),this.emit("d-change",{stuck:r}))},{root:t,threshold:0}),this.observer.observe(e)}render(){const e=this.offsetBottom>=0;return l`
       <div class="sentinel"></div>
       <div
         class="affix"
@@ -8883,7 +9027,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       >
         <slot></slot>
       </div>
-    `}};kt.styles=[f,v`
+    `}};zt.styles=[m,v`
       :host {
         display: block;
       }
@@ -8905,7 +9049,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         top: auto;
         bottom: var(--bottom-offset, 0px);
       }
-    `];Cr([n({type:Number,attribute:"offset-top"})],kt.prototype,"offsetTop",2);Cr([n({type:Number,attribute:"offset-bottom"})],kt.prototype,"offsetBottom",2);Cr([n()],kt.prototype,"root",2);Cr([g()],kt.prototype,"stuck",2);kt=Cr([b("d-affix")],kt);var Pn=Object.defineProperty,En=Object.getOwnPropertyDescriptor,Ke=(o,e,t,i)=>{for(var r=i>1?void 0:i?En(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Pn(e,t,r),r};let ae=class extends m{constructor(){super(...arguments),this.title="Are you sure?",this.description="",this.confirmText="Confirm",this.cancelText="Cancel",this.placement="bottom",this.danger=!1,this.open=!1,this.shown=!1,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onDocumentKey=e=>{e.key==="Escape"&&this.shown&&this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer),document.removeEventListener("keydown",this.onDocumentKey)}show(){this.shown||(this.shown=!0,this.open=!0,document.addEventListener("pointerdown",this.onDocumentPointer),document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".actions button.primary")?.focus()))}close(){this.shown&&(this.shown=!1,this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),document.removeEventListener("keydown",this.onDocumentKey))}confirm(){this.emit("d-confirm",{}),this.close()}cancel(){this.emit("d-cancel",{}),this.close()}render(){return l`
+    `];Dr([n({type:Number,attribute:"offset-top"})],zt.prototype,"offsetTop",2);Dr([n({type:Number,attribute:"offset-bottom"})],zt.prototype,"offsetBottom",2);Dr([n()],zt.prototype,"root",2);Dr([b()],zt.prototype,"stuck",2);zt=Dr([f("d-affix")],zt);var Bn=Object.defineProperty,Rn=Object.getOwnPropertyDescriptor,Fe=(o,e,t,i)=>{for(var r=i>1?void 0:i?Rn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Bn(e,t,r),r};let ae=class extends x{constructor(){super(...arguments),this.title="Are you sure?",this.description="",this.confirmText="Confirm",this.cancelText="Cancel",this.placement="bottom",this.danger=!1,this.open=!1,this.shown=!1,this.onDocumentPointer=e=>{e.composedPath().includes(this)||this.close()},this.onDocumentKey=e=>{e.key==="Escape"&&this.shown&&this.close()}}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("pointerdown",this.onDocumentPointer),document.removeEventListener("keydown",this.onDocumentKey)}show(){this.shown||(this.shown=!0,this.open=!0,document.addEventListener("pointerdown",this.onDocumentPointer),document.addEventListener("keydown",this.onDocumentKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".actions button.primary")?.focus()))}close(){this.shown&&(this.shown=!1,this.open=!1,document.removeEventListener("pointerdown",this.onDocumentPointer),document.removeEventListener("keydown",this.onDocumentKey))}confirm(){this.emit("d-confirm",{}),this.close()}cancel(){this.emit("d-cancel",{}),this.close()}render(){return l`
       <span class="trigger" @click=${this.show}><slot></slot></span>
       ${this.shown?l`<div class="panel" role="alertdialog" aria-label=${this.title} data-placement=${this.placement} part="panel">
             <span class="title">
@@ -8920,7 +9064,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               <button class="primary" type="button" @click=${this.confirm}>${this.confirmText}</button>
             </div>
           </div>`:d}
-    `}};ae.styles=[f,v`
+    `}};ae.styles=[m,v`
       :host {
         position: relative;
         display: inline-block;
@@ -9036,10 +9180,10 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];Ke([n()],ae.prototype,"title",2);Ke([n()],ae.prototype,"description",2);Ke([n({attribute:"confirm-text"})],ae.prototype,"confirmText",2);Ke([n({attribute:"cancel-text"})],ae.prototype,"cancelText",2);Ke([n({reflect:!0})],ae.prototype,"placement",2);Ke([n({type:Boolean,reflect:!0})],ae.prototype,"danger",2);Ke([n({type:Boolean,reflect:!0})],ae.prototype,"open",2);Ke([g()],ae.prototype,"shown",2);ae=Ke([b("d-popconfirm")],ae);var On=Object.defineProperty,Ln=Object.getOwnPropertyDescriptor,go=o=>{throw TypeError(o)},$i=(o,e,t,i)=>{for(var r=i>1?void 0:i?Ln(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&On(e,t,r),r},bo=(o,e,t)=>e.has(o)||go("Cannot "+t),qe=(o,e,t)=>(bo(o,e,"read from private field"),t?t.call(o):e.get(o)),Ui=(o,e,t)=>e.has(o)?go("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),Bn=(o,e,t,i)=>(bo(o,e,"write to private field"),e.set(o,t),t),_n=(o,e,t,i)=>({set _(r){Bn(o,e,r)},get _(){return qe(o,e,i)}}),di,De;const Rn={info:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path>',success:'<circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12 2.3 2.3 4.7-4.8"></path>',warning:'<path d="M12 3.5 21 20H3z"></path><path d="M12 9.5v4.5M12 17.2h.01"></path>',danger:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 16h.01"></path>'};let fr=class extends m{constructor(){super(...arguments),this.inline=!1,this.items=[],Ui(this,di,1),Ui(this,De,new Map)}push(e){const t=_n(this,di)._++,i=e.duration??5e3,r=[...this.items,{id:t,title:e.title,description:e.description??"",tone:e.tone??"info",duration:i,action:e.action??""}];return r.length>3&&r.splice(0,r.length-3).forEach(a=>{const s=qe(this,De).get(a.id);s&&window.clearTimeout(s),qe(this,De).delete(a.id)}),this.items=r,i>0&&qe(this,De).set(t,window.setTimeout(()=>this.dismiss(t),i)),t}dismiss(e){const t=qe(this,De).get(e);t&&window.clearTimeout(t),qe(this,De).delete(e),this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(i=>i.id!==e)},180),this.emit("d-close",{id:e})}disconnectedCallback(){super.disconnectedCallback(),qe(this,De).forEach(e=>window.clearTimeout(e)),qe(this,De).clear()}render(){return l`
+    `];Fe([n()],ae.prototype,"title",2);Fe([n()],ae.prototype,"description",2);Fe([n({attribute:"confirm-text"})],ae.prototype,"confirmText",2);Fe([n({attribute:"cancel-text"})],ae.prototype,"cancelText",2);Fe([n({reflect:!0})],ae.prototype,"placement",2);Fe([n({type:Boolean,reflect:!0})],ae.prototype,"danger",2);Fe([n({type:Boolean,reflect:!0})],ae.prototype,"open",2);Fe([b()],ae.prototype,"shown",2);ae=Fe([f("d-popconfirm")],ae);var _n=Object.defineProperty,Tn=Object.getOwnPropertyDescriptor,xo=o=>{throw TypeError(o)},Ci=(o,e,t,i)=>{for(var r=i>1?void 0:i?Tn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&_n(e,t,r),r},yo=(o,e,t)=>e.has(o)||xo("Cannot "+t),He=(o,e,t)=>(yo(o,e,"read from private field"),t?t.call(o):e.get(o)),Xi=(o,e,t)=>e.has(o)?xo("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(o):e.set(o,t),Fn=(o,e,t,i)=>(yo(o,e,"write to private field"),e.set(o,t),t),Kn=(o,e,t,i)=>({set _(r){Fn(o,e,r)},get _(){return He(o,e,i)}}),ui,De;const Nn={info:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5M12 8h.01"></path>',success:'<circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12 2.3 2.3 4.7-4.8"></path>',warning:'<path d="M12 3.5 21 20H3z"></path><path d="M12 9.5v4.5M12 17.2h.01"></path>',danger:'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 8v4.5M12 16h.01"></path>'};let xr=class extends x{constructor(){super(...arguments),this.inline=!1,this.items=[],Xi(this,ui,1),Xi(this,De,new Map)}push(e){const t=Kn(this,ui)._++,i=e.duration??5e3,r=[...this.items,{id:t,title:e.title,description:e.description??"",tone:e.tone??"info",duration:i,action:e.action??""}];return r.length>3&&r.splice(0,r.length-3).forEach(a=>{const s=He(this,De).get(a.id);s&&window.clearTimeout(s),He(this,De).delete(a.id)}),this.items=r,i>0&&He(this,De).set(t,window.setTimeout(()=>this.dismiss(t),i)),t}dismiss(e){const t=He(this,De).get(e);t&&window.clearTimeout(t),He(this,De).delete(e),this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(i=>i.id!==e)},180),this.emit("d-close",{id:e})}disconnectedCallback(){super.disconnectedCallback(),He(this,De).forEach(e=>window.clearTimeout(e)),He(this,De).clear()}render(){return l`
       ${this.items.map(e=>l`<div class=${`card ${e.tone}`} data-id=${e.id} role="alert">
           <span class="icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${Rn[e.tone]}></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${Nn[e.tone]}></svg>
           </span>
           <span class="body">
             <span class="title">${e.title}</span>
@@ -9051,7 +9195,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           </button>
           ${e.duration>0?l`<span class="progress" style=${`animation-duration:${e.duration}ms`} aria-hidden="true"></span>`:d}
         </div>`)}
-    `}};di=new WeakMap;De=new WeakMap;fr.styles=[f,v`
+    `}};ui=new WeakMap;De=new WeakMap;xr.styles=[m,v`
       :host {
         position: fixed;
         top: 20px;
@@ -9193,16 +9337,16 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation-duration: 0.01ms;
         }
       }
-    `];$i([n({type:Boolean,reflect:!0})],fr.prototype,"inline",2);$i([g()],fr.prototype,"items",2);fr=$i([b("d-notification")],fr);var Tn=Object.defineProperty,Fn=Object.getOwnPropertyDescriptor,Qr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Fn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Tn(e,t,r),r};const Kn={success:'<path d="m7 12.5 3.4 3.4L17.5 8.5"></path>',error:'<path d="M8.5 8.5l7 7M15.5 8.5l-7 7"></path>',warning:'<path d="M12 7.5v5M12 16h.01"></path>',info:'<path d="M12 11v5.5M12 7.8h.01"></path>'};let Yt=class extends m{constructor(){super(...arguments),this.status="info",this.title="",this.description=""}render(){return l`
+    `];Ci([n({type:Boolean,reflect:!0})],xr.prototype,"inline",2);Ci([b()],xr.prototype,"items",2);xr=Ci([f("d-notification")],xr);var In=Object.defineProperty,qn=Object.getOwnPropertyDescriptor,ei=(o,e,t,i)=>{for(var r=i>1?void 0:i?qn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&In(e,t,r),r};const Hn={success:'<path d="m7 12.5 3.4 3.4L17.5 8.5"></path>',error:'<path d="M8.5 8.5l7 7M15.5 8.5l-7 7"></path>',warning:'<path d="M12 7.5v5M12 16h.01"></path>',info:'<path d="M12 11v5.5M12 7.8h.01"></path>'};let Yt=class extends x{constructor(){super(...arguments),this.status="info",this.title="",this.description=""}render(){return l`
       <div class=${`wrap ${this.status}`} part="result" role="status">
         <span class="badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${Kn[this.status]}></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" .innerHTML=${Hn[this.status]}></svg>
         </span>
         <h2 class="title">${this.title}</h2>
         ${this.description?l`<p class="desc">${this.description}</p>`:""}
         <div class="extra"><slot></slot></div>
       </div>
-    `}};Yt.styles=[f,v`
+    `}};Yt.styles=[m,v`
       :host {
         display: block;
       }
@@ -9265,7 +9409,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .extra:empty {
         display: none;
       }
-    `];Qr([n({reflect:!0})],Yt.prototype,"status",2);Qr([n()],Yt.prototype,"title",2);Qr([n()],Yt.prototype,"description",2);Yt=Qr([b("d-result")],Yt);var Nn=Object.defineProperty,In=Object.getOwnPropertyDescriptor,rr=(o,e,t,i)=>{for(var r=i>1?void 0:i?In(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Nn(e,t,r),r};let et=class extends m{constructor(){super(...arguments),this.size=20,this.label="",this.tip="",this.tone="accent",this.spinning=!1}render(){return this.spinning?l`
+    `];ei([n({reflect:!0})],Yt.prototype,"status",2);ei([n()],Yt.prototype,"title",2);ei([n()],Yt.prototype,"description",2);Yt=ei([f("d-result")],Yt);var Un=Object.defineProperty,Vn=Object.getOwnPropertyDescriptor,rr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Vn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Un(e,t,r),r};let tt=class extends x{constructor(){super(...arguments),this.size=20,this.label="",this.tip="",this.tone="accent",this.spinning=!1}render(){return this.spinning?l`
         <slot></slot>
         <span class="overlay" role="status" aria-live="polite">
           <span class="ring" style=${`--size:${this.size}px`}></span>
@@ -9276,7 +9420,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         <span class="ring"></span>
         ${this.label?l`<span class="label">${this.label}</span>`:d}
       </span>
-    `}};et.styles=[f,v`
+    `}};tt.styles=[m,v`
       :host {
         display: inline-block;
         position: relative;
@@ -9332,7 +9476,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation-duration: 2.4s;
         }
       }
-    `];rr([n({type:Number})],et.prototype,"size",2);rr([n()],et.prototype,"label",2);rr([n()],et.prototype,"tip",2);rr([n({reflect:!0})],et.prototype,"tone",2);rr([n({type:Boolean,reflect:!0})],et.prototype,"spinning",2);et=rr([b("d-spin")],et);var qn=Object.defineProperty,Hn=Object.getOwnPropertyDescriptor,J=(o,e,t,i)=>{for(var r=i>1?void 0:i?Hn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&qn(e,t,r),r};let N=class extends m{constructor(){super(...arguments),this.steps=[],this.skipLabel="Skip",this.backLabel="Back",this.nextLabel="Next",this.doneLabel="Done",this.open=!1,this.current=0,this.index=0,this.box=null,this.panelTop=0,this.panelLeft=0,this.returnFocus=null,this.scrollLocked=!1,this.measure=()=>{if(!this.open)return;const e=this.steps[this.index];if(!e)return;const t=document.querySelector(e.target);if(!t){this.box=null,this.panelLeft=Math.max(12,(window.innerWidth-300)/2),this.panelTop=Math.max(12,(window.innerHeight-170)/2);return}const i=t.getBoundingClientRect();this.box={top:i.top-4,left:i.left-4,width:i.width+8,height:i.height+8};const r=e.placement??"bottom",a=300,s=168;let c=i.left+i.width/2-a/2,p=i.bottom+12;r==="top"&&(p=i.top-s-12),r==="left"&&(c=i.left-a-12,p=i.top+i.height/2-s/2),r==="right"&&(c=i.right+12,p=i.top+i.height/2-s/2),p+s>window.innerHeight-12&&(p=Math.max(12,i.top-s-12)),this.panelLeft=Math.max(12,Math.min(window.innerWidth-a-12,c)),this.panelTop=Math.max(12,Math.min(window.innerHeight-s-12,p))},this.onKey=e=>{if(this.open){if(e.key==="Escape"){this.close();return}qr(e,this),e.key==="ArrowRight"?this.next():e.key==="ArrowLeft"&&this.prev()}}}willUpdate(e){e.has("current")&&(this.index=Math.max(0,Math.min(this.steps.length-1,this.current))),(e.has("open")||e.has("current"))&&requestAnimationFrame(()=>this.measure())}connectedCallback(){super.connectedCallback(),window.addEventListener("resize",this.measure),window.addEventListener("scroll",this.measure,!0),document.addEventListener("keydown",this.onKey)}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("resize",this.measure),window.removeEventListener("scroll",this.measure,!0),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(Ye(),this.scrollLocked=!1)}updated(e){e.has("open")&&(this.open?(this.returnFocus=mr(),Ur(),this.scrollLocked=!0,requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(this.scrollLocked&&(Ye(),this.scrollLocked=!1),Hr(this.returnFocus),this.returnFocus=null))}go(e){const t=Math.max(0,Math.min(this.steps.length-1,e));this.index=t,this.current=t,this.emit("d-change",{current:t,step:this.steps[t]}),requestAnimationFrame(()=>this.measure())}next(){this.index>=this.steps.length-1?this.close():this.go(this.index+1)}prev(){this.go(this.index-1)}close(){this.open=!1,this.emit("d-close",{})}render(){if(!this.open)return d;const e=this.steps[this.index];return e?l`
+    `];rr([n({type:Number})],tt.prototype,"size",2);rr([n()],tt.prototype,"label",2);rr([n()],tt.prototype,"tip",2);rr([n({reflect:!0})],tt.prototype,"tone",2);rr([n({type:Boolean,reflect:!0})],tt.prototype,"spinning",2);tt=rr([f("d-spin")],tt);var Yn=Object.defineProperty,Wn=Object.getOwnPropertyDescriptor,J=(o,e,t,i)=>{for(var r=i>1?void 0:i?Wn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Yn(e,t,r),r};let F=class extends x{constructor(){super(...arguments),this.steps=[],this.skipLabel="Skip",this.backLabel="Back",this.nextLabel="Next",this.doneLabel="Done",this.open=!1,this.current=0,this.index=0,this.box=null,this.panelTop=0,this.panelLeft=0,this.returnFocus=null,this.scrollLocked=!1,this.measure=()=>{if(!this.open)return;const e=this.steps[this.index];if(!e)return;const t=document.querySelector(e.target);if(!t){this.box=null,this.panelLeft=Math.max(12,(window.innerWidth-300)/2),this.panelTop=Math.max(12,(window.innerHeight-170)/2);return}const i=t.getBoundingClientRect();this.box={top:i.top-4,left:i.left-4,width:i.width+8,height:i.height+8};const r=e.placement??"bottom",a=300,s=168;let c=i.left+i.width/2-a/2,p=i.bottom+12;r==="top"&&(p=i.top-s-12),r==="left"&&(c=i.left-a-12,p=i.top+i.height/2-s/2),r==="right"&&(c=i.right+12,p=i.top+i.height/2-s/2),p+s>window.innerHeight-12&&(p=Math.max(12,i.top-s-12)),this.panelLeft=Math.max(12,Math.min(window.innerWidth-a-12,c)),this.panelTop=Math.max(12,Math.min(window.innerHeight-s-12,p))},this.onKey=e=>{if(this.open){if(e.key==="Escape"){this.close();return}Vr(e,this),e.key==="ArrowRight"?this.next():e.key==="ArrowLeft"&&this.prev()}}}willUpdate(e){e.has("current")&&(this.index=Math.max(0,Math.min(this.steps.length-1,this.current))),(e.has("open")||e.has("current"))&&requestAnimationFrame(()=>this.measure())}connectedCallback(){super.connectedCallback(),window.addEventListener("resize",this.measure),window.addEventListener("scroll",this.measure,!0),document.addEventListener("keydown",this.onKey)}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("resize",this.measure),window.removeEventListener("scroll",this.measure,!0),document.removeEventListener("keydown",this.onKey),this.scrollLocked&&(We(),this.scrollLocked=!1)}updated(e){e.has("open")&&(this.open?(this.returnFocus=yr(),Wr(),this.scrollLocked=!0,requestAnimationFrame(()=>this.renderRoot.querySelector(".panel")?.focus())):(this.scrollLocked&&(We(),this.scrollLocked=!1),Yr(this.returnFocus),this.returnFocus=null))}go(e){const t=Math.max(0,Math.min(this.steps.length-1,e));this.index=t,this.current=t,this.emit("d-change",{current:t,step:this.steps[t]}),requestAnimationFrame(()=>this.measure())}next(){this.index>=this.steps.length-1?this.close():this.go(this.index+1)}prev(){this.go(this.index-1)}close(){this.open=!1,this.emit("d-close",{})}render(){if(!this.open)return d;const e=this.steps[this.index];return e?l`
       ${this.box?l`<div class="spot" style=${`top:${this.box.top}px;left:${this.box.left}px;width:${this.box.width}px;height:${this.box.height}px`}></div>`:d}
       <div class="panel" role="dialog" aria-modal="true" aria-label=${e.title} tabindex="-1" style=${`top:${this.panelTop}px;left:${this.panelLeft}px`}>
         <div class="head">
@@ -9350,7 +9494,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           <button class="btn primary" type="button" @click=${this.next}>${this.index===this.steps.length-1?this.doneLabel:this.nextLabel}</button>
         </div>
       </div>
-    `:d}};N.styles=[f,v`
+    `:d}};F.styles=[m,v`
       :host {
         display: contents;
       }
@@ -9483,14 +9627,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           animation: none;
         }
       }
-    `];J([n({attribute:!1})],N.prototype,"steps",2);J([n({attribute:"skip-label"})],N.prototype,"skipLabel",2);J([n({attribute:"back-label"})],N.prototype,"backLabel",2);J([n({attribute:"next-label"})],N.prototype,"nextLabel",2);J([n({attribute:"done-label"})],N.prototype,"doneLabel",2);J([n({type:Boolean,reflect:!0})],N.prototype,"open",2);J([n({type:Number})],N.prototype,"current",2);J([g()],N.prototype,"index",2);J([g()],N.prototype,"box",2);J([g()],N.prototype,"panelTop",2);J([g()],N.prototype,"panelLeft",2);N=J([b("d-tour")],N);var Un=Object.defineProperty,Vn=Object.getOwnPropertyDescriptor,Mr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Vn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Un(e,t,r),r};let zt=class extends m{constructor(){super(...arguments),this.direction="horizontal",this.align="center",this.wrap=!1,this.size="md"}gapValue(){if(typeof this.size=="number")return`${this.size}px`;const e={sm:"var(--ui-space-2)",md:"var(--ui-space-3)",lg:"var(--ui-space-4)"};return e[this.size]??e.md}render(){return l`
+    `];J([n({attribute:!1})],F.prototype,"steps",2);J([n({attribute:"skip-label"})],F.prototype,"skipLabel",2);J([n({attribute:"back-label"})],F.prototype,"backLabel",2);J([n({attribute:"next-label"})],F.prototype,"nextLabel",2);J([n({attribute:"done-label"})],F.prototype,"doneLabel",2);J([n({type:Boolean,reflect:!0})],F.prototype,"open",2);J([n({type:Number})],F.prototype,"current",2);J([b()],F.prototype,"index",2);J([b()],F.prototype,"box",2);J([b()],F.prototype,"panelTop",2);J([b()],F.prototype,"panelLeft",2);F=J([f("d-tour")],F);var Xn=Object.defineProperty,Gn=Object.getOwnPropertyDescriptor,Sr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Gn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Xn(e,t,r),r};let Ct=class extends x{constructor(){super(...arguments),this.direction="horizontal",this.align="center",this.wrap=!1,this.size="md"}gapValue(){if(typeof this.size=="number")return`${this.size}px`;const e={sm:"var(--ui-space-2)",md:"var(--ui-space-3)",lg:"var(--ui-space-4)"};return e[this.size]??e.md}render(){return l`
       <div
         class="space align-${this.align} ${this.direction==="vertical"?"vertical":""} ${this.wrap?"wrap":""}"
         style="gap:${this.gapValue()}"
       >
         <slot></slot>
       </div>
-    `}};zt.styles=[f,v`
+    `}};Ct.styles=[m,v`
       :host {
         display: inline-flex;
         max-width: 100%;
@@ -9517,14 +9661,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .space.align-baseline {
         align-items: baseline;
       }
-    `];Mr([n({type:String,reflect:!0})],zt.prototype,"direction",2);Mr([n({type:String,attribute:"align"})],zt.prototype,"align",2);Mr([n({type:Boolean,reflect:!0})],zt.prototype,"wrap",2);Mr([n({attribute:!1})],zt.prototype,"size",2);zt=Mr([b("d-space")],zt);var Yn=Object.defineProperty,Wn=Object.getOwnPropertyDescriptor,Et=(o,e,t,i)=>{for(var r=i>1?void 0:i?Wn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Yn(e,t,r),r};let Le=class extends m{constructor(){super(...arguments),this.direction="row",this.align="center",this.justify="start",this.wrap=!1,this.inline=!1,this.gap="md"}gapValue(){if(typeof this.gap=="number")return`${this.gap}px`;const o={none:"0px",xs:"var(--ui-space-1)",sm:"var(--ui-space-2)",md:"var(--ui-space-3)",lg:"var(--ui-space-4)"};return o[this.gap]??o.md}render(){return l`
+    `];Sr([n({type:String,reflect:!0})],Ct.prototype,"direction",2);Sr([n({type:String,attribute:"align"})],Ct.prototype,"align",2);Sr([n({type:Boolean,reflect:!0})],Ct.prototype,"wrap",2);Sr([n({attribute:!1})],Ct.prototype,"size",2);Ct=Sr([f("d-space")],Ct);var Qn=Object.defineProperty,Zn=Object.getOwnPropertyDescriptor,Pt=(o,e,t,i)=>{for(var r=i>1?void 0:i?Zn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Qn(e,t,r),r};let Oe=class extends x{constructor(){super(...arguments),this.direction="row",this.align="center",this.justify="start",this.wrap=!1,this.inline=!1,this.gap="md"}gapValue(){if(typeof this.gap=="number")return`${this.gap}px`;const o={none:"0px",xs:"var(--ui-space-1)",sm:"var(--ui-space-2)",md:"var(--ui-space-3)",lg:"var(--ui-space-4)"};return o[this.gap]??o.md}render(){return l`
       <div
         class="flex ${this.direction} align-${this.align} justify-${this.justify} ${this.wrap?"wrap":""} ${this.inline?"inline":""}"
         style="gap:${this.gapValue()}"
       >
         <slot></slot>
       </div>
-    `}};Le.styles=[f,v`
+    `}};Oe.styles=[m,v`
       :host {
         display: block;
       }
@@ -9574,14 +9718,14 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .flex.justify-around {
         justify-content: space-around;
       }
-    `];Et([n({type:String,reflect:!0})],Le.prototype,"direction",2);Et([n({type:String})],Le.prototype,"align",2);Et([n({type:String})],Le.prototype,"justify",2);Et([n({type:Boolean,reflect:!0})],Le.prototype,"wrap",2);Et([n({type:Boolean,reflect:!0})],Le.prototype,"inline",2);Et([n({attribute:!1})],Le.prototype,"gap",2);Le=Et([b("d-flex")],Le);var Xn=Object.defineProperty,Gn=Object.getOwnPropertyDescriptor,ir=(o,e,t,i)=>{for(var r=i>1?void 0:i?Gn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Xn(e,t,r),r};let tt=class extends m{constructor(){super(...arguments),this.columns=0,this.minColumn="200px",this.gap="var(--ui-space-4)",this.dense=!1,this.fill=!1}template(){if(this.columns>0)return`repeat(${Math.min(12,this.columns)}, minmax(0, 1fr))`;const e=`minmax(min(${this.minColumn}, 100%), 1fr)`;return`repeat(${this.fill?"auto-fill":"auto-fit"}, ${e})`}render(){const e=typeof this.gap=="number"?`${this.gap}px`:this.gap;return l`
+    `];Pt([n({type:String,reflect:!0})],Oe.prototype,"direction",2);Pt([n({type:String})],Oe.prototype,"align",2);Pt([n({type:String})],Oe.prototype,"justify",2);Pt([n({type:Boolean,reflect:!0})],Oe.prototype,"wrap",2);Pt([n({type:Boolean,reflect:!0})],Oe.prototype,"inline",2);Pt([n({attribute:!1})],Oe.prototype,"gap",2);Oe=Pt([f("d-flex")],Oe);var Jn=Object.defineProperty,el=Object.getOwnPropertyDescriptor,ir=(o,e,t,i)=>{for(var r=i>1?void 0:i?el(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Jn(e,t,r),r};let rt=class extends x{constructor(){super(...arguments),this.columns=0,this.minColumn="200px",this.gap="var(--ui-space-4)",this.dense=!1,this.fill=!1}template(){if(this.columns>0)return`repeat(${Math.min(12,this.columns)}, minmax(0, 1fr))`;const e=`minmax(min(${this.minColumn}, 100%), 1fr)`;return`repeat(${this.fill?"auto-fill":"auto-fit"}, ${e})`}render(){const e=typeof this.gap=="number"?`${this.gap}px`:this.gap;return l`
       <div
         class="grid ${this.dense?"dense":""}"
         style="grid-template-columns:${this.template()};gap:${e}"
       >
         <slot></slot>
       </div>
-    `}};tt.styles=[f,v`
+    `}};rt.styles=[m,v`
       :host {
         display: block;
       }
@@ -9592,11 +9736,11 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .grid.dense {
         grid-auto-flow: dense;
       }
-    `];ir([n({type:Number})],tt.prototype,"columns",2);ir([n({type:String,attribute:"min-column"})],tt.prototype,"minColumn",2);ir([n({attribute:!1})],tt.prototype,"gap",2);ir([n({type:Boolean,reflect:!0})],tt.prototype,"dense",2);ir([n({type:Boolean,attribute:"fill"})],tt.prototype,"fill",2);tt=ir([b("d-grid")],tt);var Qn=Object.defineProperty,Zn=Object.getOwnPropertyDescriptor,Dr=(o,e,t,i)=>{for(var r=i>1?void 0:i?Zn(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Qn(e,t,r),r};let Ct=class extends m{constructor(){super(...arguments),this.type="horizontal",this.align="center",this.dashed=!1,this.inset=!1,this.hasLabel=!1}connectedCallback(){super.connectedCallback(),this.hasLabel=!!this.textContent?.trim().length,this.hasLabel?this.setAttribute("data-plain",""):this.removeAttribute("data-plain")}render(){return l`
+    `];ir([n({type:Number})],rt.prototype,"columns",2);ir([n({type:String,attribute:"min-column"})],rt.prototype,"minColumn",2);ir([n({attribute:!1})],rt.prototype,"gap",2);ir([n({type:Boolean,reflect:!0})],rt.prototype,"dense",2);ir([n({type:Boolean,attribute:"fill"})],rt.prototype,"fill",2);rt=ir([f("d-grid")],rt);var tl=Object.defineProperty,rl=Object.getOwnPropertyDescriptor,Er=(o,e,t,i)=>{for(var r=i>1?void 0:i?rl(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&tl(e,t,r),r};let Mt=class extends x{constructor(){super(...arguments),this.type="horizontal",this.align="center",this.dashed=!1,this.inset=!1,this.hasLabel=!1}connectedCallback(){super.connectedCallback(),this.hasLabel=!!this.textContent?.trim().length,this.hasLabel?this.setAttribute("data-plain",""):this.removeAttribute("data-plain")}render(){return l`
       <div class="line ${this.dashed?"dashed":""} ${this.align}" role="separator" aria-orientation=${this.type}>
         ${this.hasLabel?l`<span class="label"><slot></slot></span>`:d}
       </div>
-    `}};Ct.styles=[f,v`
+    `}};Mt.styles=[m,v`
       :host {
         display: block;
       }
@@ -9663,7 +9807,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       :host([inset]) {
         padding-inline: var(--ui-space-4);
       }
-    `];Dr([n({type:String,reflect:!0})],Ct.prototype,"type",2);Dr([n({type:String,reflect:!0})],Ct.prototype,"align",2);Dr([n({type:Boolean,reflect:!0})],Ct.prototype,"dashed",2);Dr([n({type:Boolean,reflect:!0})],Ct.prototype,"inset",2);Ct=Dr([b("d-divider")],Ct);var Jn=Object.defineProperty,el=Object.getOwnPropertyDescriptor,I=(o,e,t,i)=>{for(var r=i>1?void 0:i?el(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&Jn(e,t,r),r};let _=class extends m{constructor(){super(...arguments),this.items=[],this.value=[],this.leftTitle="Available",this.rightTitle="Selected",this.searchPlaceholder="Search",this.emptyText="No items",this.searchable=!0,this.showCount=!0,this.disabled=!1,this.leftQuery="",this.rightQuery="",this.leftChecked=[],this.rightChecked=[]}source(){return this.items.filter(o=>!this.value.includes(o.key))}target(){return this.items.filter(o=>this.value.includes(o.key))}toggle(o,e){return o.includes(e)?o.filter(t=>t!==e):[...o,e]}move(o,e){if(this.disabled||o.length===0)return;const t=e?[...this.value,...o.filter(i=>!this.value.includes(i))]:this.value.filter(i=>!o.includes(i));this.value=t,this.leftChecked=[],this.rightChecked=[],this.emit("d-change",{value:t,moved:o,direction:e?"right":"left"})}renderPanel(o,e,t,i,r){const a=e.filter(p=>p.label.toLowerCase().includes(t.toLowerCase())),s=a.filter(p=>!p.disabled),c=s.length>0&&s.every(p=>i.includes(p.key));return l`
+    `];Er([n({type:String,reflect:!0})],Mt.prototype,"type",2);Er([n({type:String,reflect:!0})],Mt.prototype,"align",2);Er([n({type:Boolean,reflect:!0})],Mt.prototype,"dashed",2);Er([n({type:Boolean,reflect:!0})],Mt.prototype,"inset",2);Mt=Er([f("d-divider")],Mt);var il=Object.defineProperty,ol=Object.getOwnPropertyDescriptor,K=(o,e,t,i)=>{for(var r=i>1?void 0:i?ol(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&il(e,t,r),r};let O=class extends x{constructor(){super(...arguments),this.items=[],this.value=[],this.leftTitle="Available",this.rightTitle="Selected",this.searchPlaceholder="Search",this.emptyText="No items",this.searchable=!0,this.showCount=!0,this.disabled=!1,this.leftQuery="",this.rightQuery="",this.leftChecked=[],this.rightChecked=[]}source(){return this.items.filter(o=>!this.value.includes(o.key))}target(){return this.items.filter(o=>this.value.includes(o.key))}toggle(o,e){return o.includes(e)?o.filter(t=>t!==e):[...o,e]}move(o,e){if(this.disabled||o.length===0)return;const t=e?[...this.value,...o.filter(i=>!this.value.includes(i))]:this.value.filter(i=>!o.includes(i));this.value=t,this.leftChecked=[],this.rightChecked=[],this.emit("d-change",{value:t,moved:o,direction:e?"right":"left"})}renderPanel(o,e,t,i,r){const a=e.filter(p=>p.label.toLowerCase().includes(t.toLowerCase())),s=a.filter(p=>!p.disabled),c=s.length>0&&s.every(p=>i.includes(p.key));return l`
       <section class="panel" aria-label=${r}>
         <header class="panel-head">
           <label class="row" style="min-height:0;padding:0;gap:8px;cursor:pointer">
@@ -9672,7 +9816,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               .checked=${c}
               ?disabled=${this.disabled||s.length===0}
               aria-label=${`${r}: select all`}
-              @change=${p=>{const h=p.target.checked,k=s.map(u=>u.key);o==="left"?this.leftChecked=h?k:[]:this.rightChecked=h?k:[]}}
+              @change=${p=>{const h=p.target.checked,$=s.map(u=>u.key);o==="left"?this.leftChecked=h?$:[]:this.rightChecked=h?$:[]}}
             />
             ${r}
           </label>
@@ -9731,7 +9875,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         </div>
         ${this.renderPanel("right",e,this.rightQuery,this.rightChecked,this.rightTitle)}
       </div>
-    `}};_.styles=[f,v`
+    `}};O.styles=[m,v`
       :host {
         display: block;
       }
@@ -9890,7 +10034,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           height: 210px;
         }
       }
-    `];I([n({attribute:!1})],_.prototype,"items",2);I([n({attribute:!1})],_.prototype,"value",2);I([n({type:String,attribute:"left-title"})],_.prototype,"leftTitle",2);I([n({type:String,attribute:"right-title"})],_.prototype,"rightTitle",2);I([n({attribute:"search-placeholder"})],_.prototype,"searchPlaceholder",2);I([n({attribute:"empty-text"})],_.prototype,"emptyText",2);I([n({type:Boolean})],_.prototype,"searchable",2);I([n({type:Boolean,attribute:"show-count"})],_.prototype,"showCount",2);I([n({type:Boolean,reflect:!0})],_.prototype,"disabled",2);I([g()],_.prototype,"leftQuery",2);I([g()],_.prototype,"rightQuery",2);I([g()],_.prototype,"leftChecked",2);I([g()],_.prototype,"rightChecked",2);_=I([b("d-transfer")],_);var tl=Object.defineProperty,rl=Object.getOwnPropertyDescriptor,or=(o,e,t,i)=>{for(var r=i>1?void 0:i?rl(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&tl(e,t,r),r};let rt=class extends m{constructor(){super(...arguments),this.orientation="horizontal",this.value=50,this.min=15,this.max=85,this.disabled=!1,this.dragging=!1,this.ratio=50,this.onPointerMove=e=>{if(!this.dragging)return;const t=this.renderRoot.querySelector(".split");if(!t)return;const i=t.getBoundingClientRect(),r=this.orientation==="horizontal"?(e.clientX-i.left)/i.width*100:(e.clientY-i.top)/i.height*100;this.apply(r)},this.stopDrag=()=>{this.dragging&&(this.dragging=!1,this.renderRoot.querySelector(".handle")?.removeAttribute("data-active"),window.removeEventListener("pointermove",this.onPointerMove),window.removeEventListener("pointerup",this.stopDrag),window.removeEventListener("pointercancel",this.stopDrag),this.emit("d-change",{value:Math.round(this.ratio)}))},this.startDrag=e=>{this.disabled||e.button!==0||(e.preventDefault(),this.dragging=!0,this.renderRoot.querySelector(".handle")?.setAttribute("data-active",""),window.addEventListener("pointermove",this.onPointerMove),window.addEventListener("pointerup",this.stopDrag),window.addEventListener("pointercancel",this.stopDrag))},this.onKey=e=>{if(this.disabled)return;const t=this.orientation==="horizontal"?"ArrowLeft":"ArrowUp",i=this.orientation==="horizontal"?"ArrowRight":"ArrowDown";if(e.key!==t&&e.key!==i&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();const r=e.shiftKey?10:2;e.key==="Home"?this.apply(this.min):e.key==="End"?this.apply(this.max):this.apply(this.ratio+(e.key===i?r:-r))}}clamp(e){return Math.min(this.max,Math.max(this.min,e))}apply(e,t=!0){const i=this.clamp(e);i!==this.ratio&&(this.ratio=i,this.value=i,this.renderRoot.querySelector(".split")?.style.setProperty("--split",`${i}%`),this.renderRoot.querySelector(".handle")?.setAttribute("aria-valuenow",String(Math.round(i))),t&&this.emit("d-change",{value:Math.round(i)}))}connectedCallback(){super.connectedCallback(),this.ratio=this.clamp(this.value)}disconnectedCallback(){super.disconnectedCallback(),this.stopDrag()}render(){return l`
+    `];K([n({attribute:!1})],O.prototype,"items",2);K([n({attribute:!1})],O.prototype,"value",2);K([n({type:String,attribute:"left-title"})],O.prototype,"leftTitle",2);K([n({type:String,attribute:"right-title"})],O.prototype,"rightTitle",2);K([n({attribute:"search-placeholder"})],O.prototype,"searchPlaceholder",2);K([n({attribute:"empty-text"})],O.prototype,"emptyText",2);K([n({type:Boolean})],O.prototype,"searchable",2);K([n({type:Boolean,attribute:"show-count"})],O.prototype,"showCount",2);K([n({type:Boolean,reflect:!0})],O.prototype,"disabled",2);K([b()],O.prototype,"leftQuery",2);K([b()],O.prototype,"rightQuery",2);K([b()],O.prototype,"leftChecked",2);K([b()],O.prototype,"rightChecked",2);O=K([f("d-transfer")],O);var al=Object.defineProperty,sl=Object.getOwnPropertyDescriptor,or=(o,e,t,i)=>{for(var r=i>1?void 0:i?sl(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&al(e,t,r),r};let it=class extends x{constructor(){super(...arguments),this.orientation="horizontal",this.value=50,this.min=15,this.max=85,this.disabled=!1,this.dragging=!1,this.ratio=50,this.onPointerMove=e=>{if(!this.dragging)return;const t=this.renderRoot.querySelector(".split");if(!t)return;const i=t.getBoundingClientRect(),r=this.orientation==="horizontal"?(e.clientX-i.left)/i.width*100:(e.clientY-i.top)/i.height*100;this.apply(r)},this.stopDrag=()=>{this.dragging&&(this.dragging=!1,this.renderRoot.querySelector(".handle")?.removeAttribute("data-active"),window.removeEventListener("pointermove",this.onPointerMove),window.removeEventListener("pointerup",this.stopDrag),window.removeEventListener("pointercancel",this.stopDrag),this.emit("d-change",{value:Math.round(this.ratio)}))},this.startDrag=e=>{this.disabled||e.button!==0||(e.preventDefault(),this.dragging=!0,this.renderRoot.querySelector(".handle")?.setAttribute("data-active",""),window.addEventListener("pointermove",this.onPointerMove),window.addEventListener("pointerup",this.stopDrag),window.addEventListener("pointercancel",this.stopDrag))},this.onKey=e=>{if(this.disabled)return;const t=this.orientation==="horizontal"?"ArrowLeft":"ArrowUp",i=this.orientation==="horizontal"?"ArrowRight":"ArrowDown";if(e.key!==t&&e.key!==i&&e.key!=="Home"&&e.key!=="End")return;e.preventDefault();const r=e.shiftKey?10:2;e.key==="Home"?this.apply(this.min):e.key==="End"?this.apply(this.max):this.apply(this.ratio+(e.key===i?r:-r))}}clamp(e){return Math.min(this.max,Math.max(this.min,e))}apply(e,t=!0){const i=this.clamp(e);i!==this.ratio&&(this.ratio=i,this.value=i,this.renderRoot.querySelector(".split")?.style.setProperty("--split",`${i}%`),this.renderRoot.querySelector(".handle")?.setAttribute("aria-valuenow",String(Math.round(i))),t&&this.emit("d-change",{value:Math.round(i)}))}connectedCallback(){super.connectedCallback(),this.ratio=this.clamp(this.value)}disconnectedCallback(){super.disconnectedCallback(),this.stopDrag()}render(){return l`
       <div
         class="split ${this.orientation}"
         style="--split:${this.clamp(this.value)}%"
@@ -9915,7 +10059,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         </div>
         <div class="pane"><slot name="end"></slot></div>
       </div>
-    `}};rt.styles=[f,v`
+    `}};it.styles=[m,v`
       :host {
         display: block;
         height: var(--d-splitter-height, 320px);
@@ -10022,7 +10166,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         border-color: var(--ui-color-primary);
         color: var(--ui-color-primary);
       }
-    `];or([n({type:String,reflect:!0})],rt.prototype,"orientation",2);or([n({type:Number})],rt.prototype,"value",2);or([n({type:Number})],rt.prototype,"min",2);or([n({type:Number})],rt.prototype,"max",2);or([n({type:Boolean,reflect:!0})],rt.prototype,"disabled",2);rt=or([b("d-splitter")],rt);var il=Object.defineProperty,ol=Object.getOwnPropertyDescriptor,Zr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ol(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&il(e,t,r),r};let Wt=class extends m{constructor(){super(...arguments),this.comments=[],this.replyLabel="Reply",this.likeLabel="Like"}initials(o){return o.split(/\s+/).filter(Boolean).slice(0,2).map(e=>e[0]?.toUpperCase()).join("")}renderComment(o,e=!1){const t=o.avatar??"",i=/^(https?:|data:|\/)/.test(t);return l`
+    `];or([n({type:String,reflect:!0})],it.prototype,"orientation",2);or([n({type:Number})],it.prototype,"value",2);or([n({type:Number})],it.prototype,"min",2);or([n({type:Number})],it.prototype,"max",2);or([n({type:Boolean,reflect:!0})],it.prototype,"disabled",2);it=or([f("d-splitter")],it);var nl=Object.defineProperty,ll=Object.getOwnPropertyDescriptor,ti=(o,e,t,i)=>{for(var r=i>1?void 0:i?ll(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&nl(e,t,r),r};let Wt=class extends x{constructor(){super(...arguments),this.comments=[],this.replyLabel="Reply",this.likeLabel="Like"}initials(o){return o.split(/\s+/).filter(Boolean).slice(0,2).map(e=>e[0]?.toUpperCase()).join("")}renderComment(o,e=!1){const t=o.avatar??"",i=/^(https?:|data:|\/)/.test(t);return l`
       <article class="comment" aria-label=${o.author}>
         <span class="avatar" aria-hidden="true">
           ${i?l`<img src=${t} alt="" />`:this.initials(o.author)}
@@ -10061,7 +10205,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       </article>
     `}render(){return l`
       ${this.comments.map(o=>l`<div class="thread">${this.renderComment(o)}</div>`)}
-    `}};Wt.styles=[f,v`
+    `}};Wt.styles=[m,v`
       :host {
         display: block;
       }
@@ -10158,7 +10302,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
       .replies .comment + .comment {
         margin-top: var(--ui-space-3);
       }
-    `];Zr([n({attribute:!1})],Wt.prototype,"comments",2);Zr([n({attribute:"reply-label"})],Wt.prototype,"replyLabel",2);Zr([n({attribute:"like-label"})],Wt.prototype,"likeLabel",2);Wt=Zr([b("d-comment")],Wt);var al=Object.defineProperty,sl=Object.getOwnPropertyDescriptor,dt=(o,e,t,i)=>{for(var r=i>1?void 0:i?sl(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&al(e,t,r),r};let me=class extends m{constructor(){super(...arguments),this.tone="default",this.size="sm",this.closable=!1,this.round=!1,this.bordered=!1,this.dot=!1,this.disabled=!1}close(){if(this.disabled)return;const o=new CustomEvent("d-close",{detail:{id:this.id,tone:this.tone},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(o)&&this.remove()}render(){return l`
+    `];ti([n({attribute:!1})],Wt.prototype,"comments",2);ti([n({attribute:"reply-label"})],Wt.prototype,"replyLabel",2);ti([n({attribute:"like-label"})],Wt.prototype,"likeLabel",2);Wt=ti([f("d-comment")],Wt);var dl=Object.defineProperty,cl=Object.getOwnPropertyDescriptor,ct=(o,e,t,i)=>{for(var r=i>1?void 0:i?cl(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&dl(e,t,r),r};let me=class extends x{constructor(){super(...arguments),this.tone="default",this.size="sm",this.closable=!1,this.round=!1,this.bordered=!1,this.dot=!1,this.disabled=!1}close(){if(this.disabled)return;const o=new CustomEvent("d-close",{detail:{id:this.id,tone:this.tone},bubbles:!0,composed:!0,cancelable:!0});this.dispatchEvent(o)&&this.remove()}render(){return l`
       <span class="tag" aria-disabled=${this.disabled?"true":d}>
         ${this.dot?l`<span class="dot" aria-hidden="true"></span>`:d}
         <span class="label"><slot></slot></span>
@@ -10170,7 +10314,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
               </button>
             `:d}
       </span>
-    `}};me.styles=[f,v`
+    `}};me.styles=[m,v`
       :host {
         display: inline-flex;
         max-width: 100%;
@@ -10280,7 +10424,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         opacity: 0.45;
         pointer-events: none;
       }
-    `];dt([n({type:String,reflect:!0})],me.prototype,"tone",2);dt([n({type:String,reflect:!0})],me.prototype,"size",2);dt([n({type:Boolean,reflect:!0})],me.prototype,"closable",2);dt([n({type:Boolean,reflect:!0})],me.prototype,"round",2);dt([n({type:Boolean,reflect:!0})],me.prototype,"bordered",2);dt([n({type:Boolean,reflect:!0})],me.prototype,"dot",2);dt([n({type:Boolean,reflect:!0})],me.prototype,"disabled",2);me=dt([b("d-tag")],me);var nl=Object.defineProperty,ll=Object.getOwnPropertyDescriptor,Sr=(o,e,t,i)=>{for(var r=i>1?void 0:i?ll(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&nl(e,t,r),r};let Mt=class extends m{constructor(){super(...arguments),this.items=[],this.max=4,this.size=32,this.total=0}render(){const o=this.items.slice(0,Math.max(0,this.max)),e=this.total||this.items.length,t=Math.max(0,e-o.length),i=Math.round(this.size*.3);return l`
+    `];ct([n({type:String,reflect:!0})],me.prototype,"tone",2);ct([n({type:String,reflect:!0})],me.prototype,"size",2);ct([n({type:Boolean,reflect:!0})],me.prototype,"closable",2);ct([n({type:Boolean,reflect:!0})],me.prototype,"round",2);ct([n({type:Boolean,reflect:!0})],me.prototype,"bordered",2);ct([n({type:Boolean,reflect:!0})],me.prototype,"dot",2);ct([n({type:Boolean,reflect:!0})],me.prototype,"disabled",2);me=ct([f("d-tag")],me);var pl=Object.defineProperty,ul=Object.getOwnPropertyDescriptor,Ar=(o,e,t,i)=>{for(var r=i>1?void 0:i?ul(e,t):e,a=o.length-1,s;a>=0;a--)(s=o[a])&&(r=(i?s(e,t,r):s(r))||r);return i&&r&&pl(e,t,r),r};let Dt=class extends x{constructor(){super(...arguments),this.items=[],this.max=4,this.size=32,this.total=0}render(){const o=this.items.slice(0,Math.max(0,this.max)),e=this.total||this.items.length,t=Math.max(0,e-o.length),i=Math.round(this.size*.3);return l`
       <div
         class="group"
         style="--size:${this.size}px;--overlap:${i}px"
@@ -10294,7 +10438,7 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
           `)}
         ${t>0?l`<span class="more" title=${`${t} more`}>+${t}</span>`:d}
       </div>
-    `}};Mt.styles=[f,v`
+    `}};Dt.styles=[m,v`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -10335,4 +10479,4 @@ const xo=`/* Generated from packages/tokens/src/tokens.json. Do not edit by hand
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
-    `];Sr([n({attribute:!1})],Mt.prototype,"items",2);Sr([n({type:Number})],Mt.prototype,"max",2);Sr([n({type:Number})],Mt.prototype,"size",2);Sr([n({type:Number})],Mt.prototype,"total",2);Mt=Sr([b("d-avatar-group")],Mt);export{d as A,pr as a,l as b,v as i,n,pe as o,g as r,b as t};
+    `];Ar([n({attribute:!1})],Dt.prototype,"items",2);Ar([n({type:Number})],Dt.prototype,"max",2);Ar([n({type:Number})],Dt.prototype,"size",2);Ar([n({type:Number})],Dt.prototype,"total",2);Dt=Ar([f("d-avatar-group")],Dt);export{d as A,hr as a,l as b,v as i,n,pe as o,b as r,f as t};

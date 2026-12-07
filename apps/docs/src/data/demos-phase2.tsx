@@ -245,12 +245,14 @@ const initialListItemsFor = (locale: string) => [
 
 const DesktopListDemo: ComponentType<DemoProps> = ({ locale }) => {
   const [items, setItems] = useState(() => initialListItemsFor(locale));
+  const [expanded, setExpanded] = useState<string[]>(['2']);
   const [loadingMore, setLoadingMore] = useState(false);
   const ref = useDetails<HTMLElement>({
     'd-action': (detail) => {
       const action = detail.action as { id?: string; label?: string } | undefined;
       showToast(c(locale, `已执行：${action?.label ?? ''}`, `Ran: ${action?.label ?? ''}`), action?.id === 'mute' ? 'danger' : 'neutral');
     },
+    'd-expand': (detail) => setExpanded((detail.expandedKeys as string[]) ?? []),
     'd-load-more': () => {
       if (loadingMore) return;
       setLoadingMore(true);
@@ -272,7 +274,31 @@ const DesktopListDemo: ComponentType<DemoProps> = ({ locale }) => {
   });
   return (
     <Wide>
-      <d-list ref={ref} items={items} loadable loading-more={loadingMore} load-text={c(locale, '加载更多', 'Load more')}></d-list>
+      <d-list
+        ref={ref}
+        data-testid="list-expandable"
+        items={items}
+        expandable
+        expandedKeys={expanded}
+        rowExpandable={(item: { id: string }) => item.id !== '3'}
+        expandRender={(item: { title: string; description?: string; meta?: string }) =>
+          c(
+            locale,
+            `${item.title} 的详情：${item.description ?? ''} ${item.meta ?? ''}`,
+            `Details for ${item.title}: ${item.description ?? ''} ${item.meta ?? ''}`,
+          )
+        }
+        loadable
+        loading-more={loadingMore}
+        load-text={c(locale, '加载更多', 'Load more')}
+      ></d-list>
+      <p className="demo-note">
+        {c(
+          locale,
+          '单条记录用 d-list 的 expandable 展开详情（末条不可展开）；整组区块折叠请使用 d-collapse。',
+          'Use d-list expandable for per-item details (the last item cannot expand); use d-collapse for whole collapsible sections.',
+        )}
+      </p>
     </Wide>
   );
 };

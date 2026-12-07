@@ -7,8 +7,9 @@ import { createUiElement, type UiElementProps } from '../create-element.js';
 
 export interface MListSectionProps extends UiElementProps<Elements.MListSection> {
   children?: ReactNode;
+  onMToggle?: (event: CustomEvent<{ open: unknown }>) => void;
 }
 
-export const MListSection = createUiElement<Elements.MListSection, MListSectionProps>('m-list-section', ['header', 'footer']);
+export const MListSection = createUiElement<Elements.MListSection, MListSectionProps>('m-list-section', ['header', 'footer', 'collapsible', 'open']);
 
 export default { MListSection };

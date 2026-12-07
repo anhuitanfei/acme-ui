@@ -4,6 +4,6 @@ import '@ui-kit/mobile/list-section';
 import type * as Elements from '@ui-kit/mobile';
 import { createVueElement } from '../create-element.js';
 
-export const MListSection = createVueElement<Elements.MListSection>('m-list-section', ['header', 'footer']);
+export const MListSection = createVueElement<Elements.MListSection>('m-list-section', ['header', 'footer', 'collapsible', 'open']);
 
 export default { MListSection };

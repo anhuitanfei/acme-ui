@@ -7,10 +7,11 @@ import { createUiElement, type UiElementProps } from '../create-element.js';
 
 export interface DListProps extends UiElementProps<Elements.DList> {
   children?: ReactNode;
+  onDExpand?: (event: CustomEvent<{ key: unknown; expanded: unknown; expandedKeys: unknown }>) => void;
   onDAction?: (event: CustomEvent<{ id: unknown; action: unknown }>) => void;
   onDLoadMore?: (event: CustomEvent<Record<string, never>>) => void;
 }
 
-export const DList = createUiElement<Elements.DList, DListProps>('d-list', ['items', 'loading', 'loadable', 'loadText', 'emptyText', 'loadingMore']);
+export const DList = createUiElement<Elements.DList, DListProps>('d-list', ['items', 'loading', 'loadable', 'loadText', 'emptyText', 'loadingMore', 'expandable', 'expandedKeys', 'expandRender', 'rowExpandable']);
 
 export default { DList };

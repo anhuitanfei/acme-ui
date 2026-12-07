@@ -1,4 +1,4 @@
-import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-7onG2w7P.js";const Rt=c`
+import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as it}from"./desktop-DzNwdfc8.js";const Rt=c`
   :host {
     box-sizing: border-box;
     font-family: var(--ui-font-sans);
@@ -76,7 +76,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
   [role='button'] {
     min-height: 44px;
   }
-`;let Qe=0,ft="",mt="";function Ae(){if(Qe++>0)return;ft=document.body.style.overflow,mt=document.body.style.paddingRight;const i=window.innerWidth-document.documentElement.clientWidth;i>0&&(document.body.style.paddingRight=`${i}px`),document.body.style.overflow="hidden"}function q(){Qe!==0&&(--Qe>0||(document.body.style.overflow=ft,document.body.style.paddingRight=mt))}function Fe(){let i=document.activeElement;for(;i?.shadowRoot?.activeElement;)i=i.shadowRoot.activeElement;return i}function Ie(i){i?.isConnected&&i.focus({preventScroll:!0})}const nt=new Set;let u=class extends Lt{emit(e,t){const a=e.startsWith("d-"),r=a?`m-${e.slice(2)}`:e;this.dispatchEvent(new CustomEvent(r,{detail:t,bubbles:!0,composed:!0})),a&&(nt.has(e)||(nt.add(e),globalThis.__UI_KIT_SILENCE_DEPRECATIONS__||console.warn(`[ui-kit] ${e} on mobile is deprecated; listen for ${r} instead.`)),this.dispatchEvent(new CustomEvent(e,{detail:t,bubbles:!0,composed:!0})))}};const lt=(...i)=>i.filter(Boolean).join(" ");var Nt=Object.defineProperty,Yt=Object.getOwnPropertyDescriptor,de=(i,e,t,a)=>{for(var r=a>1?void 0:a?Yt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Nt(e,t,r),r};let L=class extends u{constructor(){super(...arguments),this.variant="tinted",this.size="md",this.block=!1,this.disabled=!1,this.loading=!1}render(){return l`<button
+`;let et=0,ft="",mt="";function Ie(){if(et++>0)return;ft=document.body.style.overflow,mt=document.body.style.paddingRight;const i=window.innerWidth-document.documentElement.clientWidth;i>0&&(document.body.style.paddingRight=`${i}px`),document.body.style.overflow="hidden"}function q(){et!==0&&(--et>0||(document.body.style.overflow=ft,document.body.style.paddingRight=mt))}function Fe(){let i=document.activeElement;for(;i?.shadowRoot?.activeElement;)i=i.shadowRoot.activeElement;return i}function Ve(i){i?.isConnected&&i.focus({preventScroll:!0})}const nt=new Set;let u=class extends Lt{emit(e,t){const a=e.startsWith("d-"),r=a?`m-${e.slice(2)}`:e;this.dispatchEvent(new CustomEvent(r,{detail:t,bubbles:!0,composed:!0})),a&&(nt.has(e)||(nt.add(e),globalThis.__UI_KIT_SILENCE_DEPRECATIONS__||console.warn(`[ui-kit] ${e} on mobile is deprecated; listen for ${r} instead.`)),this.dispatchEvent(new CustomEvent(e,{detail:t,bubbles:!0,composed:!0})))}};const lt=(...i)=>i.filter(Boolean).join(" ");var Nt=Object.defineProperty,Yt=Object.getOwnPropertyDescriptor,pe=(i,e,t,a)=>{for(var r=a>1?void 0:a?Yt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Nt(e,t,r),r};let L=class extends u{constructor(){super(...arguments),this.variant="tinted",this.size="md",this.block=!1,this.disabled=!1,this.loading=!1}render(){return l`<button
       part="button"
       class=${this.variant}
       type="button"
@@ -157,15 +157,15 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           transform: rotate(360deg);
         }
       }
-    `];de([o({reflect:!0})],L.prototype,"variant",2);de([o({reflect:!0})],L.prototype,"size",2);de([o({type:Boolean,reflect:!0})],L.prototype,"block",2);de([o({type:Boolean,reflect:!0})],L.prototype,"disabled",2);de([o({type:Boolean,reflect:!0})],L.prototype,"loading",2);L=de([d("m-button")],L);var At=Object.defineProperty,Ft=Object.getOwnPropertyDescriptor,yt=i=>{throw TypeError(i)},j=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ft(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&At(e,t,r),r},It=(i,e,t)=>e.has(i)||yt("Cannot "+t),qe=(i,e,t)=>(It(i,e,"read from private field"),t?t.call(i):e.get(i)),Vt=(i,e,t)=>e.has(i)?yt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),re;let _t=0,b=class extends u{constructor(){super(...arguments),this.label="",this.hint="",this.value="",this.placeholder="",this.type="text",this.disabled=!1,this.invalid=!1,this.inset=!1,this.clearable=!1,Vt(this,re,`m-input-hint-${++_t}`),this.onInput=e=>{this.value=e.target.value,this.emit("m-input",{value:this.value})},this.clear=()=>{this.value="",this.emit("m-input",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){const e=l`<input
-      id=${`${qe(this,re)}-field`}
+    `];pe([o({reflect:!0})],L.prototype,"variant",2);pe([o({reflect:!0})],L.prototype,"size",2);pe([o({type:Boolean,reflect:!0})],L.prototype,"block",2);pe([o({type:Boolean,reflect:!0})],L.prototype,"disabled",2);pe([o({type:Boolean,reflect:!0})],L.prototype,"loading",2);L=pe([d("m-button")],L);var At=Object.defineProperty,It=Object.getOwnPropertyDescriptor,yt=i=>{throw TypeError(i)},j=(i,e,t,a)=>{for(var r=a>1?void 0:a?It(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&At(e,t,r),r},Ft=(i,e,t)=>e.has(i)||yt("Cannot "+t),Le=(i,e,t)=>(Ft(i,e,"read from private field"),t?t.call(i):e.get(i)),Vt=(i,e,t)=>e.has(i)?yt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),ae;let _t=0,b=class extends u{constructor(){super(...arguments),this.label="",this.hint="",this.value="",this.placeholder="",this.type="text",this.disabled=!1,this.invalid=!1,this.inset=!1,this.clearable=!1,Vt(this,ae,`m-input-hint-${++_t}`),this.onInput=e=>{this.value=e.target.value,this.emit("m-input",{value:this.value})},this.clear=()=>{this.value="",this.emit("m-input",{value:""}),this.renderRoot.querySelector("input")?.focus()}}render(){const e=l`<input
+      id=${`${Le(this,ae)}-field`}
       type=${this.type}
       .value=${this.value}
       placeholder=${this.placeholder}
       ?disabled=${this.disabled}
       aria-invalid=${this.invalid?"true":"false"}
       aria-label=${this.label||this.placeholder}
-      aria-describedby=${this.hint?qe(this,re):h}
+      aria-describedby=${this.hint?Le(this,ae):h}
       @input=${this.onInput}
     />`,t=l`
       ${this.clearable&&this.value?l`<button class="clear" type="button" aria-label="Clear" @click=${this.clear}>
@@ -177,7 +177,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </button>`:h}
     `;return l`
       ${this.inset?l`<div class="field" part="field">
-            ${this.label?l`<span class="label" id=${`${qe(this,re)}-label`}>${this.label}</span>`:h}
+            ${this.label?l`<span class="label" id=${`${Le(this,ae)}-label`}>${this.label}</span>`:h}
             <span class="leading"><slot name="icon"></slot></span>
             ${e} ${t}
           </div>`:l`
@@ -187,14 +187,14 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
               ${e} ${t}
             </div>
           `}
-      ${this.hint||this.invalid?l`<div class="hint" id=${qe(this,re)} part="hint" role=${this.invalid?"alert":h}>
+      ${this.hint||this.invalid?l`<div class="hint" id=${Le(this,ae)} part="hint" role=${this.invalid?"alert":h}>
             ${this.invalid?l`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M12 7.5v6M12 17h.01"></path>
                 </svg>`:h}
             <span>${this.hint}</span>
           </div>`:h}
-    `}};re=new WeakMap;b.styles=[p,c`
+    `}};ae=new WeakMap;b.styles=[p,c`
       :host {
         display: block;
       }
@@ -352,7 +352,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         margin: 0;
         padding: 0 16px 8px;
       }
-    `];j([o()],b.prototype,"label",2);j([o()],b.prototype,"hint",2);j([o()],b.prototype,"value",2);j([o()],b.prototype,"placeholder",2);j([o()],b.prototype,"type",2);j([o({type:Boolean,reflect:!0})],b.prototype,"disabled",2);j([o({type:Boolean,reflect:!0})],b.prototype,"invalid",2);j([o({type:Boolean,reflect:!0})],b.prototype,"inset",2);j([o({type:Boolean})],b.prototype,"clearable",2);b=j([d("m-input")],b);var Ut=Object.defineProperty,Xt=Object.getOwnPropertyDescriptor,Ve=(i,e,t,a)=>{for(var r=a>1?void 0:a?Xt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ut(e,t,r),r};let ae=class extends u{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("m-change",{checked:this.checked}))}}render(){return l`<button
+    `];j([o()],b.prototype,"label",2);j([o()],b.prototype,"hint",2);j([o()],b.prototype,"value",2);j([o()],b.prototype,"placeholder",2);j([o()],b.prototype,"type",2);j([o({type:Boolean,reflect:!0})],b.prototype,"disabled",2);j([o({type:Boolean,reflect:!0})],b.prototype,"invalid",2);j([o({type:Boolean,reflect:!0})],b.prototype,"inset",2);j([o({type:Boolean})],b.prototype,"clearable",2);b=j([d("m-input")],b);var Ut=Object.defineProperty,Xt=Object.getOwnPropertyDescriptor,_e=(i,e,t,a)=>{for(var r=a>1?void 0:a?Xt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ut(e,t,r),r};let oe=class extends u{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("m-change",{checked:this.checked}))}}render(){return l`<button
       class="control"
       part="switch"
       type="button"
@@ -365,7 +365,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       <span class="track" part="track">
         <span class="knob" aria-hidden="true"></span>
       </span>
-    </button>`}};ae.styles=[p,c`
+    </button>`}};oe.styles=[p,c`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -429,7 +429,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           width: 27px;
         }
       }
-    `];Ve([o({type:Boolean,reflect:!0})],ae.prototype,"checked",2);Ve([o({type:Boolean,reflect:!0})],ae.prototype,"disabled",2);Ve([o()],ae.prototype,"label",2);ae=Ve([d("m-switch")],ae);var Ht=Object.defineProperty,Gt=Object.getOwnPropertyDescriptor,_e=(i,e,t,a)=>{for(var r=a>1?void 0:a?Gt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ht(e,t,r),r};let oe=class extends u{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("m-change",{checked:this.checked}))}}render(){return l`<button
+    `];_e([o({type:Boolean,reflect:!0})],oe.prototype,"checked",2);_e([o({type:Boolean,reflect:!0})],oe.prototype,"disabled",2);_e([o()],oe.prototype,"label",2);oe=_e([d("m-switch")],oe);var Ht=Object.defineProperty,Gt=Object.getOwnPropertyDescriptor,Ue=(i,e,t,a)=>{for(var r=a>1?void 0:a?Gt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ht(e,t,r),r};let se=class extends u{constructor(){super(...arguments),this.checked=!1,this.disabled=!1,this.label="",this.toggle=()=>{this.disabled||(this.checked=!this.checked,this.emit("m-change",{checked:this.checked}))}}render(){return l`<button
       part="checkbox"
       type="button"
       role="checkbox"
@@ -443,7 +443,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         </svg>
       </span>
       <span class="label">${this.label}</span>
-    </button>`}};oe.styles=[p,c`
+    </button>`}};se.styles=[p,c`
       :host {
         display: block;
         position: relative;
@@ -509,7 +509,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-label);
       }
-    `];_e([o({type:Boolean,reflect:!0})],oe.prototype,"checked",2);_e([o({type:Boolean,reflect:!0})],oe.prototype,"disabled",2);_e([o()],oe.prototype,"label",2);oe=_e([d("m-checkbox")],oe);var Zt=Object.defineProperty,Jt=Object.getOwnPropertyDescriptor,Ue=(i,e,t,a)=>{for(var r=a>1?void 0:a?Jt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Zt(e,t,r),r};let se=class extends u{constructor(){super(...arguments),this.options=[],this.value="",this.label=""}choose(e){this.value=e,this.emit("m-change",{value:e})}render(){return l`<div class="group" role="radiogroup" aria-label=${this.label||h}>
+    `];Ue([o({type:Boolean,reflect:!0})],se.prototype,"checked",2);Ue([o({type:Boolean,reflect:!0})],se.prototype,"disabled",2);Ue([o()],se.prototype,"label",2);se=Ue([d("m-checkbox")],se);var Zt=Object.defineProperty,Jt=Object.getOwnPropertyDescriptor,Xe=(i,e,t,a)=>{for(var r=a>1?void 0:a?Jt(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Zt(e,t,r),r};let ne=class extends u{constructor(){super(...arguments),this.options=[],this.value="",this.label=""}choose(e){this.value=e,this.emit("m-change",{value:e})}render(){return l`<div class="group" role="radiogroup" aria-label=${this.label||h}>
       ${this.options.map(e=>l`<button
           class="row"
           type="button"
@@ -523,7 +523,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </span>
           <span class="mark" aria-hidden="true"><span class="dot"></span></span>
         </button>`)}
-    </div>`}};se.styles=[p,c`
+    </div>`}};ne.styles=[p,c`
       :host {
         display: block;
       }
@@ -594,7 +594,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .row[aria-checked='true'] .dot {
         transform: scale(1);
       }
-    `];Ue([o({attribute:!1})],se.prototype,"options",2);Ue([o()],se.prototype,"value",2);Ue([o()],se.prototype,"label",2);se=Ue([d("m-radio-group")],se);var Qt=Object.defineProperty,ei=Object.getOwnPropertyDescriptor,it=(i,e,t,a)=>{for(var r=a>1?void 0:a?ei(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Qt(e,t,r),r};let Ce=class extends u{constructor(){super(...arguments),this.options=[],this.value=""}choose(e){e!==this.value&&(this.value=e,this.emit("m-change",{value:e}))}render(){const e=this.options.slice(0,5),t=Math.max(0,e.findIndex(a=>a.value===this.value));return l`<div
+    `];Xe([o({attribute:!1})],ne.prototype,"options",2);Xe([o()],ne.prototype,"value",2);Xe([o()],ne.prototype,"label",2);ne=Xe([d("m-radio-group")],ne);var Qt=Object.defineProperty,ei=Object.getOwnPropertyDescriptor,rt=(i,e,t,a)=>{for(var r=a>1?void 0:a?ei(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Qt(e,t,r),r};let Oe=class extends u{constructor(){super(...arguments),this.options=[],this.value=""}choose(e){e!==this.value&&(this.value=e,this.emit("m-change",{value:e}))}render(){const e=this.options.slice(0,5),t=Math.max(0,e.findIndex(a=>a.value===this.value));return l`<div
       class="track"
       role="tablist"
       style=${`--count:${Math.max(1,e.length)};--index:${t}`}
@@ -608,7 +608,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         >
           ${a.label}
         </button>`)}
-    </div>`}};Ce.styles=[p,c`
+    </div>`}};Oe.styles=[p,c`
       :host {
         display: block;
         min-height: 44px;
@@ -666,7 +666,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           transition: none;
         }
       }
-    `];it([o({attribute:!1})],Ce.prototype,"options",2);it([o()],Ce.prototype,"value",2);Ce=it([d("m-segmented")],Ce);var ti=Object.defineProperty,ii=Object.getOwnPropertyDescriptor,Te=(i,e,t,a)=>{for(var r=a>1?void 0:a?ii(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ti(e,t,r),r};let J=class extends u{constructor(){super(...arguments),this.value="",this.placeholder="Search",this.cancelLabel="",this.showCancel=!1,this.onInput=e=>{this.value=e.target.value,this.emit("m-search",{value:this.value})},this.clear=()=>{this.value="",this.emit("m-search",{value:""}),this.renderRoot.querySelector("input")?.focus()},this.cancel=()=>{this.emit("m-cancel",{})}}render(){return l`<div class="row">
+    `];rt([o({attribute:!1})],Oe.prototype,"options",2);rt([o()],Oe.prototype,"value",2);Oe=rt([d("m-segmented")],Oe);var ti=Object.defineProperty,ii=Object.getOwnPropertyDescriptor,Pe=(i,e,t,a)=>{for(var r=a>1?void 0:a?ii(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ti(e,t,r),r};let Q=class extends u{constructor(){super(...arguments),this.value="",this.placeholder="Search",this.cancelLabel="",this.showCancel=!1,this.onInput=e=>{this.value=e.target.value,this.emit("m-search",{value:this.value})},this.clear=()=>{this.value="",this.emit("m-search",{value:""}),this.renderRoot.querySelector("input")?.focus()},this.cancel=()=>{this.emit("m-cancel",{})}}render(){return l`<div class="row">
       <div class="field">
         <span class="icon" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -688,7 +688,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
             </button>`:""}
       </div>
       ${this.showCancel?l`<button class="cancel" type="button" @click=${this.cancel}>${this.cancelLabel||"Cancel"}</button>`:""}
-    </div>`}};J.styles=[p,c`
+    </div>`}};Q.styles=[p,c`
       :host {
         display: block;
       }
@@ -758,7 +758,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         letter-spacing: var(--ui-tracking-body);
         color: var(--ui-color-primary);
       }
-    `];Te([o()],J.prototype,"value",2);Te([o()],J.prototype,"placeholder",2);Te([o({attribute:"cancel-label"})],J.prototype,"cancelLabel",2);Te([o({type:Boolean,attribute:"show-cancel"})],J.prototype,"showCancel",2);J=Te([d("m-search-bar")],J);var ri=Object.defineProperty,ai=Object.getOwnPropertyDescriptor,xt=i=>{throw TypeError(i)},pe=(i,e,t,a)=>{for(var r=a>1?void 0:a?ai(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ri(e,t,r),r},kt=(i,e,t)=>e.has(i)||xt("Cannot "+t),F=(i,e,t)=>(kt(i,e,"read from private field"),t?t.call(i):e.get(i)),ct=(i,e,t)=>e.has(i)?xt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),oi=(i,e,t,a)=>(kt(i,e,"write to private field"),e.set(i,t),t),_,xe;let R=class extends u{constructor(){super(...arguments),this.title="",this.backLabel="",this.largeTitle=!1,this.collapsed=!1,this.hasLargeSlot=!1,this.onLargeSlotChange=e=>{const t=e.target;this.hasLargeSlot=t.assignedNodes().length>0,this.toggleAttribute("data-large-slot",this.hasLargeSlot)},ct(this,_,null),ct(this,xe,()=>{const e=F(this,_)instanceof Window?window.scrollY:F(this,_)?.scrollTop??0,t=e>52;t!==this.collapsed&&(this.collapsed=t),this.toggleAttribute("data-collapsed",t),this.toggleAttribute("data-scrolled",e>0)}),this.back=()=>this.emit("m-back",{})}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>{let e=this.parentElement;for(;e&&e!==document.body;){const t=getComputedStyle(e).overflowY;if(t==="auto"||t==="scroll")break;e=e.parentElement}oi(this,_,e??window),F(this,_).addEventListener("scroll",F(this,xe),{passive:!0}),F(this,xe).call(this)})}disconnectedCallback(){super.disconnectedCallback(),F(this,_)?.removeEventListener("scroll",F(this,xe))}render(){return l`
+    `];Pe([o()],Q.prototype,"value",2);Pe([o()],Q.prototype,"placeholder",2);Pe([o({attribute:"cancel-label"})],Q.prototype,"cancelLabel",2);Pe([o({type:Boolean,attribute:"show-cancel"})],Q.prototype,"showCancel",2);Q=Pe([d("m-search-bar")],Q);var ri=Object.defineProperty,ai=Object.getOwnPropertyDescriptor,xt=i=>{throw TypeError(i)},ue=(i,e,t,a)=>{for(var r=a>1?void 0:a?ai(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ri(e,t,r),r},kt=(i,e,t)=>e.has(i)||xt("Cannot "+t),F=(i,e,t)=>(kt(i,e,"read from private field"),t?t.call(i):e.get(i)),ct=(i,e,t)=>e.has(i)?xt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),oi=(i,e,t,a)=>(kt(i,e,"write to private field"),e.set(i,t),t),U,we;let R=class extends u{constructor(){super(...arguments),this.title="",this.backLabel="",this.largeTitle=!1,this.collapsed=!1,this.hasLargeSlot=!1,this.onLargeSlotChange=e=>{const t=e.target;this.hasLargeSlot=t.assignedNodes().length>0,this.toggleAttribute("data-large-slot",this.hasLargeSlot)},ct(this,U,null),ct(this,we,()=>{const e=F(this,U)instanceof Window?window.scrollY:F(this,U)?.scrollTop??0,t=e>52;t!==this.collapsed&&(this.collapsed=t),this.toggleAttribute("data-collapsed",t),this.toggleAttribute("data-scrolled",e>0)}),this.back=()=>this.emit("m-back",{})}connectedCallback(){super.connectedCallback(),requestAnimationFrame(()=>{let e=this.parentElement;for(;e&&e!==document.body;){const t=getComputedStyle(e).overflowY;if(t==="auto"||t==="scroll")break;e=e.parentElement}oi(this,U,e??window),F(this,U).addEventListener("scroll",F(this,we),{passive:!0}),F(this,we).call(this)})}disconnectedCallback(){super.disconnectedCallback(),F(this,U)?.removeEventListener("scroll",F(this,we))}render(){return l`
       <div class="bar" part="bar">
         ${this.backLabel?l`<button class="back" type="button" @click=${this.back} aria-label=${this.backLabel}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -775,7 +775,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
               <slot @slotchange=${this.onLargeSlotChange}></slot>
             </div>
           </div>`:l`<slot></slot>`}
-    `}};_=new WeakMap;xe=new WeakMap;R.styles=[p,c`
+    `}};U=new WeakMap;we=new WeakMap;R.styles=[p,c`
       :host {
         display: block;
         position: sticky;
@@ -892,7 +892,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           transition: none;
         }
       }
-    `];pe([o()],R.prototype,"title",2);pe([o({attribute:"back-label"})],R.prototype,"backLabel",2);pe([o({type:Boolean,reflect:!0,attribute:"large-title"})],R.prototype,"largeTitle",2);pe([g()],R.prototype,"collapsed",2);pe([g()],R.prototype,"hasLargeSlot",2);R=pe([d("m-nav-bar")],R);var si=Object.defineProperty,ni=Object.getOwnPropertyDescriptor,rt=(i,e,t,a)=>{for(var r=a>1?void 0:a?ni(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&si(e,t,r),r};const dt={home:'<path d="M4 10.5 12 4l8 6.5V20H4z"></path><path d="M9.5 20v-6h5v6"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path>',bell:'<path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"></path><path d="M10 19a2 2 0 0 0 4 0"></path>',user:'<circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>',play:'<circle cx="12" cy="12" r="8.5"></circle><path d="m10 8.5 6 3.5-6 3.5z"></path>',library:'<path d="M5 4.5h4v15H5zM11 4.5h4v15h-4z"></path><path d="m17.5 5 2.5 13.5"></path>'};let Me=class extends u{constructor(){super(...arguments),this.items=[],this.value=""}choose(e){e.id!==this.value&&(this.value=e.id,this.emit("m-change",{value:e.id}))}render(){return l`<div class="bar" role="tablist">
+    `];ue([o()],R.prototype,"title",2);ue([o({attribute:"back-label"})],R.prototype,"backLabel",2);ue([o({type:Boolean,reflect:!0,attribute:"large-title"})],R.prototype,"largeTitle",2);ue([g()],R.prototype,"collapsed",2);ue([g()],R.prototype,"hasLargeSlot",2);R=ue([d("m-nav-bar")],R);var si=Object.defineProperty,ni=Object.getOwnPropertyDescriptor,at=(i,e,t,a)=>{for(var r=a>1?void 0:a?ni(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&si(e,t,r),r};const dt={home:'<path d="M4 10.5 12 4l8 6.5V20H4z"></path><path d="M9.5 20v-6h5v6"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path>',bell:'<path d="M6 10a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z"></path><path d="M10 19a2 2 0 0 0 4 0"></path>',user:'<circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path>',grid:'<rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect>',play:'<circle cx="12" cy="12" r="8.5"></circle><path d="m10 8.5 6 3.5-6 3.5z"></path>',library:'<path d="M5 4.5h4v15H5zM11 4.5h4v15h-4z"></path><path d="m17.5 5 2.5 13.5"></path>'};let De=class extends u{constructor(){super(...arguments),this.items=[],this.value=""}choose(e){e.id!==this.value&&(this.value=e.id,this.emit("m-change",{value:e.id}))}render(){return l`<div class="bar" role="tablist">
       ${this.items.map(e=>l`<button
           class="item"
           type="button"
@@ -912,13 +912,13 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              ${tt(dt[e.icon??"grid"]??dt.grid)}
+              ${it(dt[e.icon??"grid"]??dt.grid)}
             </svg>
             ${e.badge!==void 0?l`<span class="badge">${e.badge}</span>`:h}
           </span>
           <span>${e.label}</span>
         </button>`)}
-    </div>`}};Me.styles=[p,c`
+    </div>`}};De.styles=[p,c`
       :host {
         display: block;
       }
@@ -980,7 +980,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         font-weight: 600;
         font-variant-numeric: tabular-nums;
       }
-    `];rt([o({attribute:!1})],Me.prototype,"items",2);rt([o()],Me.prototype,"value",2);Me=rt([d("m-tab-bar")],Me);var li=Object.defineProperty,ci=Object.getOwnPropertyDescriptor,w=(i,e,t,a)=>{for(var r=a>1?void 0:a?ci(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&li(e,t,r),r};let v=class extends u{constructor(){super(...arguments),this.title="",this.subtitle="",this.value="",this.interactive=!1,this.chevron=!1,this.large=!1,this.last=!1,this.iconTone="primary",this.hasIcon=!1,this.iconMedia=!1,this.onIconSlotChange=e=>{const t=e.target.assignedElements({flatten:!0});this.hasIcon=t.length>0,this.iconMedia=t.some(a=>a.tagName==="M-AVATAR"||a.tagName==="IMG")},this.select=()=>{this.emit("m-select",{title:this.title})},this.onKey=e=>{(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.select())}}render(){return l`<div
+    `];at([o({attribute:!1})],De.prototype,"items",2);at([o()],De.prototype,"value",2);De=at([d("m-tab-bar")],De);var li=Object.defineProperty,ci=Object.getOwnPropertyDescriptor,w=(i,e,t,a)=>{for(var r=a>1?void 0:a?ci(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&li(e,t,r),r};let v=class extends u{constructor(){super(...arguments),this.title="",this.subtitle="",this.value="",this.interactive=!1,this.chevron=!1,this.large=!1,this.last=!1,this.iconTone="primary",this.hasIcon=!1,this.iconMedia=!1,this.onIconSlotChange=e=>{const t=e.target.assignedElements({flatten:!0});this.hasIcon=t.length>0,this.iconMedia=t.some(a=>a.tagName==="M-AVATAR"||a.tagName==="IMG")},this.select=()=>{this.emit("m-select",{title:this.title})},this.onKey=e=>{(e.key==="Enter"||e.key===" ")&&(e.preventDefault(),this.select())}}render(){return l`<div
       class=${lt("cell",this.subtitle&&"has-subtitle",this.hasIcon&&"has-icon")}
       part="cell"
       role=${this.interactive?"button":h}
@@ -1142,11 +1142,28 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .trailing:empty {
         display: none;
       }
-    `];w([o()],v.prototype,"title",2);w([o()],v.prototype,"subtitle",2);w([o()],v.prototype,"value",2);w([o({type:Boolean,reflect:!0})],v.prototype,"interactive",2);w([o({type:Boolean,reflect:!0})],v.prototype,"chevron",2);w([o({type:Boolean,reflect:!0})],v.prototype,"large",2);w([o({type:Boolean,reflect:!0})],v.prototype,"last",2);w([o({reflect:!0,attribute:"icon-tone"})],v.prototype,"iconTone",2);w([g()],v.prototype,"hasIcon",2);w([g()],v.prototype,"iconMedia",2);v=w([d("m-list-cell")],v);var di=Object.defineProperty,pi=Object.getOwnPropertyDescriptor,at=(i,e,t,a)=>{for(var r=a>1?void 0:a?pi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&di(e,t,r),r};let Oe=class extends u{constructor(){super(...arguments),this.header="",this.footer=""}render(){return l`
-      <div class="header" part="header" ?hidden=${!this.header}>${this.header}</div>
-      <div class="card" part="card"><slot></slot></div>
+    `];w([o()],v.prototype,"title",2);w([o()],v.prototype,"subtitle",2);w([o()],v.prototype,"value",2);w([o({type:Boolean,reflect:!0})],v.prototype,"interactive",2);w([o({type:Boolean,reflect:!0})],v.prototype,"chevron",2);w([o({type:Boolean,reflect:!0})],v.prototype,"large",2);w([o({type:Boolean,reflect:!0})],v.prototype,"last",2);w([o({reflect:!0,attribute:"icon-tone"})],v.prototype,"iconTone",2);w([g()],v.prototype,"hasIcon",2);w([g()],v.prototype,"iconMedia",2);v=w([d("m-list-cell")],v);var di=Object.defineProperty,pi=Object.getOwnPropertyDescriptor,he=(i,e,t,a)=>{for(var r=a>1?void 0:a?pi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&di(e,t,r),r};let ui=0,W=class extends u{constructor(){super(...arguments),this.header="",this.footer="",this.collapsible=!1,this.internalOpen=!0,this.regionId=`m-list-section-${++ui}`}isOpen(){return this.open??this.internalOpen}toggle(){if(!this.collapsible)return;const e=!this.isOpen();this.open===void 0&&(this.internalOpen=e),this.emit("m-toggle",{open:e})}render(){const e=this.isOpen();return l`
+      ${this.collapsible?l`<button
+            type="button"
+            class="header toggle"
+            part="header"
+            ?hidden=${!this.header}
+            aria-expanded=${e?"true":"false"}
+            aria-controls=${this.regionId}
+            @click=${()=>this.toggle()}
+          >
+            <span class="chevron" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+            </span>
+            <span>${this.header}</span>
+          </button>`:l`<div class="header" part="header" ?hidden=${!this.header}>${this.header}</div>`}
+      <div class=${`region ${e?"":"closed"}`} id=${this.regionId} ?inert=${!e}>
+        <div class="region-inner">
+          <div class="card" part="card"><slot></slot></div>
+        </div>
+      </div>
       <div class="footer" part="footer" ?hidden=${!this.footer}>${this.footer}</div>
-    `}};Oe.styles=[p,c`
+    `}};W.styles=[p,c`
       :host {
         display: block;
         margin: 0 16px 32px;
@@ -1159,6 +1176,47 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         letter-spacing: var(--ui-tracking-footnote);
         text-transform: uppercase;
         color: var(--ui-color-label-2);
+      }
+      .header.toggle {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        width: 100%;
+        margin: 0;
+        background: none;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .header.toggle:focus-visible {
+        outline: 2px solid var(--ui-color-primary);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      .header .chevron {
+        display: inline-flex;
+        flex: none;
+        transition: transform var(--ui-duration-base) var(--ui-ease-standard);
+      }
+      .header[aria-expanded='false'] .chevron {
+        transform: rotate(-90deg);
+      }
+      .region {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition: grid-template-rows var(--ui-duration-slow) var(--ui-ease-standard);
+      }
+      .region.closed {
+        grid-template-rows: 0fr;
+      }
+      .region-inner {
+        overflow: hidden;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .region,
+        .header .chevron {
+          transition: none;
+        }
       }
       .card {
         overflow: hidden;
@@ -1176,7 +1234,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .footer[hidden] {
         display: none;
       }
-    `];at([o()],Oe.prototype,"header",2);at([o()],Oe.prototype,"footer",2);Oe=at([d("m-list-section")],Oe);var ui=Object.defineProperty,hi=Object.getOwnPropertyDescriptor,wt=i=>{throw TypeError(i)},ue=(i,e,t,a)=>{for(var r=a>1?void 0:a?hi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ui(e,t,r),r},$t=(i,e,t)=>e.has(i)||wt("Cannot "+t),ve=(i,e,t)=>($t(i,e,"read from private field"),e.get(i)),Le=(i,e,t)=>e.has(i)?wt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),I=(i,e,t,a)=>($t(i,e,"write to private field"),e.set(i,t),t),We,Ke,ke,U;let W=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.detent="medium",this.dragging=!1,this.offset=0,Le(this,We,0),Le(this,Ke,0),Le(this,ke,null),Le(this,U,!1),this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".panel");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(Ee=>Ee.offsetParent!==null||Ee===this.renderRoot.activeElement);if(!a.length){e.preventDefault(),t.focus();return}const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!t.contains(r))&&(e.preventDefault(),s.focus())},this.close=()=>{this.open=!1,this.emit("m-close",{})},this.dragStart=e=>{const t=this.renderRoot.querySelector(".panel");t&&(I(this,We,e.clientY),I(this,Ke,t.getBoundingClientRect().height),this.dragging=!0,e.currentTarget.setPointerCapture(e.pointerId))},this.dragMove=e=>{this.dragging&&(this.offset=Math.max(0,e.clientY-ve(this,We)))},this.dragEnd=e=>{if(!this.dragging)return;this.dragging=!1;const t=Math.max(80,ve(this,Ke)*.3);this.offset>t?this.close():this.offset=0;const a=e.currentTarget;a.hasPointerCapture?.(e.pointerId)&&a.releasePointerCapture(e.pointerId)}}updated(e){e.has("open")&&(this.open?(this.offset=0,I(this,ke,Fe()),Ae(),I(this,U,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".close")?.focus()})):(document.removeEventListener("keydown",this.onKey),ve(this,U)&&(q(),I(this,U,!1)),Ie(ve(this,ke)),I(this,ke,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),ve(this,U)&&(q(),I(this,U,!1))}render(){return l`
+    `];he([o()],W.prototype,"header",2);he([o()],W.prototype,"footer",2);he([o({type:Boolean,reflect:!0})],W.prototype,"collapsible",2);he([o({attribute:"open",type:Boolean})],W.prototype,"open",2);he([g()],W.prototype,"internalOpen",2);W=he([d("m-list-section")],W);var hi=Object.defineProperty,gi=Object.getOwnPropertyDescriptor,wt=i=>{throw TypeError(i)},ge=(i,e,t,a)=>{for(var r=a>1?void 0:a?gi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&hi(e,t,r),r},$t=(i,e,t)=>e.has(i)||wt("Cannot "+t),fe=(i,e,t)=>($t(i,e,"read from private field"),e.get(i)),Re=(i,e,t)=>e.has(i)?wt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),V=(i,e,t,a)=>($t(i,e,"write to private field"),e.set(i,t),t),Ke,Ne,$e,X;let K=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.detent="medium",this.dragging=!1,this.offset=0,Re(this,Ke,0),Re(this,Ne,0),Re(this,$e,null),Re(this,X,!1),this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".panel");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(qe=>qe.offsetParent!==null||qe===this.renderRoot.activeElement);if(!a.length){e.preventDefault(),t.focus();return}const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!t.contains(r))&&(e.preventDefault(),s.focus())},this.close=()=>{this.open=!1,this.emit("m-close",{})},this.dragStart=e=>{const t=this.renderRoot.querySelector(".panel");t&&(V(this,Ke,e.clientY),V(this,Ne,t.getBoundingClientRect().height),this.dragging=!0,e.currentTarget.setPointerCapture(e.pointerId))},this.dragMove=e=>{this.dragging&&(this.offset=Math.max(0,e.clientY-fe(this,Ke)))},this.dragEnd=e=>{if(!this.dragging)return;this.dragging=!1;const t=Math.max(80,fe(this,Ne)*.3);this.offset>t?this.close():this.offset=0;const a=e.currentTarget;a.hasPointerCapture?.(e.pointerId)&&a.releasePointerCapture(e.pointerId)}}updated(e){e.has("open")&&(this.open?(this.offset=0,V(this,$e,Fe()),Ie(),V(this,X,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".close")?.focus()})):(document.removeEventListener("keydown",this.onKey),fe(this,X)&&(q(),V(this,X,!1)),Ve(fe(this,$e)),V(this,$e,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),fe(this,X)&&(q(),V(this,X,!1))}render(){return l`
       <div
         class="scrim"
         part="scrim"
@@ -1215,7 +1273,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           <div class="footer"><slot name="footer"></slot></div>
         </div>
       </div>
-    `}};We=new WeakMap;Ke=new WeakMap;ke=new WeakMap;U=new WeakMap;W.styles=[p,c`
+    `}};Ke=new WeakMap;Ne=new WeakMap;$e=new WeakMap;X=new WeakMap;K.styles=[p,c`
       :host {
         display: contents;
       }
@@ -1340,7 +1398,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           transition: none;
         }
       }
-    `];ue([o({type:Boolean,reflect:!0})],W.prototype,"open",2);ue([o()],W.prototype,"title",2);ue([o({reflect:!0})],W.prototype,"detent",2);ue([g()],W.prototype,"dragging",2);ue([g()],W.prototype,"offset",2);W=ue([d("m-sheet")],W);var gi=Object.defineProperty,vi=Object.getOwnPropertyDescriptor,zt=i=>{throw TypeError(i)},he=(i,e,t,a)=>{for(var r=a>1?void 0:a?vi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&gi(e,t,r),r},jt=(i,e,t)=>e.has(i)||zt("Cannot "+t),Ge=(i,e,t)=>(jt(i,e,"read from private field"),e.get(i)),pt=(i,e,t)=>e.has(i)?zt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),be=(i,e,t,a)=>(jt(i,e,"write to private field"),e.set(i,t),t),we,X;let K=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.message="",this.items=[],this.cancelLabel="Cancel",pt(this,we,null),pt(this,X,!1),this.close=()=>{this.open=!1,this.emit("m-close",{})},this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".wrap");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];if(!a.length)return;const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!t.contains(r))&&(e.preventDefault(),s.focus())}}choose(e){this.emit("m-action",{id:e.id}),this.close()}updated(e){e.has("open")&&(this.open?(be(this,we,Fe()),Ae(),be(this,X,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".cancel")?.focus()})):(document.removeEventListener("keydown",this.onKey),Ge(this,X)&&(q(),be(this,X,!1)),Ie(Ge(this,we)),be(this,we,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),Ge(this,X)&&(q(),be(this,X,!1))}render(){const e=[...this.items].sort((t,a)=>+!!a.danger-+!!t.danger).slice(0,6);return l`
+    `];ge([o({type:Boolean,reflect:!0})],K.prototype,"open",2);ge([o()],K.prototype,"title",2);ge([o({reflect:!0})],K.prototype,"detent",2);ge([g()],K.prototype,"dragging",2);ge([g()],K.prototype,"offset",2);K=ge([d("m-sheet")],K);var vi=Object.defineProperty,bi=Object.getOwnPropertyDescriptor,zt=i=>{throw TypeError(i)},ve=(i,e,t,a)=>{for(var r=a>1?void 0:a?bi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&vi(e,t,r),r},jt=(i,e,t)=>e.has(i)||zt("Cannot "+t),Ze=(i,e,t)=>(jt(i,e,"read from private field"),e.get(i)),pt=(i,e,t)=>e.has(i)?zt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),me=(i,e,t,a)=>(jt(i,e,"write to private field"),e.set(i,t),t),ze,H;let N=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.message="",this.items=[],this.cancelLabel="Cancel",pt(this,ze,null),pt(this,H,!1),this.close=()=>{this.open=!1,this.emit("m-close",{})},this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".wrap");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];if(!a.length)return;const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!t.contains(r))&&(e.preventDefault(),s.focus())}}choose(e){this.emit("m-action",{id:e.id}),this.close()}updated(e){e.has("open")&&(this.open?(me(this,ze,Fe()),Ie(),me(this,H,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".cancel")?.focus()})):(document.removeEventListener("keydown",this.onKey),Ze(this,H)&&(q(),me(this,H,!1)),Ve(Ze(this,ze)),me(this,ze,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),Ze(this,H)&&(q(),me(this,H,!1))}render(){const e=[...this.items].sort((t,a)=>+!!a.danger-+!!t.danger).slice(0,6);return l`
       <div
         class="scrim"
         part="scrim"
@@ -1363,7 +1421,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           <button class="cancel" type="button" @click=${this.close}>${this.cancelLabel}</button>
         </div>
       </div>
-    `}};we=new WeakMap;X=new WeakMap;K.styles=[p,c`
+    `}};ze=new WeakMap;H=new WeakMap;N.styles=[p,c`
       :host {
         display: contents;
       }
@@ -1471,7 +1529,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           animation: fade-in var(--ui-duration-fast) linear;
         }
       }
-    `];he([o({type:Boolean,reflect:!0})],K.prototype,"open",2);he([o()],K.prototype,"title",2);he([o()],K.prototype,"message",2);he([o({attribute:!1})],K.prototype,"items",2);he([o({attribute:"cancel-label"})],K.prototype,"cancelLabel",2);K=he([d("m-action-sheet")],K);var bi=Object.defineProperty,fi=Object.getOwnPropertyDescriptor,Ct=i=>{throw TypeError(i)},Pe=(i,e,t,a)=>{for(var r=a>1?void 0:a?fi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&bi(e,t,r),r},Mt=(i,e,t)=>e.has(i)||Ct("Cannot "+t),Ze=(i,e,t)=>(Mt(i,e,"read from private field"),e.get(i)),ut=(i,e,t)=>e.has(i)?Ct("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),fe=(i,e,t,a)=>(Mt(i,e,"write to private field"),e.set(i,t),t),$e,H;let Q=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.message="",this.actions=[],ut(this,$e,null),ut(this,H,!1),this.close=()=>{this.open=!1,this.emit("m-close",{})},this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".panel");if(!t)return;const a=[...t.querySelectorAll("button:not([disabled])")];if(!a.length)return;const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&r===s?(e.preventDefault(),n.focus()):!e.shiftKey&&r===n&&(e.preventDefault(),s.focus())}}act(e){this.emit("m-action",{id:e.id}),this.close()}updated(e){e.has("open")&&(this.open?(fe(this,$e,Fe()),Ae(),fe(this,H,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".action")?.focus()})):(document.removeEventListener("keydown",this.onKey),Ze(this,H)&&(q(),fe(this,H,!1)),Ie(Ze(this,$e)),fe(this,$e,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),Ze(this,H)&&(q(),fe(this,H,!1))}render(){const e=this.actions.length?this.actions:[{id:"ok",label:"OK"}];return l`
+    `];ve([o({type:Boolean,reflect:!0})],N.prototype,"open",2);ve([o()],N.prototype,"title",2);ve([o()],N.prototype,"message",2);ve([o({attribute:!1})],N.prototype,"items",2);ve([o({attribute:"cancel-label"})],N.prototype,"cancelLabel",2);N=ve([d("m-action-sheet")],N);var fi=Object.defineProperty,mi=Object.getOwnPropertyDescriptor,Ct=i=>{throw TypeError(i)},Be=(i,e,t,a)=>{for(var r=a>1?void 0:a?mi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&fi(e,t,r),r},Mt=(i,e,t)=>e.has(i)||Ct("Cannot "+t),Je=(i,e,t)=>(Mt(i,e,"read from private field"),e.get(i)),ut=(i,e,t)=>e.has(i)?Ct("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),ye=(i,e,t,a)=>(Mt(i,e,"write to private field"),e.set(i,t),t),je,G;let ee=class extends u{constructor(){super(...arguments),this.open=!1,this.title="",this.message="",this.actions=[],ut(this,je,null),ut(this,G,!1),this.close=()=>{this.open=!1,this.emit("m-close",{})},this.onKey=e=>{e.key==="Escape"&&(e.preventDefault(),this.close())},this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".panel");if(!t)return;const a=[...t.querySelectorAll("button:not([disabled])")];if(!a.length)return;const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&r===s?(e.preventDefault(),n.focus()):!e.shiftKey&&r===n&&(e.preventDefault(),s.focus())}}act(e){this.emit("m-action",{id:e.id}),this.close()}updated(e){e.has("open")&&(this.open?(ye(this,je,Fe()),Ie(),ye(this,G,!0),document.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".action")?.focus()})):(document.removeEventListener("keydown",this.onKey),Je(this,G)&&(q(),ye(this,G,!1)),Ve(Je(this,je)),ye(this,je,null)))}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onKey),Je(this,G)&&(q(),ye(this,G,!1))}render(){const e=this.actions.length?this.actions:[{id:"ok",label:"OK"}];return l`
       <div
         class="scrim"
         part="scrim"
@@ -1493,7 +1551,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </div>
         </div>
       </div>
-    `}};$e=new WeakMap;H=new WeakMap;Q.styles=[p,c`
+    `}};je=new WeakMap;G=new WeakMap;ee.styles=[p,c`
       :host {
         display: contents;
       }
@@ -1589,7 +1647,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .action.strong {
         font-weight: 600;
       }
-    `];Pe([o({type:Boolean,reflect:!0})],Q.prototype,"open",2);Pe([o()],Q.prototype,"title",2);Pe([o()],Q.prototype,"message",2);Pe([o({attribute:!1})],Q.prototype,"actions",2);Q=Pe([d("m-alert")],Q);var mi=Object.defineProperty,yi=Object.getOwnPropertyDescriptor,Ot=i=>{throw TypeError(i)},ot=(i,e,t,a)=>{for(var r=a>1?void 0:a?yi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&mi(e,t,r),r},Dt=(i,e,t)=>e.has(i)||Ot("Cannot "+t),xi=(i,e,t)=>(Dt(i,e,"read from private field"),t?t.call(i):e.get(i)),ki=(i,e,t)=>e.has(i)?Ot("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),wi=(i,e,t,a)=>(Dt(i,e,"write to private field"),e.set(i,t),t),$i=(i,e,t,a)=>({set _(r){wi(i,e,r)},get _(){return xi(i,e,a)}}),et;let De=class extends u{constructor(){super(...arguments),this.placement="top",this.items=[],ki(this,et,1)}push(e,t=2400){const a=$i(this,et)._++;return this.items=[...this.items,{id:a,message:e}].slice(-3),window.setTimeout(()=>this.dismiss(a),t),a}dismiss(e){this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(t=>t.id!==e)},160)}render(){return l`${this.items.map(e=>l`<div class="toast" data-id=${e.id} role="status" aria-live="polite">${e.message}</div>`)}`}};et=new WeakMap;De.styles=[p,c`
+    `];Be([o({type:Boolean,reflect:!0})],ee.prototype,"open",2);Be([o()],ee.prototype,"title",2);Be([o()],ee.prototype,"message",2);Be([o({attribute:!1})],ee.prototype,"actions",2);ee=Be([d("m-alert")],ee);var yi=Object.defineProperty,xi=Object.getOwnPropertyDescriptor,Ot=i=>{throw TypeError(i)},ot=(i,e,t,a)=>{for(var r=a>1?void 0:a?xi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&yi(e,t,r),r},Dt=(i,e,t)=>e.has(i)||Ot("Cannot "+t),ki=(i,e,t)=>(Dt(i,e,"read from private field"),t?t.call(i):e.get(i)),wi=(i,e,t)=>e.has(i)?Ot("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),$i=(i,e,t,a)=>(Dt(i,e,"write to private field"),e.set(i,t),t),zi=(i,e,t,a)=>({set _(r){$i(i,e,r)},get _(){return ki(i,e,a)}}),tt;let Se=class extends u{constructor(){super(...arguments),this.placement="top",this.items=[],wi(this,tt,1)}push(e,t=2400){const a=zi(this,tt)._++;return this.items=[...this.items,{id:a,message:e}].slice(-3),window.setTimeout(()=>this.dismiss(a),t),a}dismiss(e){this.renderRoot.querySelector(`[data-id="${e}"]`)?.classList.add("leaving"),window.setTimeout(()=>{this.items=this.items.filter(t=>t.id!==e)},160)}render(){return l`${this.items.map(e=>l`<div class="toast" data-id=${e.id} role="status" aria-live="polite">${e.message}</div>`)}`}};tt=new WeakMap;Se.styles=[p,c`
       :host {
         position: fixed;
         top: calc(env(safe-area-inset-top, 0px) + 58px);
@@ -1668,7 +1726,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           }
         }
       }
-    `];ot([o({reflect:!0})],De.prototype,"placement",2);ot([g()],De.prototype,"items",2);De=ot([d("m-toast-stack")],De);var zi=Object.defineProperty,ji=Object.getOwnPropertyDescriptor,St=i=>{throw TypeError(i)},ge=(i,e,t,a)=>{for(var r=a>1?void 0:a?ji(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&zi(e,t,r),r},Tt=(i,e,t)=>e.has(i)||St("Cannot "+t),B=(i,e,t)=>(Tt(i,e,"read from private field"),e.get(i)),Re=(i,e,t)=>e.has(i)?St("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),V=(i,e,t,a)=>(Tt(i,e,"write to private field"),e.set(i,t),t),Ne,Ye,G,E;let N=class extends u{constructor(){super(...arguments),this.actions=[],this.disabled=!1,this.offset=0,this.dragging=!1,this.opened=!1,Re(this,Ne,0),Re(this,Ye,0),Re(this,G,0),Re(this,E,!1),this.onClickCapture=e=>{B(this,E)&&(V(this,E,!1),e.stopPropagation(),e.preventDefault())}}connectedCallback(){super.connectedCallback(),this.addEventListener("click",this.onClickCapture,!0)}disconnectedCallback(){this.removeEventListener("click",this.onClickCapture,!0),super.disconnectedCallback()}get max(){return this.actions.length*72}start(e){this.disabled||(V(this,Ne,e.clientX),V(this,Ye,e.clientY),V(this,G,this.max),V(this,E,!1),this.dragging=!0)}move(e){if(!this.dragging)return;const t=e.clientX-B(this,Ne),a=e.clientY-B(this,Ye);if(Math.abs(a)>Math.abs(t)&&this.offset===0)return;const r=this.opened?-B(this,G):0;Math.abs(t)>6&&(V(this,E,!0),e.preventDefault()),this.offset=Math.min(0,Math.max(-B(this,G),r+t))}end(){if(!this.dragging)return;this.dragging=!1;const e=B(this,G)*.3;this.opened=this.offset<-e,this.offset=this.opened?-B(this,G):0,B(this,E)&&window.setTimeout(()=>V(this,E,!1),350)}act(e){this.emit("m-action",{id:e.id}),this.opened=!1,this.offset=0}render(){return l`
+    `];ot([o({reflect:!0})],Se.prototype,"placement",2);ot([g()],Se.prototype,"items",2);Se=ot([d("m-toast-stack")],Se);var ji=Object.defineProperty,Ci=Object.getOwnPropertyDescriptor,St=i=>{throw TypeError(i)},be=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ci(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&ji(e,t,r),r},Tt=(i,e,t)=>e.has(i)||St("Cannot "+t),B=(i,e,t)=>(Tt(i,e,"read from private field"),e.get(i)),We=(i,e,t)=>e.has(i)?St("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),_=(i,e,t,a)=>(Tt(i,e,"write to private field"),e.set(i,t),t),Ye,Ae,Z,E;let Y=class extends u{constructor(){super(...arguments),this.actions=[],this.disabled=!1,this.offset=0,this.dragging=!1,this.opened=!1,We(this,Ye,0),We(this,Ae,0),We(this,Z,0),We(this,E,!1),this.onClickCapture=e=>{B(this,E)&&(_(this,E,!1),e.stopPropagation(),e.preventDefault())}}connectedCallback(){super.connectedCallback(),this.addEventListener("click",this.onClickCapture,!0)}disconnectedCallback(){this.removeEventListener("click",this.onClickCapture,!0),super.disconnectedCallback()}get max(){return this.actions.length*72}start(e){this.disabled||(_(this,Ye,e.clientX),_(this,Ae,e.clientY),_(this,Z,this.max),_(this,E,!1),this.dragging=!0)}move(e){if(!this.dragging)return;const t=e.clientX-B(this,Ye),a=e.clientY-B(this,Ae);if(Math.abs(a)>Math.abs(t)&&this.offset===0)return;const r=this.opened?-B(this,Z):0;Math.abs(t)>6&&(_(this,E,!0),e.preventDefault()),this.offset=Math.min(0,Math.max(-B(this,Z),r+t))}end(){if(!this.dragging)return;this.dragging=!1;const e=B(this,Z)*.3;this.opened=this.offset<-e,this.offset=this.opened?-B(this,Z):0,B(this,E)&&window.setTimeout(()=>_(this,E,!1),350)}act(e){this.emit("m-action",{id:e.id}),this.opened=!1,this.offset=0}render(){return l`
       <div class="actions" aria-hidden=${this.opened?"false":"true"}>
         ${this.actions.map(e=>l`<button
             class=${`action ${e.tone==="neutral"?"neutral":""}`}
@@ -1689,7 +1747,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       >
         <slot></slot>
       </div>
-    `}};Ne=new WeakMap;Ye=new WeakMap;G=new WeakMap;E=new WeakMap;N.styles=[p,c`
+    `}};Ye=new WeakMap;Ae=new WeakMap;Z=new WeakMap;E=new WeakMap;Y.styles=[p,c`
       :host {
         display: block;
         position: relative;
@@ -1730,7 +1788,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .surface.dragging {
         transition: none;
       }
-    `];ge([o({attribute:!1})],N.prototype,"actions",2);ge([o({type:Boolean})],N.prototype,"disabled",2);ge([g()],N.prototype,"offset",2);ge([g()],N.prototype,"dragging",2);ge([g()],N.prototype,"opened",2);N=ge([d("m-swipe-action")],N);var Ci=Object.defineProperty,Mi=Object.getOwnPropertyDescriptor,Be=(i,e,t,a)=>{for(var r=a>1?void 0:a?Mi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ci(e,t,r),r};let ee=class extends u{constructor(){super(...arguments),this.name="",this.src="",this.size=44,this.status=""}initials(){const e=this.name.trim().split(/\s+/).filter(Boolean);return e.length?e.length===1?[...e[0]].slice(0,2).join("").toUpperCase():`${[...e[0]][0]}${[...e[e.length-1]][0]}`.toUpperCase():"?"}render(){return l`<span
+    `];be([o({attribute:!1})],Y.prototype,"actions",2);be([o({type:Boolean})],Y.prototype,"disabled",2);be([g()],Y.prototype,"offset",2);be([g()],Y.prototype,"dragging",2);be([g()],Y.prototype,"opened",2);Y=be([d("m-swipe-action")],Y);var Mi=Object.defineProperty,Oi=Object.getOwnPropertyDescriptor,Ee=(i,e,t,a)=>{for(var r=a>1?void 0:a?Oi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Mi(e,t,r),r};let te=class extends u{constructor(){super(...arguments),this.name="",this.src="",this.size=44,this.status=""}initials(){const e=this.name.trim().split(/\s+/).filter(Boolean);return e.length?e.length===1?[...e[0]].slice(0,2).join("").toUpperCase():`${[...e[0]][0]}${[...e[e.length-1]][0]}`.toUpperCase():"?"}render(){return l`<span
       class="avatar"
       role="img"
       aria-label=${this.name||"Avatar"}
@@ -1738,7 +1796,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
     >
       ${this.src?l`<img src=${this.src} alt="" />`:this.initials()}
       ${this.status?l`<span class="status" aria-hidden="true"></span>`:h}
-    </span>`}};ee.styles=[p,c`
+    </span>`}};te.styles=[p,c`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -1774,7 +1832,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         border: 2px solid var(--ui-color-surface);
         background: var(--ui-color-success);
       }
-    `];Be([o()],ee.prototype,"name",2);Be([o()],ee.prototype,"src",2);Be([o({type:Number})],ee.prototype,"size",2);Be([o()],ee.prototype,"status",2);ee=Be([d("m-avatar")],ee);var Oi=Object.defineProperty,Di=Object.getOwnPropertyDescriptor,st=(i,e,t,a)=>{for(var r=a>1?void 0:a?Di(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Oi(e,t,r),r};let Se=class extends u{constructor(){super(...arguments),this.tone="danger",this.variant="text"}render(){return l`<span class="badge" part="badge"><slot></slot></span>`}};Se.styles=[p,c`
+    `];Ee([o()],te.prototype,"name",2);Ee([o()],te.prototype,"src",2);Ee([o({type:Number})],te.prototype,"size",2);Ee([o()],te.prototype,"status",2);te=Ee([d("m-avatar")],te);var Di=Object.defineProperty,Si=Object.getOwnPropertyDescriptor,st=(i,e,t,a)=>{for(var r=a>1?void 0:a?Si(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Di(e,t,r),r};let Te=class extends u{constructor(){super(...arguments),this.tone="danger",this.variant="text"}render(){return l`<span class="badge" part="badge"><slot></slot></span>`}};Te.styles=[p,c`
       :host {
         display: inline-flex;
         vertical-align: middle;
@@ -1814,7 +1872,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         padding: 0;
         font-size: 0;
       }
-    `];st([o({reflect:!0})],Se.prototype,"tone",2);st([o({reflect:!0})],Se.prototype,"variant",2);Se=st([d("m-badge")],Se);var Si=Object.defineProperty,Ti=Object.getOwnPropertyDescriptor,Y=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ti(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Si(e,t,r),r};let $=class extends u{constructor(){super(...arguments),this.value=0,this.max=100,this.variant="line",this.tone="accent",this.label="",this.showValue=!1,this.size=64}get percent(){return this.max>0?Math.min(100,Math.max(0,this.value/this.max*100)):0}render(){const e=this.percent;if(this.variant==="ring"){const t=2*Math.PI*24;return l`
+    `];st([o({reflect:!0})],Te.prototype,"tone",2);st([o({reflect:!0})],Te.prototype,"variant",2);Te=st([d("m-badge")],Te);var Ti=Object.defineProperty,Pi=Object.getOwnPropertyDescriptor,A=(i,e,t,a)=>{for(var r=a>1?void 0:a?Pi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ti(e,t,r),r};let $=class extends u{constructor(){super(...arguments),this.value=0,this.max=100,this.variant="line",this.tone="accent",this.label="",this.showValue=!1,this.size=64}get percent(){return this.max>0?Math.min(100,Math.max(0,this.value/this.max*100)):0}render(){const e=this.percent;if(this.variant==="ring"){const t=2*Math.PI*24;return l`
         <div class=${`ring ${this.tone}`} part="progress">
           <div class="ring-wrap" style=${`width:${this.size}px;height:${this.size}px`}>
             <svg width=${this.size} height=${this.size} viewBox="0 0 60 60" role="progressbar" aria-valuemin="0" aria-valuemax=${this.max} aria-valuenow=${this.value}>
@@ -1942,7 +2000,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         letter-spacing: var(--ui-tracking-footnote);
         color: var(--ui-color-label-2);
       }
-    `];Y([o({type:Number})],$.prototype,"value",2);Y([o({type:Number})],$.prototype,"max",2);Y([o({reflect:!0})],$.prototype,"variant",2);Y([o({reflect:!0})],$.prototype,"tone",2);Y([o()],$.prototype,"label",2);Y([o({type:Boolean,reflect:!0,attribute:"show-value"})],$.prototype,"showValue",2);Y([o({type:Number})],$.prototype,"size",2);$=Y([d("m-progress")],$);var Pi=Object.defineProperty,Bi=Object.getOwnPropertyDescriptor,ie=(i,e,t,a)=>{for(var r=a>1?void 0:a?Bi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Pi(e,t,r),r};let O=class extends u{constructor(){super(...arguments),this.variant="text",this.width="100%",this.height="",this.lines=1,this.size=44,this.animated=!0}render(){if(this.variant==="text"&&this.lines>1)return l`<div class="lines" aria-hidden="true">
+    `];A([o({type:Number})],$.prototype,"value",2);A([o({type:Number})],$.prototype,"max",2);A([o({reflect:!0})],$.prototype,"variant",2);A([o({reflect:!0})],$.prototype,"tone",2);A([o()],$.prototype,"label",2);A([o({type:Boolean,reflect:!0,attribute:"show-value"})],$.prototype,"showValue",2);A([o({type:Number})],$.prototype,"size",2);$=A([d("m-progress")],$);var Bi=Object.defineProperty,Ei=Object.getOwnPropertyDescriptor,re=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ei(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Bi(e,t,r),r};let O=class extends u{constructor(){super(...arguments),this.variant="text",this.width="100%",this.height="",this.lines=1,this.size=44,this.animated=!0}render(){if(this.variant==="text"&&this.lines>1)return l`<div class="lines" aria-hidden="true">
         ${Array.from({length:this.lines}).map((a,r)=>l`<span
             class=${`base text ${this.animated?"animated":""}`}
             style=${`width:${r===this.lines-1?"58%":"100%"};height:${this.height||"13px"}`}
@@ -1996,18 +2054,18 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           opacity: 0;
         }
       }
-    `];ie([o({reflect:!0})],O.prototype,"variant",2);ie([o()],O.prototype,"width",2);ie([o()],O.prototype,"height",2);ie([o({type:Number})],O.prototype,"lines",2);ie([o({type:Number})],O.prototype,"size",2);ie([o({type:Boolean,reflect:!0})],O.prototype,"animated",2);O=ie([d("m-skeleton")],O);var Ei=Object.defineProperty,qi=Object.getOwnPropertyDescriptor,Xe=(i,e,t,a)=>{for(var r=a>1?void 0:a?qi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ei(e,t,r),r};const ht={inbox:'<path d="M4 13.5 6.2 5.8A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.3L20 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M4 13.5h4l1.4 2h5.2l1.4-2h4"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path><path d="M8.5 11h5"></path>',chart:'<path d="M4 19.5h16"></path><path d="M7 16V10M12 16V5.5M17 16v-4"></path>'};let ne=class extends u{constructor(){super(...arguments),this.title="Nothing here yet",this.description="",this.icon="inbox"}render(){return l`
+    `];re([o({reflect:!0})],O.prototype,"variant",2);re([o()],O.prototype,"width",2);re([o()],O.prototype,"height",2);re([o({type:Number})],O.prototype,"lines",2);re([o({type:Number})],O.prototype,"size",2);re([o({type:Boolean,reflect:!0})],O.prototype,"animated",2);O=re([d("m-skeleton")],O);var qi=Object.defineProperty,Li=Object.getOwnPropertyDescriptor,He=(i,e,t,a)=>{for(var r=a>1?void 0:a?Li(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&qi(e,t,r),r};const ht={inbox:'<path d="M4 13.5 6.2 5.8A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.3L20 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M4 13.5h4l1.4 2h5.2l1.4-2h4"></path>',search:'<circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path><path d="M8.5 11h5"></path>',chart:'<path d="M4 19.5h16"></path><path d="M7 16V10M12 16V5.5M17 16v-4"></path>'};let le=class extends u{constructor(){super(...arguments),this.title="Nothing here yet",this.description="",this.icon="inbox"}render(){return l`
       <div class="inner" part="empty" role="status">
         <span class="art" aria-hidden="true">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            ${tt(ht[this.icon]??ht.inbox)}
+            ${it(ht[this.icon]??ht.inbox)}
           </svg>
         </span>
         <div class="title">${this.title}</div>
         ${this.description?l`<p class="description">${this.description}</p>`:""}
         <div class="actions"><slot></slot></div>
       </div>
-    `}};ne.styles=[p,c`
+    `}};le.styles=[p,c`
       :host {
         display: flex;
         align-items: center;
@@ -2050,7 +2108,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         margin-top: var(--ui-space-4);
         width: 100%;
       }
-    `];Xe([o()],ne.prototype,"title",2);Xe([o()],ne.prototype,"description",2);Xe([o()],ne.prototype,"icon",2);ne=Xe([d("m-empty")],ne);var Li=Object.defineProperty,Ri=Object.getOwnPropertyDescriptor,D=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ri(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Li(e,t,r),r};let y=class extends u{constructor(){super(...arguments),this.value=50,this.min=0,this.max=100,this.step=1,this.disabled=!1,this.label="",this.showValue=!1,this.unit="%"}percent(){return this.max===this.min?0:(this.value-this.min)/(this.max-this.min)*100}render(){return l`
+    `];He([o()],le.prototype,"title",2);He([o()],le.prototype,"description",2);He([o()],le.prototype,"icon",2);le=He([d("m-empty")],le);var Ri=Object.defineProperty,Wi=Object.getOwnPropertyDescriptor,D=(i,e,t,a)=>{for(var r=a>1?void 0:a?Wi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ri(e,t,r),r};let y=class extends u{constructor(){super(...arguments),this.value=50,this.min=0,this.max=100,this.step=1,this.disabled=!1,this.label="",this.showValue=!1,this.unit="%"}percent(){return this.max===this.min?0:(this.value-this.min)/(this.max-this.min)*100}render(){return l`
       <div style=${`--m-slider-pct:${this.percent()}%`} part="slider">
         ${this.label||this.showValue?l`<div class="head">
               <span>${this.label}</span>
@@ -2161,7 +2219,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           0 0 0 2px var(--ui-color-primary),
           0 0 0 6px var(--ui-color-focus-ring);
       }
-    `];D([o({type:Number})],y.prototype,"value",2);D([o({type:Number})],y.prototype,"min",2);D([o({type:Number})],y.prototype,"max",2);D([o({type:Number})],y.prototype,"step",2);D([o({type:Boolean,reflect:!0})],y.prototype,"disabled",2);D([o()],y.prototype,"label",2);D([o({type:Boolean,reflect:!0,attribute:"show-value"})],y.prototype,"showValue",2);D([o()],y.prototype,"unit",2);y=D([d("m-slider")],y);var Wi=Object.defineProperty,Ki=Object.getOwnPropertyDescriptor,Pt=i=>{throw TypeError(i)},C=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ki(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Wi(e,t,r),r},Bt=(i,e,t)=>e.has(i)||Pt("Cannot "+t),Ni=(i,e,t)=>(Bt(i,e,"read from private field"),e.get(i)),Yi=(i,e,t)=>e.has(i)?Pt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),gt=(i,e,t,a)=>(Bt(i,e,"write to private field"),e.set(i,t),t),ze;const me=i=>{const e=i.getFullYear(),t=String(i.getMonth()+1).padStart(2,"0"),a=String(i.getDate()).padStart(2,"0");return`${e}-${t}-${a}`},vt=i=>{const e=/^(\d{4})-(\d{2})-(\d{2})$/.exec(i);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):null};let f=class extends u{constructor(){super(...arguments),this.open=!1,this.value="",this.label="",this.placeholder="Select date",this.min="",this.max="",this.disabled=!1,this.locale="en-US",this.view=new Date,Yi(this,ze,null),this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close())}}updated(e){if(e.has("open"))if(this.open){const t=vt(this.value)??new Date;this.view=new Date(t.getFullYear(),t.getMonth(),1),gt(this,ze,document.activeElement),document.addEventListener("keydown",this.onDocKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".close")?.focus()})}else document.removeEventListener("keydown",this.onDocKey),Ni(this,ze)?.focus?.(),gt(this,ze,null)}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocKey)}close(){this.open&&(this.open=!1,this.emit("m-close",{}))}choose(e){this.isDisabled(e)||(this.value=me(e),this.emit("m-change",{value:this.value,date:e}),this.close())}isDisabled(e){const t=me(e);return!!(this.min&&t<this.min||this.max&&t>this.max)}cells(){const e=new Date(this.view.getFullYear(),this.view.getMonth(),1),t=new Date(e.getFullYear(),e.getMonth(),1-e.getDay());return Array.from({length:42}).map((a,r)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+r))}display(){const e=vt(this.value);return e?new Intl.DateTimeFormat(this.locale,{year:"numeric",month:"short",day:"numeric"}).format(e):this.placeholder}render(){const e=new Date,t=new Intl.DateTimeFormat(this.locale,{month:"long",year:"numeric"}).format(this.view),a=Array.from({length:7}).map((r,s)=>new Intl.DateTimeFormat(this.locale,{weekday:"narrow"}).format(new Date(2024,0,7+s)));return l`
+    `];D([o({type:Number})],y.prototype,"value",2);D([o({type:Number})],y.prototype,"min",2);D([o({type:Number})],y.prototype,"max",2);D([o({type:Number})],y.prototype,"step",2);D([o({type:Boolean,reflect:!0})],y.prototype,"disabled",2);D([o()],y.prototype,"label",2);D([o({type:Boolean,reflect:!0,attribute:"show-value"})],y.prototype,"showValue",2);D([o()],y.prototype,"unit",2);y=D([d("m-slider")],y);var Ki=Object.defineProperty,Ni=Object.getOwnPropertyDescriptor,Pt=i=>{throw TypeError(i)},C=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ni(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ki(e,t,r),r},Bt=(i,e,t)=>e.has(i)||Pt("Cannot "+t),Yi=(i,e,t)=>(Bt(i,e,"read from private field"),e.get(i)),Ai=(i,e,t)=>e.has(i)?Pt("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),gt=(i,e,t,a)=>(Bt(i,e,"write to private field"),e.set(i,t),t),Ce;const xe=i=>{const e=i.getFullYear(),t=String(i.getMonth()+1).padStart(2,"0"),a=String(i.getDate()).padStart(2,"0");return`${e}-${t}-${a}`},vt=i=>{const e=/^(\d{4})-(\d{2})-(\d{2})$/.exec(i);return e?new Date(Number(e[1]),Number(e[2])-1,Number(e[3])):null};let f=class extends u{constructor(){super(...arguments),this.open=!1,this.value="",this.label="",this.placeholder="Select date",this.min="",this.max="",this.disabled=!1,this.locale="en-US",this.view=new Date,Ai(this,Ce,null),this.onDocKey=e=>{this.open&&e.key==="Escape"&&(e.preventDefault(),this.close())}}updated(e){if(e.has("open"))if(this.open){const t=vt(this.value)??new Date;this.view=new Date(t.getFullYear(),t.getMonth(),1),gt(this,Ce,document.activeElement),document.addEventListener("keydown",this.onDocKey),requestAnimationFrame(()=>{this.renderRoot.querySelector(".close")?.focus()})}else document.removeEventListener("keydown",this.onDocKey),Yi(this,Ce)?.focus?.(),gt(this,Ce,null)}disconnectedCallback(){super.disconnectedCallback(),document.removeEventListener("keydown",this.onDocKey)}close(){this.open&&(this.open=!1,this.emit("m-close",{}))}choose(e){this.isDisabled(e)||(this.value=xe(e),this.emit("m-change",{value:this.value,date:e}),this.close())}isDisabled(e){const t=xe(e);return!!(this.min&&t<this.min||this.max&&t>this.max)}cells(){const e=new Date(this.view.getFullYear(),this.view.getMonth(),1),t=new Date(e.getFullYear(),e.getMonth(),1-e.getDay());return Array.from({length:42}).map((a,r)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+r))}display(){const e=vt(this.value);return e?new Intl.DateTimeFormat(this.locale,{year:"numeric",month:"short",day:"numeric"}).format(e):this.placeholder}render(){const e=new Date,t=new Intl.DateTimeFormat(this.locale,{month:"long",year:"numeric"}).format(this.view),a=Array.from({length:7}).map((r,s)=>new Intl.DateTimeFormat(this.locale,{weekday:"narrow"}).format(new Date(2024,0,7+s)));return l`
       <button
         class="row"
         type="button"
@@ -2200,12 +2258,12 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </div>
           <div class="weekdays" aria-hidden="true">${a.map(r=>l`<span>${r}</span>`)}</div>
           <div class="grid">
-            ${this.cells().map(r=>{const s=me(r),n=r.getMonth()!==this.view.getMonth();return l`<button
+            ${this.cells().map(r=>{const s=xe(r),n=r.getMonth()!==this.view.getMonth();return l`<button
                 class="day"
                 type="button"
                 data-date=${s}
                 data-outside=${n?"true":"false"}
-                data-today=${me(r)===me(e)?"true":"false"}
+                data-today=${xe(r)===xe(e)?"true":"false"}
                 aria-selected=${s===this.value?"true":"false"}
                 ?disabled=${this.isDisabled(r)}
                 @click=${()=>this.choose(r)}
@@ -2219,7 +2277,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </div>
         </div>
       </div>
-    `}};ze=new WeakMap;f.styles=[p,c`
+    `}};Ce=new WeakMap;f.styles=[p,c`
       :host {
         display: block;
       }
@@ -2464,7 +2522,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           animation: fade-in var(--ui-duration-fast) linear;
         }
       }
-    `];C([o({type:Boolean,reflect:!0})],f.prototype,"open",2);C([o()],f.prototype,"value",2);C([o()],f.prototype,"label",2);C([o()],f.prototype,"placeholder",2);C([o()],f.prototype,"min",2);C([o()],f.prototype,"max",2);C([o({type:Boolean,reflect:!0})],f.prototype,"disabled",2);C([o()],f.prototype,"locale",2);C([g()],f.prototype,"view",2);f=C([d("m-date-picker")],f);var Ai=Object.defineProperty,Fi=Object.getOwnPropertyDescriptor,Et=i=>{throw TypeError(i)},M=(i,e,t,a)=>{for(var r=a>1?void 0:a?Fi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ai(e,t,r),r},qt=(i,e,t)=>e.has(i)||Et("Cannot "+t),Je=(i,e,t)=>(qt(i,e,"read from private field"),e.get(i)),bt=(i,e,t)=>e.has(i)?Et("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),ye=(i,e,t,a)=>(qt(i,e,"write to private field"),e.set(i,t),t),je,Z;let m=class extends u{constructor(){super(...arguments),this.open=!1,this.title="Select",this.confirmText="Done",this.cancelText="Cancel",this.columns=[],this.value=[],this.disabled=!1,this.closeOnConfirm=!0,this.pending=[],bt(this,je,null),bt(this,Z,!1),this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".sheet");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(Ee=>Ee.getClientRects().length>0);if(!a.length){e.preventDefault();return}const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!r||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!r||!t.contains(r))&&(e.preventDefault(),s.focus())},this.onKey=e=>{if(e.key==="Escape"){e.preventDefault(),this.close();return}this.trapFocus(e)}}willUpdate(e){(e.has("value")||e.has("open"))&&this.open&&(this.pending=[...this.value])}choose(e,t){if(this.disabled)return;const a=[...this.pending];for(;a.length<=e;)a.push("");a[e]=t.value,this.pending=a,this.emit("d-change",{value:a,column:e,option:t.value})}confirm(){this.disabled||(this.value=[...this.pending],this.emit("d-confirm",{value:this.value}),this.closeOnConfirm&&this.close(!1))}close(e=!0){this.open=!1,e&&this.emit("d-cancel",{value:this.value})}updated(e){e.has("open")&&(this.open?(ye(this,je,Fe()),Ae(),ye(this,Z,!0),window.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".confirm")?.focus())):(window.removeEventListener("keydown",this.onKey),Je(this,Z)&&(q(),ye(this,Z,!1)),Ie(Je(this,je)),ye(this,je,null)))}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("keydown",this.onKey),Je(this,Z)&&(q(),ye(this,Z,!1))}render(){return this.open?l`
+    `];C([o({type:Boolean,reflect:!0})],f.prototype,"open",2);C([o()],f.prototype,"value",2);C([o()],f.prototype,"label",2);C([o()],f.prototype,"placeholder",2);C([o()],f.prototype,"min",2);C([o()],f.prototype,"max",2);C([o({type:Boolean,reflect:!0})],f.prototype,"disabled",2);C([o()],f.prototype,"locale",2);C([g()],f.prototype,"view",2);f=C([d("m-date-picker")],f);var Ii=Object.defineProperty,Fi=Object.getOwnPropertyDescriptor,Et=i=>{throw TypeError(i)},M=(i,e,t,a)=>{for(var r=a>1?void 0:a?Fi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ii(e,t,r),r},qt=(i,e,t)=>e.has(i)||Et("Cannot "+t),Qe=(i,e,t)=>(qt(i,e,"read from private field"),e.get(i)),bt=(i,e,t)=>e.has(i)?Et("Cannot add the same private member more than once"):e instanceof WeakSet?e.add(i):e.set(i,t),ke=(i,e,t,a)=>(qt(i,e,"write to private field"),e.set(i,t),t),Me,J;let m=class extends u{constructor(){super(...arguments),this.open=!1,this.title="Select",this.confirmText="Done",this.cancelText="Cancel",this.columns=[],this.value=[],this.disabled=!1,this.closeOnConfirm=!0,this.pending=[],bt(this,Me,null),bt(this,J,!1),this.trapFocus=e=>{if(e.key!=="Tab")return;const t=this.renderRoot.querySelector(".sheet");if(!t)return;const a=[...t.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(qe=>qe.getClientRects().length>0);if(!a.length){e.preventDefault();return}const r=this.renderRoot.activeElement,s=a[0],n=a[a.length-1];e.shiftKey&&(r===s||!r||!t.contains(r))?(e.preventDefault(),n.focus()):!e.shiftKey&&(r===n||!r||!t.contains(r))&&(e.preventDefault(),s.focus())},this.onKey=e=>{if(e.key==="Escape"){e.preventDefault(),this.close();return}this.trapFocus(e)}}willUpdate(e){(e.has("value")||e.has("open"))&&this.open&&(this.pending=[...this.value])}choose(e,t){if(this.disabled)return;const a=[...this.pending];for(;a.length<=e;)a.push("");a[e]=t.value,this.pending=a,this.emit("d-change",{value:a,column:e,option:t.value})}confirm(){this.disabled||(this.value=[...this.pending],this.emit("d-confirm",{value:this.value}),this.closeOnConfirm&&this.close(!1))}close(e=!0){this.open=!1,e&&this.emit("d-cancel",{value:this.value})}updated(e){e.has("open")&&(this.open?(ke(this,Me,Fe()),Ie(),ke(this,J,!0),window.addEventListener("keydown",this.onKey),requestAnimationFrame(()=>this.renderRoot.querySelector(".confirm")?.focus())):(window.removeEventListener("keydown",this.onKey),Qe(this,J)&&(q(),ke(this,J,!1)),Ve(Qe(this,Me)),ke(this,Me,null)))}disconnectedCallback(){super.disconnectedCallback(),window.removeEventListener("keydown",this.onKey),Qe(this,J)&&(q(),ke(this,J,!1))}render(){return this.open?l`
       <div class="overlay" @click=${e=>e.target===e.currentTarget&&this.close()}>
         <div class="sheet" role="dialog" aria-modal="true" aria-label=${this.title}>
           <header class="head">
@@ -2497,7 +2555,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           </div>
         </div>
       </div>
-    `:h}};je=new WeakMap;Z=new WeakMap;m.styles=[p,Kt,c`
+    `:h}};Me=new WeakMap;J=new WeakMap;m.styles=[p,Kt,c`
       :host {
         display: contents;
       }
@@ -2632,7 +2690,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
           animation: none;
         }
       }
-    `];M([o({type:Boolean,reflect:!0})],m.prototype,"open",2);M([o({type:String})],m.prototype,"title",2);M([o({type:String,attribute:"confirm-text"})],m.prototype,"confirmText",2);M([o({type:String,attribute:"cancel-text"})],m.prototype,"cancelText",2);M([o({attribute:!1})],m.prototype,"columns",2);M([o({attribute:!1})],m.prototype,"value",2);M([o({type:Boolean,reflect:!0})],m.prototype,"disabled",2);M([o({type:Boolean,attribute:"close-on-confirm"})],m.prototype,"closeOnConfirm",2);M([g()],m.prototype,"pending",2);m=M([d("m-picker")],m);var Ii=Object.defineProperty,Vi=Object.getOwnPropertyDescriptor,S=(i,e,t,a)=>{for(var r=a>1?void 0:a?Vi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ii(e,t,r),r};let x=class extends u{constructor(){super(...arguments),this.disabled=!1,this.threshold=56,this.pullText="Pull to refresh",this.releaseText="Release to refresh",this.loadingText="Refreshing…",this.distance=0,this.refreshing=!1,this.dragging=!1,this.startY=0,this.tracking=!1,this.onTouchStart=e=>{this.disabled||this.refreshing||e.touches.length!==1||(this.viewport?.scrollTop??0)>0||(this.startY=e.touches[0].clientY,this.tracking=!0)},this.onTouchMove=e=>{if(!this.tracking)return;const t=e.touches[0].clientY-this.startY;if(t<=0){this.tracking=!1,this.dragging=!1,this.distance=0;return}t>8&&e.preventDefault(),this.dragging=!0;const a=Math.min(96,t*.55);this.distance=a},this.onTouchEnd=()=>{this.tracking&&(this.tracking=!1,this.dragging=!1,this.distance>=this.threshold?this.refresh():this.distance=0)}}get viewport(){return this.renderRoot.querySelector(".viewport")}refresh(){this.disabled||this.refreshing||(this.refreshing=!0,this.distance=this.threshold,this.emit("d-refresh",{}))}finish(){this.refreshing=!1,this.distance=0}disconnectedCallback(){super.disconnectedCallback(),this.tracking=!1}render(){const e=this.distance>=this.threshold,t=this.refreshing?this.loadingText:e?this.releaseText:this.pullText;return l`
+    `];M([o({type:Boolean,reflect:!0})],m.prototype,"open",2);M([o({type:String})],m.prototype,"title",2);M([o({type:String,attribute:"confirm-text"})],m.prototype,"confirmText",2);M([o({type:String,attribute:"cancel-text"})],m.prototype,"cancelText",2);M([o({attribute:!1})],m.prototype,"columns",2);M([o({attribute:!1})],m.prototype,"value",2);M([o({type:Boolean,reflect:!0})],m.prototype,"disabled",2);M([o({type:Boolean,attribute:"close-on-confirm"})],m.prototype,"closeOnConfirm",2);M([g()],m.prototype,"pending",2);m=M([d("m-picker")],m);var Vi=Object.defineProperty,_i=Object.getOwnPropertyDescriptor,S=(i,e,t,a)=>{for(var r=a>1?void 0:a?_i(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Vi(e,t,r),r};let x=class extends u{constructor(){super(...arguments),this.disabled=!1,this.threshold=56,this.pullText="Pull to refresh",this.releaseText="Release to refresh",this.loadingText="Refreshing…",this.distance=0,this.refreshing=!1,this.dragging=!1,this.startY=0,this.tracking=!1,this.onTouchStart=e=>{this.disabled||this.refreshing||e.touches.length!==1||(this.viewport?.scrollTop??0)>0||(this.startY=e.touches[0].clientY,this.tracking=!0)},this.onTouchMove=e=>{if(!this.tracking)return;const t=e.touches[0].clientY-this.startY;if(t<=0){this.tracking=!1,this.dragging=!1,this.distance=0;return}t>8&&e.preventDefault(),this.dragging=!0;const a=Math.min(96,t*.55);this.distance=a},this.onTouchEnd=()=>{this.tracking&&(this.tracking=!1,this.dragging=!1,this.distance>=this.threshold?this.refresh():this.distance=0)}}get viewport(){return this.renderRoot.querySelector(".viewport")}refresh(){this.disabled||this.refreshing||(this.refreshing=!0,this.distance=this.threshold,this.emit("d-refresh",{}))}finish(){this.refreshing=!1,this.distance=0}disconnectedCallback(){super.disconnectedCallback(),this.tracking=!1}render(){const e=this.distance>=this.threshold,t=this.refreshing?this.loadingText:e?this.releaseText:this.pullText;return l`
       <div
         class="indicator"
         ?data-pulling=${this.dragging}
@@ -2732,9 +2790,9 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       .content[data-dragging] {
         transition: none;
       }
-    `];S([o({type:Boolean,reflect:!0})],x.prototype,"disabled",2);S([o({type:Number})],x.prototype,"threshold",2);S([o({type:String,attribute:"pull-text"})],x.prototype,"pullText",2);S([o({type:String,attribute:"release-text"})],x.prototype,"releaseText",2);S([o({type:String,attribute:"loading-text"})],x.prototype,"loadingText",2);S([g()],x.prototype,"distance",2);S([g()],x.prototype,"refreshing",2);S([g()],x.prototype,"dragging",2);x=S([d("m-pull-refresh")],x);var _i=Object.defineProperty,Ui=Object.getOwnPropertyDescriptor,A=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ui(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&_i(e,t,r),r};const Xi={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>',warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.2 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 16.5h.01"/></svg>',error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg>'};let z=class extends u{constructor(){super(...arguments),this.text="",this.tone="info",this.marquee=!1,this.multiline=!1,this.closable=!1,this.actionText="",this.marqueeDuration="16s"}close(){const e=new CustomEvent("m-close",{bubbles:!0,composed:!0,cancelable:!0}),t=this.dispatchEvent(e);this.dispatchEvent(new CustomEvent("d-close",{bubbles:!0,composed:!0,cancelable:!0})),t&&this.remove()}render(){const e=l`<span class="message">${this.text||l`<slot></slot>`}</span>`;return l`
+    `];S([o({type:Boolean,reflect:!0})],x.prototype,"disabled",2);S([o({type:Number})],x.prototype,"threshold",2);S([o({type:String,attribute:"pull-text"})],x.prototype,"pullText",2);S([o({type:String,attribute:"release-text"})],x.prototype,"releaseText",2);S([o({type:String,attribute:"loading-text"})],x.prototype,"loadingText",2);S([g()],x.prototype,"distance",2);S([g()],x.prototype,"refreshing",2);S([g()],x.prototype,"dragging",2);x=S([d("m-pull-refresh")],x);var Ui=Object.defineProperty,Xi=Object.getOwnPropertyDescriptor,I=(i,e,t,a)=>{for(var r=a>1?void 0:a?Xi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ui(e,t,r),r};const Hi={info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',success:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></svg>',warning:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.2 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 16.5h.01"/></svg>',error:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6"/><path d="m15 9-6 6"/></svg>'};let z=class extends u{constructor(){super(...arguments),this.text="",this.tone="info",this.marquee=!1,this.multiline=!1,this.closable=!1,this.actionText="",this.marqueeDuration="16s"}close(){const e=new CustomEvent("m-close",{bubbles:!0,composed:!0,cancelable:!0}),t=this.dispatchEvent(e);this.dispatchEvent(new CustomEvent("d-close",{bubbles:!0,composed:!0,cancelable:!0})),t&&this.remove()}render(){const e=l`<span class="message">${this.text||l`<slot></slot>`}</span>`;return l`
       <div class="bar" role="alert">
-        <span class="icon" aria-hidden="true">${tt(Xi[this.tone])}</span>
+        <span class="icon" aria-hidden="true">${it(Hi[this.tone])}</span>
         ${this.marquee?l`
               <div class="marquee" aria-label=${this.text}>
                 <div class="track" style=${`--marquee-duration:${this.marqueeDuration}`}>
@@ -2872,7 +2930,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         width: 12px;
         height: 12px;
       }
-    `];A([o({type:String})],z.prototype,"text",2);A([o({type:String,reflect:!0})],z.prototype,"tone",2);A([o({type:Boolean,reflect:!0})],z.prototype,"marquee",2);A([o({type:Boolean,reflect:!0})],z.prototype,"multiline",2);A([o({type:Boolean,reflect:!0})],z.prototype,"closable",2);A([o({type:String,attribute:"action-text"})],z.prototype,"actionText",2);A([o({type:String,attribute:"marquee-duration"})],z.prototype,"marqueeDuration",2);z=A([d("m-notice-bar")],z);var Hi=Object.defineProperty,Gi=Object.getOwnPropertyDescriptor,He=(i,e,t,a)=>{for(var r=a>1?void 0:a?Gi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Hi(e,t,r),r};let le=class extends u{constructor(){super(...arguments),this.groups=[],this.active="",this.bubble="",this.onScroll=()=>{const i=this.renderRoot.querySelector(".scroller");if(!i)return;const e=[...this.renderRoot.querySelectorAll("[data-letter]")];let t=e[0]?.dataset.letter??"";for(const a of e)if(a.offsetTop-i.scrollTop<=30)t=a.dataset.letter??t;else break;t&&(this.active=t)},this.railMove=i=>{const e=this.renderRoot.querySelector(".rail");if(!e)return;const t=e.getBoundingClientRect(),a=Math.min(.999,Math.max(0,(i.clientY-t.top)/t.height)),r=this.groups[Math.floor(a*this.groups.length)];r&&r.letter!==this.bubble&&this.pick(r.letter)},this.railDown=i=>{i.currentTarget.setPointerCapture?.(i.pointerId),this.railMove(i)},this.railUp=()=>{this.bubble=""}}jumpTo(i,e=!0){if(!i)return;const t=this.renderRoot.querySelector(`[data-letter="${CSS.escape(i)}"]`),a=this.renderRoot.querySelector(".scroller");!t||!a||(a.scrollTo({top:t.offsetTop,behavior:e?"smooth":"auto"}),this.active=i,this.emit("d-select",{letter:i}))}connectedCallback(){super.connectedCallback(),this.active=this.groups[0]?.letter??""}pick(i){this.bubble=i,this.jumpTo(i,!1)}render(){return l`
+    `];I([o({type:String})],z.prototype,"text",2);I([o({type:String,reflect:!0})],z.prototype,"tone",2);I([o({type:Boolean,reflect:!0})],z.prototype,"marquee",2);I([o({type:Boolean,reflect:!0})],z.prototype,"multiline",2);I([o({type:Boolean,reflect:!0})],z.prototype,"closable",2);I([o({type:String,attribute:"action-text"})],z.prototype,"actionText",2);I([o({type:String,attribute:"marquee-duration"})],z.prototype,"marqueeDuration",2);z=I([d("m-notice-bar")],z);var Gi=Object.defineProperty,Zi=Object.getOwnPropertyDescriptor,Ge=(i,e,t,a)=>{for(var r=a>1?void 0:a?Zi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Gi(e,t,r),r};let ce=class extends u{constructor(){super(...arguments),this.groups=[],this.active="",this.bubble="",this.onScroll=()=>{const i=this.renderRoot.querySelector(".scroller");if(!i)return;const e=[...this.renderRoot.querySelectorAll("[data-letter]")];let t=e[0]?.dataset.letter??"";for(const a of e)if(a.offsetTop-i.scrollTop<=30)t=a.dataset.letter??t;else break;t&&(this.active=t)},this.railMove=i=>{const e=this.renderRoot.querySelector(".rail");if(!e)return;const t=e.getBoundingClientRect(),a=Math.min(.999,Math.max(0,(i.clientY-t.top)/t.height)),r=this.groups[Math.floor(a*this.groups.length)];r&&r.letter!==this.bubble&&this.pick(r.letter)},this.railDown=i=>{i.currentTarget.setPointerCapture?.(i.pointerId),this.railMove(i)},this.railUp=()=>{this.bubble=""}}jumpTo(i,e=!0){if(!i)return;const t=this.renderRoot.querySelector(`[data-letter="${CSS.escape(i)}"]`),a=this.renderRoot.querySelector(".scroller");!t||!a||(a.scrollTo({top:t.offsetTop,behavior:e?"smooth":"auto"}),this.active=i,this.emit("d-select",{letter:i}))}connectedCallback(){super.connectedCallback(),this.active=this.groups[0]?.letter??""}pick(i){this.bubble=i,this.jumpTo(i,!1)}render(){return l`
       <div class="wrap">
         <div class="scroller" tabindex="0" role="region" aria-label="Index list" @scroll=${this.onScroll}>
           ${this.groups.map(i=>l`
@@ -2909,7 +2967,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         </div>
         <span class=${`bubble ${this.bubble?"show":""}`} aria-hidden="true">${this.bubble}</span>
       </div>
-    `}};le.styles=[p,c`
+    `}};ce.styles=[p,c`
       :host {
         display: block;
       }
@@ -3029,7 +3087,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         opacity: 1;
         transform: scale(1);
       }
-    `];He([o({attribute:!1})],le.prototype,"groups",2);He([g()],le.prototype,"active",2);He([g()],le.prototype,"bubble",2);le=He([d("m-index-bar")],le);var Zi=Object.defineProperty,Ji=Object.getOwnPropertyDescriptor,T=(i,e,t,a)=>{for(var r=a>1?void 0:a?Ji(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Zi(e,t,r),r};let k=class extends u{constructor(){super(...arguments),this.value=1,this.min=0,this.max=99,this.step=1,this.precision=0,this.disabled=!1,this.size="md",this.label="Quantity"}clamp(e){const t=Number.isFinite(e)?e:this.min,a=Math.min(this.max,Math.max(this.min,t));return Number(a.toFixed(Math.max(0,Math.min(10,this.precision))))}commit(e){if(this.disabled)return;const t=this.clamp(e);t!==this.value&&(this.value=t,this.emit("d-change",{value:t}))}format(){return this.value.toFixed(Math.max(0,Math.min(10,this.precision)))}render(){return l`
+    `];Ge([o({attribute:!1})],ce.prototype,"groups",2);Ge([g()],ce.prototype,"active",2);Ge([g()],ce.prototype,"bubble",2);ce=Ge([d("m-index-bar")],ce);var Ji=Object.defineProperty,Qi=Object.getOwnPropertyDescriptor,T=(i,e,t,a)=>{for(var r=a>1?void 0:a?Qi(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Ji(e,t,r),r};let k=class extends u{constructor(){super(...arguments),this.value=1,this.min=0,this.max=99,this.step=1,this.precision=0,this.disabled=!1,this.size="md",this.label="Quantity"}clamp(e){const t=Number.isFinite(e)?e:this.min,a=Math.min(this.max,Math.max(this.min,t));return Number(a.toFixed(Math.max(0,Math.min(10,this.precision))))}commit(e){if(this.disabled)return;const t=this.clamp(e);t!==this.value&&(this.value=t,this.emit("d-change",{value:t}))}format(){return this.value.toFixed(Math.max(0,Math.min(10,this.precision)))}render(){return l`
       <div class="stepper">
         <button
           type="button"
@@ -3163,14 +3221,14 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
       :host([disabled]) .stepper {
         background: var(--ui-color-surface-sunken);
       }
-    `];T([o({type:Number})],k.prototype,"value",2);T([o({type:Number})],k.prototype,"min",2);T([o({type:Number})],k.prototype,"max",2);T([o({type:Number})],k.prototype,"step",2);T([o({type:Number})],k.prototype,"precision",2);T([o({type:Boolean,reflect:!0})],k.prototype,"disabled",2);T([o({type:String,reflect:!0})],k.prototype,"size",2);T([o({type:String,attribute:"aria-label"})],k.prototype,"label",2);k=T([d("m-stepper")],k);var Qi=Object.defineProperty,er=Object.getOwnPropertyDescriptor,P=(i,e,t,a)=>{for(var r=a>1?void 0:a?er(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&Qi(e,t,r),r};let ce=class extends u{constructor(){super(...arguments),this.columns=4,this.border=!1,this.square=!1}syncSquare(){this.querySelectorAll("m-grid-item").forEach(i=>{i.toggleAttribute("square",this.square)})}updated(i){i.has("square")&&this.syncSquare()}render(){return l`
+    `];T([o({type:Number})],k.prototype,"value",2);T([o({type:Number})],k.prototype,"min",2);T([o({type:Number})],k.prototype,"max",2);T([o({type:Number})],k.prototype,"step",2);T([o({type:Number})],k.prototype,"precision",2);T([o({type:Boolean,reflect:!0})],k.prototype,"disabled",2);T([o({type:String,reflect:!0})],k.prototype,"size",2);T([o({type:String,attribute:"aria-label"})],k.prototype,"label",2);k=T([d("m-stepper")],k);var er=Object.defineProperty,tr=Object.getOwnPropertyDescriptor,P=(i,e,t,a)=>{for(var r=a>1?void 0:a?tr(e,t):e,s=i.length-1,n;s>=0;s--)(n=i[s])&&(r=(a?n(e,t,r):n(r))||r);return a&&r&&er(e,t,r),r};let de=class extends u{constructor(){super(...arguments),this.columns=4,this.border=!1,this.square=!1}syncSquare(){this.querySelectorAll("m-grid-item").forEach(i=>{i.toggleAttribute("square",this.square)})}updated(i){i.has("square")&&this.syncSquare()}render(){return l`
       <div
         class="grid ${this.border?"border":""}"
         style=${`--columns:${Math.max(1,Math.min(6,this.columns))}`}
       >
         <slot @slotchange=${()=>this.syncSquare()}></slot>
       </div>
-    `}};ce.styles=[p,c`
+    `}};de.styles=[p,c`
       :host {
         display: block;
       }
@@ -3185,7 +3243,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         gap: 0.5px;
         background: var(--ui-color-separator);
       }
-    `];P([o({type:Number})],ce.prototype,"columns",2);P([o({type:Boolean,reflect:!0})],ce.prototype,"border",2);P([o({type:Boolean,reflect:!0})],ce.prototype,"square",2);ce=P([d("m-grid")],ce);let te=class extends u{constructor(){super(...arguments),this.label="",this.badge="",this.disabled=!1,this.square=!1}render(){return l`
+    `];P([o({type:Number})],de.prototype,"columns",2);P([o({type:Boolean,reflect:!0})],de.prototype,"border",2);P([o({type:Boolean,reflect:!0})],de.prototype,"square",2);de=P([d("m-grid")],de);let ie=class extends u{constructor(){super(...arguments),this.label="",this.badge="",this.disabled=!1,this.square=!1}render(){return l`
       <div class="wrap">
         <button
           type="button"
@@ -3198,7 +3256,7 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         </button>
         ${this.badge?l`<span class="badge">${this.badge}</span>`:h}
       </div>
-    `}};te.styles=[p,c`
+    `}};ie.styles=[p,c`
       :host {
         display: block;
         min-width: 0;
@@ -3278,4 +3336,4 @@ import{i as c,a as Lt,n as o,b as l,t as d,A as h,r as g,o as tt}from"./desktop-
         aspect-ratio: 1;
         min-height: 0;
       }
-    `];P([o({type:String})],te.prototype,"label",2);P([o({type:String})],te.prototype,"badge",2);P([o({type:Boolean,reflect:!0})],te.prototype,"disabled",2);P([o({type:Boolean,reflect:!0})],te.prototype,"square",2);te=P([d("m-grid-item")],te);
+    `];P([o({type:String})],ie.prototype,"label",2);P([o({type:String})],ie.prototype,"badge",2);P([o({type:Boolean,reflect:!0})],ie.prototype,"disabled",2);P([o({type:Boolean,reflect:!0})],ie.prototype,"square",2);ie=P([d("m-grid-item")],ie);

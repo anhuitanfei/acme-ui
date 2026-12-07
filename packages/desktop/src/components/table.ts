@@ -269,6 +269,9 @@ export class DTable extends DesktopElement {
       col.check {
         width: 44px;
       }
+      col.expand {
+        width: 44px;
+      }
       col.actions {
         width: 44px;
       }
@@ -478,6 +481,27 @@ export class DTable extends DesktopElement {
       .tree-toggle[aria-expanded='true'] svg,
       .expand-toggle[aria-expanded='true'] svg {
         transform: rotate(90deg);
+      }
+      .expand-cell {
+        padding: 0;
+        text-align: center;
+      }
+      .expand-cell .expand-toggle {
+        margin: 0;
+      }
+      .expand-toggle:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .expand-toggle:disabled:hover {
+        background: none;
+        color: var(--ui-color-text-subtle);
+      }
+      .expand-toggle.expand-all {
+        color: var(--ui-color-text-muted);
+      }
+      .expand-toggle.expand-all[aria-expanded='true'] svg {
+        transform: rotate(180deg);
       }
       .cell-inline {
         display: inline-flex;
@@ -808,8 +832,11 @@ export class DTable extends DesktopElement {
   @property({ attribute: 'sort-mode' }) sortMode: 'single' | 'multiple' = 'single';
   @property({ attribute: false }) sorts?: TableSort[];
   @property({ attribute: 'expandable', type: Boolean }) expandable = false;
+  @property({ attribute: 'expand-column', type: Boolean }) expandColumn = false;
+  @property({ attribute: 'expand-actions', type: Boolean }) expandActions = false;
   @property({ attribute: false }) expandedRowKeys?: Array<string | number>;
   @property({ attribute: false }) expandRender?: (row: TableRow) => unknown;
+  @property({ attribute: false }) expandIconRender?: (row: TableRow, expanded: boolean) => unknown;
   @property({ attribute: false }) rowExpandable?: (row: TableRow) => boolean;
   @property({ attribute: 'editable', type: Boolean }) editable = false;
   @property({ attribute: false }) editValues?: Record<string, unknown>;
@@ -961,7 +988,7 @@ export class DTable extends DesktopElement {
 
   private fixedOffsets(): { left: Map<string, number>; right: Map<string, number> } {
     const left = new Map<string, number>();
-    let offset = this.selectable ? 44 : 0;
+    let offset = (this.expandColumnActive() ? 44 : 0) + (this.selectable || this.selectionType === 'radio' ? 44 : 0);
     const columns = this.leafColumns();
     const leftCount = this.leftFixedCount();
     columns.slice(0, leftCount).forEach((column) => {
@@ -1217,6 +1244,86 @@ export class DTable extends DesktopElement {
     this.emit('d-expand', { key, expanded: !isOpen, expandedKeys: next });
   }
 
+  private expandColumnActive(): boolean {
+    return this.expandable && this.expandColumn;
+  }
+
+  private allRows(rows: TableRow[]): TableRow[] {
+    return rows.flatMap((row) => [row, ...this.allRows(row.children ?? [])]);
+  }
+
+  private expandableRowKeys(): string[] {
+    return this.allRows(this.pageRows().rows)
+      .filter((row) => (this.rowExpandable ? this.rowExpandable(row) : true))
+      .map((row) => this.key(row));
+  }
+
+  /** Expand every expandable detail row on the current page. */
+  expandAll(): void {
+    this.setAllExpanded(true);
+  }
+
+  /** Collapse every detail row. */
+  collapseAll(): void {
+    this.setAllExpanded(false);
+  }
+
+  private setAllExpanded(open: boolean): void {
+    if (!this.expandable) return;
+    const next = open ? this.expandableRowKeys() : [];
+    if (!this.expandedRowKeys) this.internalExpanded = next;
+    this.emit('d-expand-all', { expanded: open, expandedKeys: next });
+  }
+
+  private expandIcon(row: TableRow, isExpanded: boolean) {
+    if (this.expandIconRender) return this.expandIconRender(row, isExpanded);
+    return html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>`;
+  }
+
+  private expandToggle(row: TableRow, key: string, isExpanded: boolean, canExpand: boolean) {
+    if (!this.expandable) return nothing;
+    if (!canExpand) {
+      return html`<button
+        type="button"
+        class="expand-toggle"
+        disabled
+        aria-label=${`No details for ${key}`}
+        aria-disabled="true"
+        title="No details"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+      </button>`;
+    }
+    return html`<button
+      type="button"
+      class="expand-toggle"
+      aria-label=${`${isExpanded ? 'Collapse' : 'Expand'} details ${key}`}
+      aria-expanded=${isExpanded ? 'true' : 'false'}
+      title=${isExpanded ? 'Collapse details' : 'Expand details'}
+      @click=${() => this.toggleExpanded(key)}
+    >
+      ${this.expandIcon(row, isExpanded)}
+    </button>`;
+  }
+
+  private expandHeader(allExpanded: boolean) {
+    if (!this.expandActions) return html`<span class="sr-only">Details</span>`;
+    const label = allExpanded ? 'Collapse all details on this page' : 'Expand all details on this page';
+    return html`<button
+      type="button"
+      class="expand-toggle expand-all"
+      aria-label=${label}
+      aria-expanded=${allExpanded ? 'true' : 'false'}
+      title=${label}
+      @click=${() => this.setAllExpanded(!allExpanded)}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m7 9 5 5 5-5"></path>
+        <path d="m7 4 5 5 5-5"></path>
+      </svg>
+    </button>`;
+  }
+
   private toggleRow(key: string, checked: boolean): void {
     if (this.selectionType === 'radio') {
       this.selectedKeys = checked ? [key] : [];
@@ -1440,7 +1547,10 @@ export class DTable extends DesktopElement {
     const expanded = this.expandedSet();
     const selected = this.selectedSet();
     const selectable = this.selectable || this.selectionType === 'radio';
-    const totalColumns = columns.length + (selectable ? 1 : 0) + 1;
+    const expandColumn = this.expandColumnActive();
+    const totalColumns = columns.length + (selectable ? 1 : 0) + (expandColumn ? 1 : 0) + 1;
+    const expandableKeys = expandColumn ? this.expandableRowKeys() : [];
+    const allExpanded = expandableKeys.length > 0 && expandableKeys.every((key) => expanded.has(key));
     const virtualActive = this.virtual && !groups && !this.expandable && !flat.some((item) => item.hasChildren);
     const window = this.virtualWindow(flat.length);
     const visibleRows = virtualActive ? flat.slice(window.start, window.end) : flat;
@@ -1545,6 +1655,7 @@ export class DTable extends DesktopElement {
           >
             <caption class="sr-only">${this.caption || this.label || 'Data table'}</caption>
             <colgroup>
+              ${expandColumn ? html`<col class="expand" />` : nothing}
               ${selectable ? html`<col class="check" />` : nothing}
               ${columns.map((column) => html`<col data-col=${column.key} style=${`width:${this.columnWidth(column)}px`} />`)}
               <col class="actions" />
@@ -1552,8 +1663,13 @@ export class DTable extends DesktopElement {
             <thead>
               ${groups
                 ? html`<tr class="groups">
+                    ${expandColumn
+                      ? html`<th role="columnheader" rowspan="2" class=${`expand-cell ${this.leftFixedCount() ? 'fixed-left' : ''}`} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                          ${this.expandHeader(allExpanded)}
+                        </th>`
+                      : nothing}
                     ${selectable
-                      ? html`<th role="columnheader" rowspan="2" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                      ? html`<th role="columnheader" rowspan="2" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? `left:${expandColumn ? 44 : 0}px` : ''}>
                           ${this.selectionType === 'checkbox'
                             ? html`<input
                                 class="check"
@@ -1576,8 +1692,13 @@ export class DTable extends DesktopElement {
                   </tr>`
                 : nothing}
               <tr>
+                ${expandColumn && !groups
+                  ? html`<th role="columnheader" class=${`expand-cell ${this.leftFixedCount() ? 'fixed-left' : ''}`} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                      ${this.expandHeader(allExpanded)}
+                    </th>`
+                  : nothing}
                 ${selectable && !groups
-                  ? html`<th role="columnheader" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                  ? html`<th role="columnheader" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? `left:${expandColumn ? 44 : 0}px` : ''}>
                       ${this.selectionType === 'checkbox'
                         ? html`<input
                             class="check"
@@ -1605,6 +1726,7 @@ export class DTable extends DesktopElement {
               ${this.loading
                 ? Array.from({ length: 6 }).map(
                     () => html`<tr>
+                      ${expandColumn ? html`<td role="gridcell"></td>` : nothing}
                       ${selectable ? html`<td role="gridcell"></td>` : nothing}
                       ${columns.map(
                         (_, index) => html`<td role="gridcell"><div class="sk" style=${`width:${45 + ((index * 17) % 40)}%`}></div></td>`,
@@ -1651,8 +1773,13 @@ export class DTable extends DesktopElement {
                       tabindex=${isSelected || (this.selectedKeys.length === 0 && rowIndex === 0) ? '0' : '-1'}
                       @keydown=${(event: KeyboardEvent) => this.onRowKey(event, row, rowNumber)}
                     >
+                      ${expandColumn
+                        ? html`<td role="gridcell" class=${`expand-cell ${this.leftFixedCount() ? 'fixed-left' : ''}`} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                            ${this.expandToggle(row, key, isExpanded, canExpand)}
+                          </td>`
+                        : nothing}
                       ${selectable
-                        ? html`<td role="gridcell" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? 'left:0px' : ''}>
+                        ? html`<td role="gridcell" class=${this.leftFixedCount() ? 'fixed-left' : ''} style=${this.leftFixedCount() ? `left:${expandColumn ? 44 : 0}px` : ''}>
                             ${this.selectionType === 'radio'
                               ? html`<input
                                   class="check"
@@ -1691,17 +1818,7 @@ export class DTable extends DesktopElement {
                                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
                                     </button>`
                                   : nothing}
-                                ${canExpand
-                                  ? html`<button
-                                      type="button"
-                                      class="expand-toggle"
-                                      aria-label=${`${isExpanded ? 'Collapse' : 'Expand'} details ${key}`}
-                                      aria-expanded=${isExpanded ? 'true' : 'false'}
-                                      @click=${() => this.toggleExpanded(key)}
-                                    >
-                                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
-                                    </button>`
-                                  : nothing}
+                                ${!expandColumn ? this.expandToggle(row, key, isExpanded, canExpand) : nothing}
                                 ${this.cellContent(row, column, rowNumber)}
                               </span>`
                             : this.cellContent(row, column, rowNumber)}
@@ -1738,6 +1855,7 @@ export class DTable extends DesktopElement {
             ${this.summary && Object.keys(this.summary).length
               ? html`<tfoot>
                   <tr>
+                    ${expandColumn ? html`<td role="gridcell"></td>` : nothing}
                     ${selectable ? html`<td role="gridcell"></td>` : nothing}
                     ${columns.map(
                       (column, index) => html`<td role="gridcell" class=${column.align ?? ''}>

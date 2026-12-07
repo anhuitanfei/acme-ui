@@ -249,6 +249,13 @@ export const eventRows: EventRow[] = [
   {
     "package": "@ui-kit/desktop",
     "tag": "d-list",
+    "event": "d-expand",
+    "legacy": "",
+    "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-list",
     "event": "d-load-more",
     "legacy": "",
     "detail": "Record<string, never>"
@@ -448,6 +455,13 @@ export const eventRows: EventRow[] = [
     "event": "d-expand",
     "legacy": "",
     "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-table",
+    "event": "d-expand-all",
+    "legacy": "",
+    "detail": "{ expanded: unknown; expandedKeys: unknown }"
   },
   {
     "package": "@ui-kit/desktop",
@@ -665,6 +679,13 @@ export const eventRows: EventRow[] = [
     "event": "m-select",
     "legacy": "",
     "detail": "{ title: string }"
+  },
+  {
+    "package": "@ui-kit/mobile",
+    "tag": "m-list-section",
+    "event": "m-toggle",
+    "legacy": "",
+    "detail": "{ open: unknown }"
   },
   {
     "package": "@ui-kit/mobile",

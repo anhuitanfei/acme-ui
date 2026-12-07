@@ -37,7 +37,7 @@ const toc: TocItem[] = [
 ];
 
 const specs: Record<string, { zh: string; en: string }> = {
-  table: { zh: '固定列 · 列宽拖拽 · 多列排序 · 筛选 · 分页 · 选择 · 树形 · 虚拟滚动', en: 'Fixed columns · resize · multi-sort · filters · pages · selection · trees · virtual' },
+  table: { zh: '固定列 · 列宽拖拽 · 多列排序 · 筛选 · 分页 · 选择 · 可展开列 · 树形 · 虚拟滚动', en: 'Fixed columns · resize · multi-sort · filters · pages · selection · expandable column · trees · virtual' },
   'command-palette': { zh: '640px 面板 · 30px 模糊 · 方向键与 Enter', en: '640px panel · 30px blur · arrows and Enter' },
   'context-menu': { zh: '216px 菜单 · 12px 圆角 · 红色危险项', en: '216px menu · 12px radius · red destructive item' },
   sidebar: { zh: '248px / 72px · 选中项 2px 强调条', en: '248px / 72px · 2px selected indicator' },

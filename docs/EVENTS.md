@@ -40,6 +40,7 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/desktop | `d-input-number` | `d-change` | — | `{ value: unknown }` |
 | @ui-kit/desktop | `d-input-number` | `d-input` | — | `{ value: unknown }` |
 | @ui-kit/desktop | `d-list` | `d-action` | — | `{ id: unknown; action: unknown }` |
+| @ui-kit/desktop | `d-list` | `d-expand` | — | `{ key: unknown; expanded: unknown; expandedKeys: unknown }` |
 | @ui-kit/desktop | `d-list` | `d-load-more` | — | `Record<string, never>` |
 | @ui-kit/desktop | `d-mentions` | `d-change` | — | `{ value: string; mention: unknown }` |
 | @ui-kit/desktop | `d-mentions` | `d-input` | — | `{ value: string }` |
@@ -69,6 +70,7 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/desktop | `d-table` | `d-column-order` | — | `{ order: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-column-resize` | — | `{ index: unknown; key: unknown; width: unknown; widthPx: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-expand` | — | `{ key: unknown; expanded: unknown; expandedKeys: unknown }` |
+| @ui-kit/desktop | `d-table` | `d-expand-all` | — | `{ expanded: unknown; expandedKeys: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-filter` | — | `{ key: unknown; value: unknown; values: unknown; filters: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-page-change` | — | `{ page: unknown; pageSize: unknown; total: unknown }` |
 | @ui-kit/desktop | `d-table` | `d-row-menu` | — | `{ key: unknown; row: unknown; x: unknown; y: unknown }` |
@@ -100,6 +102,7 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/mobile | `m-index-bar` | `m-select` | `d-select` | `{ letter: unknown }` |
 | @ui-kit/mobile | `m-input` | `m-input` | — | `{ value: string }` |
 | @ui-kit/mobile | `m-list-cell` | `m-select` | — | `{ title: string }` |
+| @ui-kit/mobile | `m-list-section` | `m-toggle` | — | `{ open: unknown }` |
 | @ui-kit/mobile | `m-nav-bar` | `m-back` | — | `Record<string, never>` |
 | @ui-kit/mobile | `m-notice-bar` | `m-click` | `d-click` | `Record<string, never>` |
 | @ui-kit/mobile | `m-notice-bar` | `m-close` | — | `Record<string, never>` |

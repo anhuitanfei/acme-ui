@@ -12,6 +12,7 @@ export interface DTableProps extends UiElementProps<Elements.DTable> {
   onDColumnChange?: (event: CustomEvent<{ hiddenKeys: unknown; order: unknown }>) => void;
   onDColumnOrder?: (event: CustomEvent<{ order: unknown }>) => void;
   onDExpand?: (event: CustomEvent<{ key: unknown; expanded: unknown; expandedKeys: unknown }>) => void;
+  onDExpandAll?: (event: CustomEvent<{ expanded: unknown; expandedKeys: unknown }>) => void;
   onDSelectionChange?: (event: CustomEvent<{ keys: Array<string | number>; selectedRows: unknown }>) => void;
   onDPageChange?: (event: CustomEvent<{ page: unknown; pageSize: unknown; total: unknown }>) => void;
   onDColumnResize?: (event: CustomEvent<{ index: unknown; key: unknown; width: unknown; widthPx: unknown }>) => void;
@@ -20,6 +21,6 @@ export interface DTableProps extends UiElementProps<Elements.DTable> {
   onDSearch?: (event: CustomEvent<{ value: unknown }>) => void;
 }
 
-export const DTable = createUiElement<Elements.DTable, DTableProps>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes', 'pagination', 'selectionType', 'preserveSelectedRowKeys', 'sortMode', 'sorts', 'expandable', 'expandedRowKeys', 'expandRender', 'rowExpandable', 'editable', 'editValues', 'height', 'stickyHeader', 'virtual', 'rowHeight', 'summary', 'summaryLabel', 'bordered', 'striped', 'size', 'rowClassName', 'searchable', 'searchPlaceholder', 'searchText', 'columnPanel', 'columnDraggable', 'hiddenColumnKeys', 'columnOrder', 'caption', 'label']);
+export const DTable = createUiElement<Elements.DTable, DTableProps>('d-table', ['columns', 'rows', 'selectedKeys', 'keyField', 'selectable', 'resizable', 'loading', 'emptyTitle', 'emptyHint', 'clearLabel', 'countSuffix', 'filters', 'paginated', 'pageSize', 'pageSizes', 'pagination', 'selectionType', 'preserveSelectedRowKeys', 'sortMode', 'sorts', 'expandable', 'expandColumn', 'expandActions', 'expandedRowKeys', 'expandRender', 'expandIconRender', 'rowExpandable', 'editable', 'editValues', 'height', 'stickyHeader', 'virtual', 'rowHeight', 'summary', 'summaryLabel', 'bordered', 'striped', 'size', 'rowClassName', 'searchable', 'searchPlaceholder', 'searchText', 'columnPanel', 'columnDraggable', 'hiddenColumnKeys', 'columnOrder', 'caption', 'label']);
 
 export default { DTable };

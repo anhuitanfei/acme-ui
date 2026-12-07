@@ -553,6 +553,18 @@
           "description": "Show row expansion toggles"
         },
         {
+          "name": "expandColumn",
+          "type": "boolean",
+          "default": "false",
+          "description": "Dedicated expand icon column before selection"
+        },
+        {
+          "name": "expandActions",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show expand-all and collapse-all in the header"
+        },
+        {
           "name": "expandedRowKeys",
           "type": "Array<string | number>",
           "default": "undefined",
@@ -565,10 +577,16 @@
           "description": "Expanded row content"
         },
         {
+          "name": "expandIconRender",
+          "type": "(row: TableRow, expanded: boolean)",
+          "default": "> unknown",
+          "description": "Custom expand icon content"
+        },
+        {
           "name": "rowExpandable",
           "type": "(row: TableRow)",
           "default": "> boolean",
-          "description": "Limit which rows can expand"
+          "description": "Limit which rows can expand; the button is disabled otherwise"
         },
         {
           "name": "editable",
@@ -717,6 +735,10 @@
         {
           "name": "d-expand",
           "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
+        },
+        {
+          "name": "d-expand-all",
+          "detail": "{ expanded: unknown; expandedKeys: unknown }"
         },
         {
           "name": "d-filter",
@@ -3110,12 +3132,40 @@
           "type": "boolean",
           "default": "false",
           "description": ""
+        },
+        {
+          "name": "expandable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Show a per-item detail toggle"
+        },
+        {
+          "name": "expandedKeys",
+          "type": "Array<string | number>",
+          "default": "undefined",
+          "description": "Controlled expanded item keys"
+        },
+        {
+          "name": "expandRender",
+          "type": "(item: ListItem)",
+          "default": "> unknown",
+          "description": "Expanded detail content; empty when omitted"
+        },
+        {
+          "name": "rowExpandable",
+          "type": "(item: ListItem)",
+          "default": "> boolean",
+          "description": "Limit which items can expand; the button is disabled otherwise"
         }
       ],
       "events": [
         {
           "name": "d-action",
           "detail": "{ id: unknown; action: unknown }"
+        },
+        {
+          "name": "d-expand",
+          "detail": "{ key: unknown; expanded: unknown; expandedKeys: unknown }"
         },
         {
           "name": "d-load-more",

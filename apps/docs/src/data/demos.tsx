@@ -458,8 +458,59 @@ const DesktopTableTreeDemo: ComponentType<DemoProps> = ({ locale }) => {
   );
 };
 
-const DesktopTableEditableDemo: ComponentType<DemoProps> = ({ locale }) => {
-  const [rows, setRows] = useState(() => tableRichRowsFor(locale).slice(0, 5));
+const DesktopTableExpandableDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [expanded, setExpanded] = useState<string[]>(['tree-1']);
+  const [lastEvent, setLastEvent] = useState('');
+  const ref = useDetails<HTMLElement>({
+    'd-expand': (detail) => {
+      setExpanded((detail.expandedKeys as string[]) ?? []);
+      setLastEvent(c(locale, `${detail.expanded ? '展开' : '收起'} ${detail.key}`, `${detail.expanded ? 'Expanded' : 'Collapsed'} ${detail.key}`));
+    },
+    'd-expand-all': (detail) => {
+      setExpanded((detail.expandedKeys as string[]) ?? []);
+      setLastEvent(
+        detail.expanded
+          ? c(locale, '已展开当前页全部详情', 'Expanded all details on this page')
+          : c(locale, '已收起全部详情', 'Collapsed all details'),
+      );
+    },
+  });
+  const rows = tableTreeRowsFor(locale);
+  return (
+    <Stack>
+      <d-table
+        ref={ref}
+        data-testid="table-expandable"
+        columns={richTableColumns(locale).filter((column) => ['name', 'owner', 'status', 'amount'].includes(column.key))}
+        rows={rows}
+        selectable
+        expandable
+        expandColumn
+        expandActions
+        expandedRowKeys={expanded}
+        rowExpandable={(row: TableRichRow) => row.id !== 'tree-3'}
+        expandIconRender={(_row: TableRichRow, open: boolean) => (open ? '−' : '+')}
+        expandRender={(row: TableRichRow) =>
+          c(
+            locale,
+            `负责人 ${row.owner} · 金额 $${row.amount.toLocaleString()}。${row.note}`,
+            `Owner ${row.owner} · Amount $${row.amount.toLocaleString()}. ${row.note}`,
+          )
+        }
+      ></d-table>
+      <p className="demo-note" data-testid="table-expand-note">
+        {lastEvent ||
+          c(
+            locale,
+            '图标列可自定义，受控展开，末行没有详情因此禁用；选择列、固定列与树形子行可同时使用。按 Tab 可聚焦展开按钮。',
+            'The icon column is customizable and expansion is controlled. The last row has no details and is disabled. Selection, fixed columns and tree children coexist; Tab reaches the expand buttons.',
+          )}
+      </p>
+    </Stack>
+  );
+};
+
+const DesktopTableEditableDemo: ComponentType<DemoProps> = ({ locale }) => {  const [rows, setRows] = useState(() => tableRichRowsFor(locale).slice(0, 5));
   const [lastEdit, setLastEdit] = useState('');
   const ref = useDetails<HTMLElement>({
     'd-cell-edit': (detail) => {
@@ -1369,9 +1420,12 @@ const mobileListIcons: Record<string, ReactNode> = {
   ),
 };
 
-const MobileListCellDemo: ComponentType<DemoProps> = ({ locale }) => (
+const MobileListCellDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [open, setOpen] = useState(true);
+  const ref = useDetails<HTMLElement>({ 'm-toggle': (detail) => setOpen(Boolean(detail.open)) });
+  return (
   <MobilePage>
-    <m-list-section header={c(locale, '网络', 'Network')}>
+    <m-list-section ref={ref} data-testid="mobile-list-section" collapsible open={open} header={c(locale, '网络', 'Network')} footer={c(locale, '点击分组标题收起或展开。', 'Tap the group header to collapse or expand.')}>
       <m-list-cell title={c(locale, '无线局域网', 'Wi-Fi')} value="Acme Office" chevron interactive icon-tone="sky" onClick={() => showToast(c(locale, '无线局域网已连接', 'Wi-Fi connected'))}>
         <span slot="icon" className="m-cell-icon">{mobileListIcons.wifi}</span>
       </m-list-cell>
@@ -1395,10 +1449,11 @@ const MobileListCellDemo: ComponentType<DemoProps> = ({ locale }) => (
       </m-list-cell>
     </m-list-section>
     <p className="demo-note">
-      {c(locale, '有图标时分隔线从 64px 内缩；整行按压高亮 6%。', 'With an icon, dividers inset 64px; the whole row presses at 6%.')}
+      {c(locale, '有图标时分隔线从 64px 内缩；分组标题可键盘聚焦并切换展开状态。', 'With an icon, dividers inset 64px; the group header is keyboard focusable and toggles expansion.')}
     </p>
   </MobilePage>
-);
+  );
+};
 
 const MobileActionSheetDemo: ComponentType<DemoProps> = ({ locale }) => {
   const [open, setOpen] = useState(false);
@@ -1563,6 +1618,7 @@ const desktopDemosBase: Record<string, ComponentType<DemoProps>> = {
   'table:sort-filter': DesktopTableSortFilterDemo,
   'table:fixed': DesktopTableFixedDemo,
   'table:tree-expand': DesktopTableTreeDemo,
+  'table:expandable': DesktopTableExpandableDemo,
   'table:editable': DesktopTableEditableDemo,
   'table:virtual': DesktopTableVirtualDemo,
   'table:remote': DesktopTableRemoteDemo,
