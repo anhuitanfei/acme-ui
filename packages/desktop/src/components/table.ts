@@ -71,6 +71,34 @@ export class DTable extends DesktopElement {
     css`
       :host {
         display: block;
+        --_table-header-bg: var(--ui-table-header-bg);
+        --_table-header-hover-bg: var(--ui-table-header-hover-bg);
+        --_table-header-fg: var(--ui-table-header-fg);
+        --_table-header-muted-fg: var(--ui-table-header-muted-fg);
+        --_table-header-border: var(--ui-table-header-border);
+        --_table-header-shadow: var(--ui-table-header-shadow);
+        --_table-header-height: var(--ui-table-header-height);
+        --_table-header-group-height: var(--ui-table-header-group-height);
+        --_table-header-font-size: var(--ui-table-header-font-size);
+        --_table-header-font-weight: var(--ui-table-header-font-weight);
+        --_table-header-tracking: var(--ui-table-header-tracking);
+        --_table-header-line-height: var(--ui-table-header-line-height);
+        --_table-header-transform: none;
+      }
+      :host([header-tone='plain']) {
+        --_table-header-bg: var(--ui-color-surface);
+        --_table-header-hover-bg: transparent;
+        --_table-header-fg: var(--ui-color-label-2);
+        --_table-header-muted-fg: var(--ui-color-label-2);
+        --_table-header-border: var(--ui-color-separator-opaque);
+        --_table-header-shadow: none;
+        --_table-header-height: 36px;
+        --_table-header-group-height: 32px;
+        --_table-header-font-size: var(--ui-text-caption-2);
+        --_table-header-font-weight: 500;
+        --_table-header-tracking: var(--ui-tracking-caption-2);
+        --_table-header-line-height: var(--ui-leading-footnote);
+        --_table-header-transform: uppercase;
       }
       .card {
         border: 1px solid var(--ui-color-border-subtle);
@@ -282,27 +310,46 @@ export class DTable extends DesktopElement {
         position: sticky;
         top: 0;
         z-index: 2;
-        height: 36px;
+        height: var(--_table-header-height);
         padding: 0 12px;
-        background: var(--ui-color-surface);
-        border-bottom: 1px solid var(--ui-color-separator-opaque);
-        color: var(--ui-color-label-2);
-        font-size: var(--ui-text-caption-2);
-        letter-spacing: var(--ui-tracking-caption-2);
-        font-weight: 500;
+        background: var(--_table-header-bg);
+        border-bottom: 1px solid var(--_table-header-border);
+        color: var(--_table-header-fg);
+        font-size: var(--_table-header-font-size);
+        letter-spacing: var(--_table-header-tracking);
+        line-height: var(--_table-header-line-height);
+        font-weight: var(--_table-header-font-weight);
         text-align: left;
-        text-transform: uppercase;
+        text-transform: var(--_table-header-transform);
         white-space: nowrap;
         user-select: none;
+        transition: background-color var(--ui-duration-fast) var(--ui-ease-standard);
+      }
+      thead th[data-sortable] {
+        cursor: pointer;
+      }
+      thead th[data-sortable]:hover {
+        background: var(--_table-header-hover-bg);
+      }
+      thead th[data-sorted] {
+        color: var(--ui-color-primary);
+      }
+      table.scrolled thead tr:last-child th {
+        box-shadow: var(--_table-header-shadow);
       }
       thead tr.groups th {
         top: 0;
-        height: 32px;
+        height: var(--_table-header-group-height);
         border-bottom: 1px solid var(--ui-color-separator);
         text-align: center;
       }
+      thead tr.groups th .head-label {
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+      }
       thead tr.groups + tr th {
-        top: 32px;
+        top: var(--_table-header-group-height);
       }
       thead th.right {
         text-align: right;
@@ -316,6 +363,13 @@ export class DTable extends DesktopElement {
         align-items: center;
         height: 100%;
         gap: 6px;
+        min-width: 0;
+      }
+      .head-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       thead th.right .head {
         justify-content: flex-end;
@@ -388,15 +442,18 @@ export class DTable extends DesktopElement {
         padding: 0 10px;
         font-size: 12px;
       }
+      table.size-sm {
+        --_table-header-height: var(--ui-table-header-height-sm);
+        --_table-header-group-height: var(--ui-table-header-group-height-sm);
+        --_table-header-font-size: var(--ui-table-header-font-size-sm);
+      }
       table.size-sm thead th {
-        height: 32px;
         padding: 0 10px;
       }
-      table.size-sm thead tr.groups th {
-        height: 30px;
-      }
-      table.size-sm thead tr.groups + tr th {
-        top: 30px;
+      table.size-lg {
+        --_table-header-height: var(--ui-table-header-height-lg);
+        --_table-header-group-height: var(--ui-table-header-group-height-lg);
+        --_table-header-font-size: var(--ui-table-header-font-size-lg);
       }
       table.size-lg tbody td {
         height: 54px;
@@ -404,8 +461,15 @@ export class DTable extends DesktopElement {
         font-size: 14px;
       }
       table.size-lg thead th {
-        height: 42px;
         padding: 0 16px;
+      }
+      :host([header-tone='plain']) table.size-sm {
+        --_table-header-height: 32px;
+        --_table-header-group-height: 30px;
+      }
+      :host([header-tone='plain']) table.size-lg {
+        --_table-header-height: 42px;
+        --_table-header-group-height: 42px;
       }
       td.right {
         text-align: right;
@@ -498,7 +562,7 @@ export class DTable extends DesktopElement {
         color: var(--ui-color-text-subtle);
       }
       .expand-toggle.expand-all {
-        color: var(--ui-color-text-muted);
+        color: var(--_table-header-muted-fg);
       }
       .expand-toggle.expand-all[aria-expanded='true'] svg {
         transform: rotate(180deg);
@@ -567,28 +631,52 @@ export class DTable extends DesktopElement {
       }
       .sort {
         display: inline-flex;
+        flex: 1 1 auto;
         align-items: center;
+        justify-content: flex-start;
         gap: 4px;
+        min-width: 0;
         height: 100%;
         padding: 0;
         margin: 0;
         color: inherit;
         font: inherit;
         letter-spacing: inherit;
+        text-align: inherit;
         text-transform: inherit;
       }
+      thead th.right .sort {
+        justify-content: flex-end;
+      }
+      thead th.center .sort {
+        justify-content: center;
+      }
       .sort:hover {
+        color: inherit;
+      }
+      thead th[data-sorted] .sort:hover {
+        color: var(--ui-color-primary-hover);
+      }
+      :host([header-tone='plain']) thead th:not([data-sorted]) .sort:hover {
         color: var(--ui-color-text);
       }
       .sort-mark {
         display: inline-flex;
+        flex: none;
         flex-direction: column;
         gap: 1px;
         color: var(--ui-color-label-4);
+        transition: color var(--ui-duration-fast) var(--ui-ease-standard);
+      }
+      thead th[data-sortable]:hover .sort-mark {
+        color: var(--ui-color-label-3);
+      }
+      thead th[data-sorted] .sort-mark {
+        color: color-mix(in srgb, var(--ui-color-primary) 40%, transparent);
       }
       .sort-mark svg {
-        width: 7px;
-        height: 4px;
+        width: 8px;
+        height: 5px;
         display: block;
       }
       .sort-mark .on {
@@ -608,14 +696,19 @@ export class DTable extends DesktopElement {
         letter-spacing: 0;
       }
       .filter {
+        position: relative;
         display: inline-grid;
         place-items: center;
+        flex: none;
         width: 20px;
         height: 20px;
         margin-right: -4px;
         padding: 0;
         border-radius: 5px;
         color: var(--ui-color-label-3);
+        transition:
+          background-color var(--ui-duration-fast) var(--ui-ease-standard),
+          color var(--ui-duration-fast) var(--ui-ease-standard);
       }
       .filter:hover,
       .filter[aria-expanded='true'] {
@@ -623,7 +716,19 @@ export class DTable extends DesktopElement {
         color: var(--ui-color-text);
       }
       .filter[data-active] {
+        background: color-mix(in srgb, var(--ui-color-primary) 10%, transparent);
         color: var(--ui-color-primary);
+      }
+      .filter[data-active]::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ui-color-primary);
+        box-shadow: 0 0 0 1.5px var(--_table-header-bg);
       }
       .filter svg {
         width: 11px;
@@ -736,6 +841,7 @@ export class DTable extends DesktopElement {
       thead th.fixed-left,
       thead th.fixed-right {
         z-index: 4;
+        background: var(--_table-header-bg);
       }
       tbody tr:hover td.fixed-left,
       tbody tr:hover td.fixed-right {
@@ -849,6 +955,7 @@ export class DTable extends DesktopElement {
   @property({ attribute: 'bordered', type: Boolean }) bordered = false;
   @property({ attribute: 'striped', type: Boolean }) striped = false;
   @property() size: TableSize = 'md';
+  @property({ attribute: 'header-tone', reflect: true }) headerTone: 'plain' | 'tinted' = 'tinted';
   @property({ attribute: false }) rowClassName?: string | ((row: TableRow, index: number) => string);
   @property({ attribute: 'searchable', type: Boolean }) searchable = false;
   @property({ attribute: 'search-placeholder' }) searchPlaceholder = 'Search';
@@ -1651,7 +1758,7 @@ export class DTable extends DesktopElement {
             aria-rowcount=${flat.length + 1 + (groups ? 1 : 0) + (this.expandable && this.expandRender ? flat.filter((item) => expanded.has(item.key)).length : 0)}
             aria-colcount=${totalColumns}
             aria-busy=${this.loading ? 'true' : 'false'}
-            class=${`${this.bordered ? 'bordered' : ''} ${this.striped ? 'striped' : ''} ${this.stickyHeader ? '' : 'no-sticky'} size-${this.size}`}
+            class=${`${this.bordered ? 'bordered' : ''} ${this.striped ? 'striped' : ''} ${this.stickyHeader ? '' : 'no-sticky'} size-${this.size} ${this.stickyHeader && this.scrollY > 0 ? 'scrolled' : ''}`}
           >
             <caption class="sr-only">${this.caption || this.label || 'Data table'}</caption>
             <colgroup>
@@ -1685,7 +1792,7 @@ export class DTable extends DesktopElement {
                       : nothing}
                     ${topColumns.map((column) =>
                       column.children?.length
-                        ? html`<th role="columnheader" colspan=${column.children.length}>${column.label}</th>`
+                        ? html`<th role="columnheader" colspan=${column.children.length}><span class="head-label">${column.label}</span></th>`
                         : this.headCell(column, 2),
                     )}
                     <th role="columnheader" rowspan="2" class=${this.rightFixedCount() ? 'fixed-right' : ''} style=${this.rightFixedCount() ? 'right:0px' : ''}><span class="sr-only">Actions</span></th>
@@ -1927,6 +2034,8 @@ export class DTable extends DesktopElement {
       class=${`${column.align ?? ''} ${this.fixedClass(column)} ${this.edgeShadow(column, 'left') || this.edgeShadow(column, 'right') ? 'shadow' : ''}`}
       style=${this.fixedStyle(column)}
       aria-sort=${this.sortDirection(column.key) === 'asc' ? 'ascending' : this.sortDirection(column.key) === 'desc' ? 'descending' : nothing}
+      ?data-sortable=${column.sortable}
+      ?data-sorted=${column.sortable && this.sortDirection(column.key) !== ''}
       draggable=${this.columnDraggable && !groups ? 'true' : nothing}
       data-key=${column.key}
       @dragstart=${() => {
@@ -1952,7 +2061,7 @@ export class DTable extends DesktopElement {
       <div class="head ${this.dragOverKey === column.key ? 'drag-over' : ''}">
         ${column.sortable
           ? html`<button type="button" class="sort" @click=${() => this.toggleSort(column)}>
-              ${column.label}
+              <span class="head-label">${column.label}</span>
               <span class="sort-mark" aria-hidden="true">
                 <svg viewBox="0 0 8 4" fill="currentColor" class=${this.sortDirection(column.key) === 'asc' ? 'on' : ''}><path d="M4 0 8 4H0z" /></svg>
                 <svg viewBox="0 0 8 4" fill="currentColor" class=${this.sortDirection(column.key) === 'desc' ? 'on' : ''}><path d="M0 0h8L4 4z" /></svg>
@@ -1961,7 +2070,7 @@ export class DTable extends DesktopElement {
                 ? html`<span class="sort-count" aria-hidden="true">${this.sortRank(column.key)}</span>`
                 : nothing}
             </button>`
-          : column.label}
+          : html`<span class="head-label">${column.label}</span>`}
         ${column.filter?.length
           ? html`<span class="filter-area">
               <button

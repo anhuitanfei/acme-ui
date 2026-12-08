@@ -655,6 +655,12 @@
           "description": "Row height and density"
         },
         {
+          "name": "headerTone",
+          "type": "'plain' | 'tinted'",
+          "default": "'tinted'",
+          "description": "Header tone; plain restores the previous flat compact header, tinted uses a branded wash with 14px/600 labels"
+        },
+        {
           "name": "rowClassName",
           "type": "string | ((row: TableRow, index: number)",
           "default": "> string)",

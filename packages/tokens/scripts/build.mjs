@@ -153,6 +153,12 @@ const tokenLines = [
   ...layoutLines,
 ];
 
+const tableSharedLines = Object.entries(tokens.table.header).map(
+  ([key, value]) => `--ui-table-header-${kebab(key)}: ${value};`,
+);
+const tableThemeLines = (theme) =>
+  Object.entries(tokens.table[theme]).map(([key, value]) => `--ui-table-${kebab(key)}: ${value};`);
+
 function brandLines(brand, theme) {
   const family = tokens.brands[brand];
   const onSolid = theme === 'light' ? '#ffffff' : '#0a0a12';
@@ -185,15 +191,18 @@ const baseBlock = [
     ...tokenLines,
     '',
     ...semanticLines('light'),
+    '',
+    ...tableSharedLines,
+    ...tableThemeLines('light'),
   ].join('\n')),
   '}',
   '',
   '[data-theme="light"] {',
-  indent(['color-scheme: light;', ...semanticLines('light')].join('\n')),
+  indent(['color-scheme: light;', ...semanticLines('light'), '', ...tableThemeLines('light')].join('\n')),
   '}',
   '',
   '[data-theme="dark"] {',
-  indent(['color-scheme: dark;', ...semanticLines('dark'), '', ...darkShadowLines].join('\n')),
+  indent(['color-scheme: dark;', ...semanticLines('dark'), '', ...tableThemeLines('dark'), '', ...darkShadowLines].join('\n')),
   '}',
 ].join('\n');
 
@@ -269,7 +278,7 @@ declare global {
 await copyFile(resolve(root, 'src/base.css'), resolve(dist, 'base.css'));
 await writeFile(
   resolve(dist, 'index.d.ts'),
-  `export interface TokenSet {\n  meta: { name: string; version: string };\n  palette: Record<string, Record<string, string>>;\n  brands: Record<string, string>;\n  defaultBrand: string;\n  semantic: { light: Record<string, unknown>; dark: Record<string, unknown> };\n  font: Record<string, Record<string, string>>;\n  space: Record<string, string>;\n  radius: Record<string, string>;\n  shadow: Record<string, string>;\n  motion: Record<string, Record<string, string>>;\n  zIndex: Record<string, string>;\n  breakpoints: Record<string, string>;\n  containerBreakpoints: Record<string, string>;\n}\n\nexport declare const tokens: TokenSet;\nexport declare const cssText: string;\nexport declare const breakpoints: Record<string, string>;\nexport declare const containerBreakpoints: Record<string, string>;\nexport default tokens;\n`,
+  `export interface TokenSet {\n  meta: { name: string; version: string };\n  palette: Record<string, Record<string, string>>;\n  brands: Record<string, string>;\n  defaultBrand: string;\n  semantic: { light: Record<string, unknown>; dark: Record<string, unknown> };\n  table: { header: Record<string, string>; light: Record<string, string>; dark: Record<string, string> };\n  font: Record<string, Record<string, string>>;\n  space: Record<string, string>;\n  radius: Record<string, string>;\n  shadow: Record<string, string>;\n  motion: Record<string, Record<string, string>>;\n  zIndex: Record<string, string>;\n  breakpoints: Record<string, string>;\n  containerBreakpoints: Record<string, string>;\n}\n\nexport declare const tokens: TokenSet;\nexport declare const cssText: string;\nexport declare const breakpoints: Record<string, string>;\nexport declare const containerBreakpoints: Record<string, string>;\nexport default tokens;\n`,
 );
 
 console.log(`[tokens] wrote dist/tokens.css (${(css.length / 1024).toFixed(1)} kB), dist/index.js, dist/index.d.ts`);
