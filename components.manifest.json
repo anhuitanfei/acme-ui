@@ -572,20 +572,20 @@
         },
         {
           "name": "expandRender",
-          "type": "(row: TableRow)",
-          "default": "> unknown",
+          "type": "(row: TableRow) => unknown",
+          "default": "undefined",
           "description": "Expanded row content"
         },
         {
           "name": "expandIconRender",
-          "type": "(row: TableRow, expanded: boolean)",
-          "default": "> unknown",
+          "type": "(row: TableRow, expanded: boolean) => unknown",
+          "default": "undefined",
           "description": "Custom expand icon content"
         },
         {
           "name": "rowExpandable",
-          "type": "(row: TableRow)",
-          "default": "> boolean",
+          "type": "(row: TableRow) => boolean",
+          "default": "undefined",
           "description": "Limit which rows can expand; the button is disabled otherwise"
         },
         {
@@ -662,8 +662,8 @@
         },
         {
           "name": "rowClassName",
-          "type": "string | ((row: TableRow, index: number)",
-          "default": "> string)",
+          "type": "string | ((row: TableRow, index: number) => string)",
+          "default": "undefined",
           "description": "Custom row class names"
         },
         {
@@ -2614,7 +2614,7 @@
           "name": "series",
           "type": "ChartSeries[]",
           "default": "[]",
-          "description": "Data series"
+          "description": "Series; supports axis: right and color"
         },
         {
           "name": "categories",
@@ -2645,9 +2645,192 @@
           "type": "boolean",
           "default": "true",
           "description": "Show grid"
+        },
+        {
+          "name": "legendPosition",
+          "type": "ChartLegendPosition",
+          "default": "'bottom'",
+          "description": "Legend position; click to toggle"
+        },
+        {
+          "name": "barMode",
+          "type": "ChartBarMode",
+          "default": "'grouped'",
+          "description": "Grouped or stacked bars"
+        },
+        {
+          "name": "donut",
+          "type": "boolean",
+          "default": "true",
+          "description": "Donut hole for pie charts"
+        },
+        {
+          "name": "chartHeight",
+          "type": "number",
+          "default": "260",
+          "description": "Chart height in pixels"
+        },
+        {
+          "name": "tickCount",
+          "type": "number",
+          "default": "5",
+          "description": "Y-axis tick count"
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "''",
+          "description": "Value unit"
+        },
+        {
+          "name": "thousandSeparator",
+          "type": "boolean",
+          "default": "true",
+          "description": "Thousands separators"
+        },
+        {
+          "name": "xAxisTitle",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "yAxisTitle",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "y2AxisTitle",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "yMin",
+          "type": "number",
+          "default": "undefined",
+          "description": ""
+        },
+        {
+          "name": "yMax",
+          "type": "number",
+          "default": "undefined",
+          "description": ""
+        },
+        {
+          "name": "y2Min",
+          "type": "number",
+          "default": "undefined",
+          "description": ""
+        },
+        {
+          "name": "y2Max",
+          "type": "number",
+          "default": "undefined",
+          "description": ""
+        },
+        {
+          "name": "valueFormatter",
+          "type": "(value: number) => string",
+          "default": "undefined",
+          "description": "Value formatter"
+        },
+        {
+          "name": "axisFormatter",
+          "type": "(value: number, axis: ChartAxis) => string",
+          "default": "undefined",
+          "description": "Tick formatter; receives the axis side"
+        },
+        {
+          "name": "tooltipFormatter",
+          "type": "(data: ChartTooltipData) => string | null | undefined",
+          "default": "undefined",
+          "description": "Custom tooltip text"
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "default": "'Total'",
+          "description": ""
+        },
+        {
+          "name": "shareLabel",
+          "type": "string",
+          "default": "'Share'",
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "default": "''",
+          "description": ""
+        },
+        {
+          "name": "unauthorized",
+          "type": "boolean",
+          "default": "false",
+          "description": ""
+        },
+        {
+          "name": "loadingText",
+          "type": "string",
+          "default": "'Loading chart…'",
+          "description": ""
+        },
+        {
+          "name": "errorText",
+          "type": "string",
+          "default": "'Unable to load chart data'",
+          "description": ""
+        },
+        {
+          "name": "unauthorizedText",
+          "type": "string",
+          "default": "'You do not have access to this chart'",
+          "description": ""
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "default": "'No data for this period'",
+          "description": ""
+        },
+        {
+          "name": "hiddenText",
+          "type": "string",
+          "default": "'All series are hidden'",
+          "description": ""
+        },
+        {
+          "name": "animation",
+          "type": "boolean",
+          "default": "true",
+          "description": "Animate updates; respects reduced motion"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "default": "''",
+          "description": "Override the graphic summary"
         }
       ],
-      "events": [],
+      "events": [
+        {
+          "name": "d-legend-change",
+          "detail": "{ seriesName: unknown; hidden: unknown; hiddenSeries: unknown }"
+        },
+        {
+          "name": "d-point-click",
+          "detail": "{ seriesName: unknown; dataIndex: unknown; value: unknown; category: unknown; percent: unknown }"
+        }
+      ],
       "slots": [],
       "since": "0.1.0"
     },
@@ -3153,14 +3336,14 @@
         },
         {
           "name": "expandRender",
-          "type": "(item: ListItem)",
-          "default": "> unknown",
+          "type": "(item: ListItem) => unknown",
+          "default": "undefined",
           "description": "Expanded detail content; empty when omitted"
         },
         {
           "name": "rowExpandable",
-          "type": "(item: ListItem)",
-          "default": "> boolean",
+          "type": "(item: ListItem) => boolean",
+          "default": "undefined",
           "description": "Limit which items can expand; the button is disabled otherwise"
         }
       ],

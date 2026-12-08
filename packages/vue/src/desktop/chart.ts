@@ -4,6 +4,6 @@ import '@ui-kit/desktop/chart';
 import type * as Elements from '@ui-kit/desktop';
 import { createVueElement } from '../create-element.js';
 
-export const DChart = createVueElement<Elements.DChart>('d-chart', ['type', 'series', 'categories', 'title', 'subtitle', 'showLegend', 'showGrid']);
+export const DChart = createVueElement<Elements.DChart>('d-chart', ['type', 'series', 'categories', 'title', 'subtitle', 'showLegend', 'showGrid', 'legendPosition', 'barMode', 'donut', 'chartHeight', 'tickCount', 'unit', 'thousandSeparator', 'xAxisTitle', 'yAxisTitle', 'y2AxisTitle', 'yMin', 'yMax', 'y2Min', 'y2Max', 'valueFormatter', 'axisFormatter', 'tooltipFormatter', 'totalLabel', 'shareLabel', 'loading', 'error', 'unauthorized', 'loadingText', 'errorText', 'unauthorizedText', 'emptyText', 'hiddenText', 'animation', 'ariaLabel']);
 
 export default { DChart };

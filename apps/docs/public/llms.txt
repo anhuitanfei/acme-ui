@@ -120,7 +120,7 @@
 
 ## 图表 Charts
 
-- [图表 Chart](https://anhuitanfei.github.io/acme-ui/#/components/chart): 纯 SVG 的折线、面积、柱状与环形图，不依赖任何图表库。
+- [图表 Chart](https://anhuitanfei.github.io/acme-ui/#/components/chart): 交互式纯 SVG 折线、面积、柱状（分组/堆叠）、环形与散点图；内置 tooltip、图例开关、双 Y 轴与键盘探索，不依赖图表库。
 
 ## AI AI
 

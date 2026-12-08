@@ -7,8 +7,10 @@ import { createUiElement, type UiElementProps } from '../create-element.js';
 
 export interface DChartProps extends UiElementProps<Elements.DChart> {
   children?: ReactNode;
+  onDPointClick?: (event: CustomEvent<{ seriesName: unknown; dataIndex: unknown; value: unknown; category: unknown; percent: unknown }>) => void;
+  onDLegendChange?: (event: CustomEvent<{ seriesName: unknown; hidden: unknown; hiddenSeries: unknown }>) => void;
 }
 
-export const DChart = createUiElement<Elements.DChart, DChartProps>('d-chart', ['type', 'series', 'categories', 'title', 'subtitle', 'showLegend', 'showGrid']);
+export const DChart = createUiElement<Elements.DChart, DChartProps>('d-chart', ['type', 'series', 'categories', 'title', 'subtitle', 'showLegend', 'showGrid', 'legendPosition', 'barMode', 'donut', 'chartHeight', 'tickCount', 'unit', 'thousandSeparator', 'xAxisTitle', 'yAxisTitle', 'y2AxisTitle', 'yMin', 'yMax', 'y2Min', 'y2Max', 'valueFormatter', 'axisFormatter', 'tooltipFormatter', 'totalLabel', 'shareLabel', 'loading', 'error', 'unauthorized', 'loadingText', 'errorText', 'unauthorizedText', 'emptyText', 'hiddenText', 'animation', 'ariaLabel']);
 
 export default { DChart };

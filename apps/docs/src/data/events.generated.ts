@@ -101,6 +101,20 @@ export const eventRows: EventRow[] = [
   },
   {
     "package": "@ui-kit/desktop",
+    "tag": "d-chart",
+    "event": "d-legend-change",
+    "legacy": "",
+    "detail": "{ seriesName: unknown; hidden: unknown; hiddenSeries: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
+    "tag": "d-chart",
+    "event": "d-point-click",
+    "legacy": "",
+    "detail": "{ seriesName: unknown; dataIndex: unknown; value: unknown; category: unknown; percent: unknown }"
+  },
+  {
+    "package": "@ui-kit/desktop",
     "tag": "d-checkbox",
     "event": "d-change",
     "legacy": "",

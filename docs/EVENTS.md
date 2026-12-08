@@ -19,6 +19,8 @@ Mobile `d-*` names are kept as deprecated aliases for one minor release.
 | @ui-kit/desktop | `d-calendar` | `d-view` | — | `{ view: unknown }` |
 | @ui-kit/desktop | `d-carousel` | `d-change` | — | `{ index: unknown; item: unknown }` |
 | @ui-kit/desktop | `d-cascader` | `d-change` | — | `{ value: string[]; options: unknown }` |
+| @ui-kit/desktop | `d-chart` | `d-legend-change` | — | `{ seriesName: unknown; hidden: unknown; hiddenSeries: unknown }` |
+| @ui-kit/desktop | `d-chart` | `d-point-click` | — | `{ seriesName: unknown; dataIndex: unknown; value: unknown; category: unknown; percent: unknown }` |
 | @ui-kit/desktop | `d-checkbox` | `d-change` | — | `{ checked: boolean }` |
 | @ui-kit/desktop | `d-collapse` | `d-change` | — | `{ activeKeys: string[] }` |
 | @ui-kit/desktop | `d-color-picker` | `d-change` | — | `{ value: unknown }` |

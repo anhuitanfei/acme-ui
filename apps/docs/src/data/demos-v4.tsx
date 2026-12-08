@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import type { DemoProps } from './demos';
+import type { ChartAxis, ChartTooltipData } from '@ui-kit/desktop/chart';
 import { showToast } from '../lib/feedback';
 
 const c = (locale: string, zh: string, en: string): string => (locale === 'zh' ? zh : en);
@@ -388,19 +389,88 @@ const chartSeriesFor = (locale: string) => [
   { label: c(locale, '回访', 'Returning'), values: [260, 288, 274, 332, 356, 374, 348] },
 ];
 
-const ChartDemo = ({ locale, type }: DemoProps & { type: 'line' | 'area' | 'bar' | 'pie' }) => (
+const chartCategoriesFor = (locale: string) => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => c(locale, day, day));
+
+const ChartDemo = ({ locale, type }: DemoProps & { type: 'line' | 'area' | 'bar' | 'pie' | 'scatter' }) => (
   <d-chart
     type={type}
     title={c(locale, '每周活跃用户', 'Weekly active users')}
     subtitle={c(locale, '最近 7 天', 'Last 7 days')}
-    categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => c(locale, day, day))}
+    categories={chartCategoriesFor(locale)}
     series={type === 'pie' ? [{ label: c(locale, '会话', 'Sessions'), values: [34, 26, 18, 12, 10] }] : chartSeriesFor(locale)}
   ></d-chart>
 );
 
-const DesktopChartLineDemo: ComponentType<DemoProps> = ({ locale }) => <ChartDemo locale={locale} type="line" />;
+const DesktopChartLineDemo: ComponentType<DemoProps> = ({ locale }) => {
+  const [event, setEvent] = useState('');
+  const ref = useDetails<HTMLElement>({
+    'd-point-click': (detail) =>
+      setEvent(
+        c(
+          locale,
+          `点击：${String(detail.category)} · ${String(detail.seriesName)} = ${String(detail.value)}`,
+          `Point click: ${String(detail.category)} · ${String(detail.seriesName)} = ${String(detail.value)}`,
+        ),
+      ),
+    'd-legend-change': (detail) =>
+      setEvent(
+        c(
+          locale,
+          `图例：${String(detail.seriesName)} ${detail.hidden ? '已隐藏' : '已显示'}`,
+          `Legend: ${String(detail.seriesName)} ${detail.hidden ? 'hidden' : 'shown'}`,
+        ),
+      ),
+  });
+  return (
+    <Stack>
+      <d-chart
+        ref={ref}
+        type="line"
+        title={c(locale, '每周活跃用户', 'Weekly active users')}
+        subtitle={c(locale, '最近 7 天', 'Last 7 days')}
+        categories={chartCategoriesFor(locale)}
+        series={chartSeriesFor(locale)}
+        yAxisTitle={c(locale, '用户数', 'Users')}
+        xAxisTitle={c(locale, '星期', 'Day')}
+        unit=""
+        legendPosition="bottom"
+        hiddenText={c(locale, '全部系列已隐藏', 'All series are hidden')}
+      ></d-chart>
+      <p className="demo-note">
+        {event ||
+          c(
+            locale,
+            '悬停查看聚合 tooltip，点击数据点或图例验证事件。',
+            'Hover for the aggregated tooltip; click a point or legend to verify events.',
+          )}
+      </p>
+    </Stack>
+  );
+};
 const DesktopChartAreaDemo: ComponentType<DemoProps> = ({ locale }) => <ChartDemo locale={locale} type="area" />;
 const DesktopChartBarDemo: ComponentType<DemoProps> = ({ locale }) => <ChartDemo locale={locale} type="bar" />;
+const DesktopChartScatterDemo: ComponentType<DemoProps> = ({ locale }) => (
+  <d-chart
+    type="scatter"
+    title={c(locale, '渠道转化分布', 'Channel conversion spread')}
+    subtitle={c(locale, '单点代表一周', 'One point per week')}
+    categories={chartCategoriesFor(locale)}
+    series={chartSeriesFor(locale)}
+    yAxisTitle={c(locale, '转化数', 'Conversions')}
+  ></d-chart>
+);
+const DesktopChartStackedDemo: ComponentType<DemoProps> = ({ locale }) => (
+  <d-chart
+    type="bar"
+    barMode="stacked"
+    title={c(locale, '渠道贡献堆叠', 'Channel contribution')}
+    subtitle={c(locale, '堆叠柱状图', 'Stacked bars')}
+    categories={chartCategoriesFor(locale)}
+    series={chartSeriesFor(locale)}
+    yAxisTitle={c(locale, '用户数', 'Users')}
+    legendPosition="bottom"
+  ></d-chart>
+);
 const DesktopChartPieDemo: ComponentType<DemoProps> = ({ locale }) => (
   <d-chart
     type="pie"
@@ -408,7 +478,56 @@ const DesktopChartPieDemo: ComponentType<DemoProps> = ({ locale }) => (
     subtitle={c(locale, '本月', 'This month')}
     categories={[c(locale, '直接访问', 'Direct'), c(locale, '搜索', 'Search'), c(locale, '社交', 'Social'), c(locale, '推荐', 'Referral'), c(locale, '邮件', 'Email'), c(locale, '其他', 'Other')]}
     series={[{ label: c(locale, '会话', 'Sessions'), values: [30, 24, 17, 12, 10, 7] }]}
+    totalLabel={c(locale, '合计', 'Total')}
+    shareLabel={c(locale, '占比', 'Share')}
+    tooltipFormatter={(data: ChartTooltipData) =>
+      `${data.points[0]?.formattedValue ?? ''}\n${(data.percent ?? 0).toFixed(1)}% ${c(locale, '占总量', 'of total')}`
+    }
   ></d-chart>
+);
+const DesktopChartAxesDemo: ComponentType<DemoProps> = ({ locale }) => (
+  <d-chart
+    type="line"
+    title={c(locale, '收入与用户双轴', 'Revenue and users')}
+    subtitle={c(locale, '左右双 Y 轴', 'Dual Y axes')}
+    categories={chartCategoriesFor(locale)}
+    series={[
+      { label: c(locale, '用户', 'Users'), values: [420, 512, 468, 604, 688, 742, 690] },
+      { label: c(locale, '收入', 'Revenue'), values: [12, 18, 15, 24, 28, 31, 30], axis: 'right' },
+    ]}
+    yAxisTitle={c(locale, '用户', 'Users')}
+    y2AxisTitle={c(locale, '收入', 'Revenue')}
+    yMin={0}
+    y2Min={0}
+    y2Max={40}
+    legendPosition="right"
+    axisFormatter={(value: number, axis?: ChartAxis) => (axis === 'right' ? `$${value}k` : value.toLocaleString('en-US'))}
+    valueFormatter={(value: number) => (value >= 100 ? value.toLocaleString('en-US') : `$${value}k`)}
+    tooltipFormatter={(data: ChartTooltipData) => data.points.map((point) => `${point.seriesName}: ${point.formattedValue}`).join('\n')}
+  ></d-chart>
+);
+const DesktopChartStatesDemo: ComponentType<DemoProps> = ({ locale }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 16 }}>
+    <d-chart
+      loading
+      loadingText={c(locale, '正在加载图表…', 'Loading chart…')}
+      title={c(locale, '加载中', 'Loading')}
+    ></d-chart>
+    <d-chart
+      error="503 Service Unavailable"
+      errorText={c(locale, '图表加载失败', 'Chart failed to load')}
+      title={c(locale, '错误', 'Error')}
+    ></d-chart>
+    <d-chart
+      unauthorized
+      unauthorizedText={c(locale, '无权查看该图表', 'No access to this chart')}
+      title={c(locale, '无权限', 'Unauthorized')}
+    ></d-chart>
+    <d-chart
+      title={c(locale, '空数据', 'Empty')}
+      emptyText={c(locale, '该时间段没有数据', 'No data for this period')}
+    ></d-chart>
+  </div>
 );
 
 const DesktopAlertDemo: ComponentType<DemoProps> = ({ locale }) => {
@@ -552,6 +671,10 @@ export const desktopDemosV4: Record<string, ComponentType<DemoProps>> = {
   'chart:area': DesktopChartAreaDemo,
   'chart:bar': DesktopChartBarDemo,
   'chart:pie': DesktopChartPieDemo,
+  'chart:stacked': DesktopChartStackedDemo,
+  'chart:scatter': DesktopChartScatterDemo,
+  'chart:axes': DesktopChartAxesDemo,
+  'chart:states': DesktopChartStatesDemo,
   alert: DesktopAlertDemo,
   'button:states': DesktopButtonStatesDemo,
 };

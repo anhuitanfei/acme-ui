@@ -119,7 +119,7 @@ const parseProperties = (file) => {
     const end = source.indexOf(';', index);
     if (end < 0) break;
     const declaration = source.slice(index, end);
-    const match = declaration.match(/^\s*(?:override\s+)?(?:readonly\s+)?([A-Za-z_$][\w$]*)\s*\??\s*(?::\s*([\s\S]*?))?(?:\s*=\s*([\s\S]+))?$/);
+    const match = declaration.match(/^\s*(?:override\s+)?(?:readonly\s+)?([A-Za-z_$][\w$]*)\s*\??\s*(?::\s*([\s\S]*?))?(?:\s*=(?!>)\s*([\s\S]+))?$/);
     if (match) {
       const [, name, annotation, rawValue] = match;
       const value = rawValue === undefined ? 'undefined' : collapse(rawValue);

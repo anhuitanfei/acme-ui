@@ -773,6 +773,10 @@ const variantSets: Record<string, RegistryVariant[]> = {
     { id: 'area', zh: '面积', en: 'Area' },
     { id: 'bar', zh: '柱状', en: 'Bar' },
     { id: 'pie', zh: '环形', en: 'Pie' },
+    { id: 'stacked', zh: '堆叠', en: 'Stacked' },
+    { id: 'scatter', zh: '散点', en: 'Scatter' },
+    { id: 'axes', zh: '双轴', en: 'Dual axis' },
+    { id: 'states', zh: '状态', en: 'States' },
   ],
 };
 

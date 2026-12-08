@@ -19,7 +19,7 @@ const displayOnlyNotes: Record<string, { zh: string; en: string }> = {
   statistic: { zh: '展示型：统计值只读。', en: 'Display only: statistics are read-only values.' },
   'description-list': { zh: '展示型：描述列表为只读信息。', en: 'Display only: description lists are read-only.' },
   timeline: { zh: '展示型：时间线按时间展示事件，不提供交互。', en: 'Display only: timelines present events over time.' },
-  chart: { zh: '展示型：图表用于阅读趋势，悬停可查看数据点。', en: 'Display only: charts are for reading trends; hover shows data points.' },
+  chart: { zh: '交互型：悬停或键盘查看数据，点击数据点与图例派发事件。', en: 'Interactive: hover or use the keyboard to inspect data; points and legend emit events.' },
   qrcode: { zh: '展示型：二维码由内容生成，无需交互。', en: 'Display only: QR codes are generated from content.' },
   watermark: { zh: '展示型：水印是视觉叠加层。', en: 'Display only: watermarks are a visual overlay.' },
   affix: { zh: '展示型：固钉随滚动吸顶，无需点击。', en: 'Display only: affix pins on scroll without a click.' },

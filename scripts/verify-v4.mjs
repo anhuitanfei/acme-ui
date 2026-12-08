@@ -233,22 +233,41 @@ check('detail toolbar exposes all preview controls',
   (await page.locator('[data-testid="preview-open-window"]').count()) === 1,
 );
 check('desktop preview frame renders', (await page.locator('[data-testid="preview-desktop"]').count()) === 1);
-check('chart variant tabs list four charts', (await page.locator('[data-testid="variant-tabs"] button').count()) === 4);
-check('line chart draws two series', (await page.locator('d-chart .line').count()) === 2);
+check('chart variant tabs list eight charts', (await page.locator('[data-testid="variant-tabs"] button').count()) === 8);
+check('line chart draws three series', (await page.locator('d-chart .line').count()) === 3);
 
 await page.locator('[data-variant="area"]').click();
 await page.waitForTimeout(350);
-check('area variant draws two filled areas', (await page.locator('d-chart .area').count()) === 2);
+check('area variant draws three filled areas', (await page.locator('d-chart .area').count()) === 3);
 
 await page.locator('[data-variant="bar"]').click();
 await page.waitForTimeout(350);
-check('bar variant draws 14 bars', (await page.locator('d-chart rect.bar').count()) === 14);
+check('bar variant draws 21 grouped bars', (await page.locator('d-chart rect.bar').count()) === 21);
 
 await page.locator('[data-variant="pie"]').click();
 await page.waitForTimeout(350);
-check('pie variant draws five slices', (await page.locator('d-chart path.slice').count()) === 5);
+check('pie variant draws six slices', (await page.locator('d-chart path.slice').count()) === 6);
 await page.locator('[data-testid="preview-stage"]').screenshot({ path: resolve(SHOT_DIR, 'detail-chart-pie.png') });
 check('screenshot chart pie preview', true, 'detail-chart-pie.png');
+
+await page.locator('[data-variant="stacked"]').click();
+await page.waitForTimeout(350);
+const stackedPositions = await page.locator('d-chart rect.bar').evaluateAll((els) => new Set(els.map((el) => el.getAttribute('x'))).size);
+check('stacked variant keeps seven category positions', (await page.locator('d-chart rect.bar').count()) === 21 && stackedPositions === 7, `${stackedPositions} positions`);
+
+await page.locator('[data-variant="scatter"]').click();
+await page.waitForTimeout(350);
+check('scatter variant draws 21 dots', (await page.locator('d-chart circle.dot').count()) === 21);
+
+await page.locator('[data-variant="axes"]').click();
+await page.waitForTimeout(350);
+const axisText = await page.locator('d-chart .axis-label').evaluateAll((els) => els.map((el) => el.textContent));
+check('dual-axis variant renders both left and right scales', (await page.locator('d-chart .line').count()) === 2 && axisText.some((text) => text.includes('$')) && axisText.some((text) => !text.includes('$')));
+check('dual-axis legend sits on the right', (await page.locator('d-chart .legend.is-right .legend-item').count()) === 2);
+
+await page.locator('[data-variant="states"]').click();
+await page.waitForTimeout(350);
+check('state variant renders loading, error, unauthorized and empty', (await page.locator('d-chart .status').count()) === 4 && (await page.locator('d-chart [role="alert"]').count()) === 1);
 
 await page.locator('[data-testid="preview-reset"]').click();
 await page.waitForTimeout(350);
